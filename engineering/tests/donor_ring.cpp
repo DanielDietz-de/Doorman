@@ -27,10 +27,16 @@ struct Trace {
 int main() {
   for (auto invalid : {"", "/", "500/500", "600/650", "400,500/1000", "100/500",
                        "500/3500", "500/600,", "/700", "700/", "600,600/1500",
-                       "500,700,900,1100,1300/1700", "550/-900", "550/900/1300"}) {
+                       "500,700,900,1100,1300/1700", "550/-900", "550/900/1300", "600,900,1200/600,1200", "600,900/600,900,1200"}) {
     siedle::ToneDecoder decoder;
     assert(!decoder.configure(invalid));
   }
+  Trace shared;
+  assert(shared.decoder.configure("600,900,1200/1200,900"));
+  shared.feed(0,15);
+  assert(shared.sequence({600,900,1200}) == ToneEvent::entrance);
+  assert(shared.sequence({1200,900}) == ToneEvent::floor);
+  assert(shared.sequence({600,1200}) == ToneEvent::none);
   Trace t;
   assert(t.sequence({600,900,1200}) == ToneEvent::none); // cold start
   assert(t.sequence({630,890,1180}) == ToneEvent::entrance);

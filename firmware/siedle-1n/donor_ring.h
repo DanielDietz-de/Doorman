@@ -11,8 +11,8 @@ namespace siedle {
 enum class ToneEvent { none, entrance, floor };
 
 // Profiles describe consecutive stable frequency bands bracketed by quiet.
-// Deliberately reject shared bands across classes: a truncated entrance
-// sequence must never become a valid floor sequence or vice versa.
+// Classes can share individual tones. Missing or truncated notes must never
+// turn one complete profile into the other.
 class ToneDecoder {
  public:
   bool configure(const std::string &text) {
@@ -22,9 +22,10 @@ class ToneDecoder {
         !parse(text.substr(split + 1), floor_)) return false;
     for (unsigned a : entry_) {
       for (unsigned b : floor_) {
-        if (a && b && !separate(a, b)) return false;
+        if (a && b && a != b && !separate(a, b)) return false;
       }
     }
+    if (subsequence(entry_, floor_) || subsequence(floor_, entry_)) return false;
     configured_ = true;
     return true;
   }
@@ -90,6 +91,14 @@ class ToneDecoder {
   static float tolerance(unsigned f) { return 45.0f + f * 0.02f; }
   static bool separate(unsigned a, unsigned b) {
     return std::abs(static_cast<int>(a) - static_cast<int>(b)) > tolerance(a) + tolerance(b);
+  }
+  static bool subsequence(const Profile &shorter, const Profile &longer) {
+    unsigned matched = 0;
+    for (unsigned f : longer) {
+      if (!f) break;
+      if (f == shorter[matched] && ++matched == shorter.size()) return true;
+    }
+    return shorter[matched] == 0;
   }
   static bool parse(const std::string &s, Profile &dst) {
     if (s.empty()) return false;
