@@ -170,8 +170,8 @@
     )
   )
   (model "${KIPRJMOD}/shapes3D/ESP32-S3-MINI-1.STEP"
-    (offset (xyz -7.7 -7.7 0))
+    (offset (xyz 0 2.55 0))
     (scale (xyz 1 1 1))
-    (rotate (xyz 0 0 0))
+    (rotate (xyz -90 0 0))
   )
 )

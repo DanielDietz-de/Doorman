@@ -1,0 +1,18 @@
+# PCBA-Fertigung und Montage, S0.1
+
+Die drei Platinendesigns einzeln hochladen. Auf JLCPCB pro Design zuerst **Gerber-Excellon.zip**, dann **BOM.csv** und **CPL.csv** wählen. BOM und CPL verwenden dieselben bestückten Referenzen. Die Spalte Layer enthält Top/Bottom. Die Unterseitenzeichnung ist gespiegelt. Die Positionen im F.Fab-/B.Fab-PDF und Pin-1-Markierungen gegen die Bestückungsvorschau prüfen. Kein Auftrag ist durch die Bereitstellung dieser Dateien ausgelöst.
+
+| Parameter | Core S0.1 | Audio S0.1 | Höreradapter S0.1 |
+|---|---|---|---|
+| Konturmaß | 37,19 × 37,19 mm | ca. 31,83 × 30,30 mm | 88,00 × 70,00 mm |
+| Kupferlagen | F.Cu / In1.Cu / In2.Cu / B.Cu | F.Cu / In1.Cu / In2.Cu / B.Cu | F.Cu / B.Cu |
+| Bestückung | oben und unten | oben | oben, einschließlich THT |
+| Stärke | 1,6 mm | 1,6 mm | 1,6 mm |
+
+FR-4, Tg mindestens 135 °C, ENIG, grüne Lötstoppmaske, weiße Beschriftung, bleifreie Verarbeitung. Zielkupfer außen 35 µm, innen bei den Vierlagenboards mindestens 17 µm. Für die Digitalplatinen symmetrischen JLCPCB-Standardvierlagenaufbau wählen und den tatsächlich angebotenen Herstelleraufbau mit dokumentieren. Die HF-Antenne befindet sich im Modul. Innenlagen und Antennenfreihaltung vollständig respektieren. Excellon-PTH/NPTH getrennt, Ursprung Gerber/Bohrung unverändert. CAD-Konturdatei ist für die CNC-Bearbeitung maßgeblich. Mechanik des Fertigers einschließlich Randstreifen, Nutzen und Fiduzials für dessen Prozess bestätigen. Die älteren Upstream-Kombipanels haben eine andere Bestückung und Kontur.
+
+Sichtprüfung: ESP-Modulorientierung, ES8311 mit Pin 1, TLV9002 mit korrektem DSG-WSON und Massepad, WSON-Schaltregler, FF-Pin 1 und beide Übertrager mit weißer Markierung kontrollieren. Header spiegelbildlich gegenüberliegend an den Markierungen der beiden Platinen ausrichten, Sitz des unkodierten Steckers vor dem Einschalten bestätigen. Lotbrücken, offene Lötstellen, freies Antennenfeld und Röntgenbefund der nicht einsehbaren Anschlussflächen prüfen. Alle als DNP markierten Positionen der Variante freilassen.
+
+Für den Kabelsatz passende JST-XH-Gegenstücke und die zum Leiterquerschnitt spezifizierten Crimpkontakte verwenden. Adern der beiden Audiokanäle jeweils verdrillen. Core J5/J7 und Audio J2/J3 sind Lötpunkte mit separater Zugentlastung. Am abgezogenen Kabelbaum jede Ader und die Kontaktmatrix im spannungsfreien Zustand prüfen. Unbekannte Anschlussbelegungen am konkreten Hörer anhand der Originalstation aufnehmen.
+
+Erst die Digitalplatinen mit begrenztem Strom und einem passiven Hörerersatz betreiben, Spannungsversorgung und sichere Grundzustände prüfen. Danach den freigegebenen isolierten Laboradapter gemäß Abnahmeplan zuschalten. Falsche oder ungeklärte Bestückung und unerwarteter Durchgang am Öffner sperren den Feldanschluss. Die Dateien, Messgrößen und Freigabeschritte sind im Lieferpaket enthalten.

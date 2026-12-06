@@ -8,12 +8,10 @@
 	)
 	(paper "A5")
 	(title_block
-		(title "Doorman S3")
-		(date "2026-11-12")
-		(rev "2.2.1")
-		(comment 1 "Compatible with TCS (DE), Koch (CH), Scantron (DK), Niko, JUNG (DE) and SIEDLE (DE)")
-		(comment 3 "For TC:BUS and IN-HOME-BUS based intercom systems")
-		(comment 4 "Intercom Gateway")
+		(title "Siedle 1+n — Core")
+		(date "2026-12-06")
+		(rev "S0.1")
+		(comment 1 "Isolated handset retrofit prototype")
 	)
 	(layers
 		(0 "F.Cu" signal)
@@ -18241,13 +18239,13 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/shapes3D/ESP32-S3-MINI-1.STEP"
 			(offset
-				(xyz -7.7 -7.7 0)
+				(xyz 0 2.55 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
@@ -38127,7 +38125,7 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "IHB:RX"
+	(gr_text "SEAT"
 		(at 89.56 56.11 0)
 		(layer "B.SilkS")
 		(uuid "44998982-3503-49b8-880a-f27897f21dc0")
@@ -38139,7 +38137,7 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "TC:RX"
+	(gr_text "EN"
 		(at 92.01 50.6 0)
 		(layer "B.SilkS")
 		(uuid "453d899b-da8b-4404-bc54-966a8c909927")

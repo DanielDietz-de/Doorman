@@ -2,22 +2,34 @@ esphome:
   name: doorman-siedle
   friendly_name: Doorman Siedle
   min_version: 2026.11.2
-  includes: [call_control.h]
+  includes: [call_control.h, provisioning.h]
   on_shutdown:
     priority: 750
     then:
       - script.execute: disconnect_line
   on_boot:
-    priority: 550
+    priority: -100
     then:
       - script.execute: disconnect_line
-      - script.execute:
-          id: set_target
-          target: !secret voip_target
+      - lambda: |-
+          const auto *unit = siedle::load_unit_settings();
+          if (unit == nullptr) {
+            ESP_LOGW("station", "USB commissioning required; radio disabled");
+            return;
+          }
+          id(station_api).set_noise_psk(unit->noise_key);
+          id(station_ota).set_noise_psk(unit->noise_key);
+          id(authorized_target) = unit->target;
+          wifi::WiFiAP ap;
+          ap.set_ssid(unit->wifi_name);
+          ap.set_password(unit->wifi_password);
+          id(station_wifi).set_sta(ap);
+          id(station_wifi).enable();
 
 esp32:
   variant: esp32s3
   flash_size: 4MB
+  partitions: partitions.csv
   toolchain: esp-idf
   framework:
     type: esp-idf
@@ -32,12 +44,16 @@ psram:
   speed: 80MHz
 
 wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
+  id: station_wifi
+  enable_on_boot: false
+  reboot_timeout: 0s
+  ssid: "unprovisioned-radio-disabled"
   on_disconnect:
     - script.execute: disconnect_line
 
 api:
+  id: station_api
+  reboot_timeout: 0s
   encryption:
     key: !secret api_encryption_key
   custom_services: true
@@ -66,6 +82,7 @@ api:
 
 ota:
   - platform: esphome
+    id: station_ota
     encryption:
       key: !secret api_encryption_key
     on_begin:
@@ -220,11 +237,6 @@ script:
           else:
             - script.execute: disconnect_line
             - script.execute: end_transport
-  - id: set_target
-    parameters:
-      target: string
-    then:
-      - lambda: id(authorized_target) = target;
   - id: dial_entrance
     parameters:
       target: string
@@ -270,7 +282,7 @@ button:
           then:
             - script.execute:
                 id: dial_entrance
-                target: !secret voip_target
+                target: !lambda return id(authorized_target);
   - platform: template
     name: End call
     on_press:

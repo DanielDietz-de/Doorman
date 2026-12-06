@@ -8,9 +8,10 @@
 	)
 	(paper "A5")
 	(title_block
-		(title "Doorman S3 Audio Extension Board")
-		(date "2026-04-16")
-		(rev "2.3.0")
+		(title "Siedle 1+n — Audio")
+		(date "2026-12-06")
+		(rev "S0.1")
+		(comment 1 "Isolated handset retrofit prototype")
 	)
 	(layers
 		(0 "F.Cu" signal)

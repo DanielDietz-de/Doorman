@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+<title>Doorman S0.1 Gehäuse – Montagezeichnung in mm</title>
+<style>text{font:4px sans-serif;fill:#131920} .edge{fill:none;stroke:#131920;stroke-width:.4} .dim{fill:none;stroke:#46535e;stroke-width:.22} .d{font:3.3px sans-serif}</style>
+<rect width="297" height="210" fill="white"/><text x="15" y="12" style="font-size:6px">Doorman S0.1 · Gehäuse und Bohrbild</text>
+<text x="15" y="20">Draufsicht auf die offene Basis · 1:1 bei Ausdruck auf A4 ohne Skalierung · Maße in mm</text>
+<g transform="translate(30 41)"><rect class="edge" width="164" height="94"/><rect class="dim" x="2.4" y="2.4" width="159.2" height="89.2"/>
+<g class="edge"><circle cx="6" cy="6" r="1.25"/><circle cx="158" cy="6" r="1.25"/><circle cx="6" cy="88" r="1.25"/><circle cx="158" cy="88" r="1.25"/>
+<rect x="12" y="12" width="88" height="70"/><circle cx="15.5" cy="15.5" r="1.05"/><circle cx="96.5" cy="15.5" r="1.05"/><circle cx="15.5" cy="78.5" r="1.05"/><circle cx="96.5" cy="78.5" r="1.05"/><rect x="112.81" y="53.11" width="37.19" height="37.19"/></g>
+<text x="22" y="43">Höreradapter</text><text x="22" y="50" class="d">88 × 70 / Lochabstand 81 × 63</text><text x="116" y="71">Core + Audio</text>
+<path class="dim" d="M0 -3v-6 m164 6v-6 M0 -6h164 M-3 0h-6 m6 94h-6 M-6 0v94"/>
+<text x="79" y="-7">164</text><text x="-8" y="49" transform="rotate(-90 -8 49)">94</text></g>
+<text x="204" y="54">Deckelbefestigung</text><text x="204" y="62" class="d">4 × Kernloch Ø 2,5</text><text x="204" y="68" class="d">6 von beiden Außenkanten</text>
+<text x="204" y="82">Adapterbefestigung</text><text x="204" y="90" class="d">4 × Kernloch Ø 2,1</text><text x="204" y="96" class="d">15,5 von linker und unterer Kante</text><text x="204" y="102" class="d">zum ersten Lochmittelpunkt</text>
+<rect x="30" y="151" width="164" height="39.4" class="edge"/><path class="dim" d="M30 153.4h164"/>
+<text x="35" y="166">Vorderansicht · Basis 37,0 · Deckel 2,4 · Gesamthöhe 39,4</text>
+<text x="35" y="177" class="d">Boden und Außenwände 2,4 · Adapter-Sitzhöhe innen 5,0 über Boden</text>
+<text x="15" y="204" class="d">Maßgeblich für Öffnungen und Anschläge sind die STEP-Dateien. Schrauben und Druckhinweise siehe README.md.</text>
+</svg>

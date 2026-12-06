@@ -1,65 +1,36 @@
-# Local Siedle voice endpoint
+# Local Siedle firmware and commissioning
 
-Target: ESP32-S3-MINI-1-N4R2, ES8311 at 0x19, 3.3 V rail from the handset adapter.
-Core and audio reference branches require different wiring. Use the Siedle
-assembly and the contact harness documented in engineering/SIEDLE.md.
+Target: ESP32-S3-MINI-1-N4R2 with 4 MiB flash, quad PSRAM, the ES8311 at 0x19 and the Siedle adapter. The raw TCS bus profiles use different wiring. See the [interface and harness](../../engineering/SIEDLE.md).
 
-## Build
+## Prepare the private factory image
 
-Use ESPHome 2026.11.2. Create secrets.yaml next to doorman.yaml with the four
-keys wifi_ssid, wifi_password, api_encryption_key (32 random bytes, base64),
-and voip_target (the exact local HA browser-phone route ID). Supply a
-unique key and credentials for each device. Use engineering/check-voice.sh
-for a clean test build. For a personal build, copy dependencies.lock into
-.esphome/build/doorman-siedle/dependencies.lock before running esphome compile
-doorman.yaml from this directory. The private factory and OTA binaries are in
-.esphome/build/doorman-siedle/build. A binary embeds its provisioning secrets.
+The public factory image contains the application and a blank station-configuration sector. Wi-Fi starts disabled. A valid configuration is required before the firmware sets both Noise keys, selects the local operator route and enables the station radio. An unconfigured station can be recovered over USB. Voice and door controls require an identified codec, a seated handset and healthy supervised inputs. The build-time Noise key is replaced before the radio starts.
 
-The 4 MiB target has two 1.75 MiB application slots. The IDF component file
-records package revisions and content hashes. CI compiles with temporary keys,
-tests the C++ controller and publishes sizes and run-specific digests. The audio
-and AEC sources are vendored at the revision recorded in vendor/ORIGIN.md. The VoIP component in vendor derives from
-7722bcf45765ab55e35307846c1b26e2c4ec413e and enforces the station's dialog policy.
+On a trusted local machine with Python 3 and PyYAML, create a private YAML file with these four fields. Use a fresh 32-byte random key in base64 for each device. The public release SHA-256 manifest covers the blank factory and OTA images. The personalizer reports a separate digest for the private image.
 
-## Home Assistant and phone
+```yaml
+wifi_ssid: "<local SSID>"
+wifi_password: "<local WPA password>"
+api_encryption_key: "<per-device base64 key>"
+voip_target: "<exact local HA softphone route>"
+```
 
-Install the local VoIP Stack Home Assistant integration from
-n-IA-hane/esphome-intercom at revision 270cbb92f223831bb785c3173248b9fb8d32a5b7.
-Pair the ESPHome device using its Noise key. Configure a local browser phone,
-select its routing name as voip_target, and verify that the integration provides
-the HA peer and roster to the ESP. Use the local HTTPS dashboard with microphone
-permission on desktop or inside the mobile companion app. Test the specific
-mobile browser in the foreground. Background ringing and locked-phone handling
-need separate platform testing.
+```sh
+python3 provision.py firmware.factory.bin unit.yaml station-private.factory.bin
+```
 
-Entrance and floor calls have independent supervised inputs. Answer entrance
-starts an outgoing call up to 25 seconds after a fresh entrance-contact edge.
-Answer the browser phone. The firmware checks its generated dialog ID,
-destination, running audio stack, codec identity, and contact supervision before
-connecting the hook and unmuting either audio direction. Open entrance issues
-one 300 ms request per session. A floor call grants no door-release authority.
-End call mutes both directions and drops both controls. Sessions expire after
-120 seconds. Incoming calls and transfers are rejected by the local component.
-A hardware pulse limiter and galvanic isolation must be verified before field use.
+The command creates a new 4 MiB file with mode 0600. It verifies the partition-table digest and both application slots. The unit data ends in a CRC32 to detect corruption. The private file contains the supplied Wi-Fi password and Noise key in readable flash form. Keep it with the unit's private credentials. An authorized first flash writes the personalized merged image at offset 0. For an update of this layout, use the public OTA binary with the unit's Noise key. OTA updates replace one application slot and preserve the separate settings sector. Migrating an older partition layout requires a private factory image and USB. Disconnect the field harness during that operation.
 
-The native API and OTA use Noise encryption. The ESP voice leg uses local SIP
-and RTP. The selected HA roster entry determines actual signaling transport.
-Use a dedicated local segment with bidirectional firewall rules restricting SIP
-and RTP to the authorized HA bridge. HA terminates the browser's secure media
-session. No external signaling server or audio recording is configured.
+## Build and verification
 
-The external libraries retain their own licenses. Review Espressif model and
-binary terms before distributing a compiled image. CI artifacts contain build
-evidence. The source and project-local changes retain their respective licenses.
+Run `bash engineering/check-voice.sh /absolute/path/to/output` from the repository. ESPHome 2026.11.2, ESP-IDF 5.5.6 and the locked managed components build the firmware. All ESPHome audio, echo and VoIP component source files come from the checkout. The script runs the controller tests, verifies personalized bytes with the firmware's own C++ decoder, and exports blank factory/OTA binaries and digests. It discards its temporary private test image. Build timestamps and the unused initial Noise key can vary between builds. Published checksums identify one specific build.
 
-The ready-to-import dashboard is [home-assistant/dashboard.yaml](home-assistant/dashboard.yaml).
-In the HA dashboard raw configuration editor paste the YAML into a separate
-dashboard, select the registered local HA softphone in the card editor and
-adjust entity IDs if HA kept earlier names. On an entrance ring press
-**Annehmen**, then answer the ringing softphone and grant microphone access.
-**Haustür öffnen** requests confirmation and is subject to the firmware checks.
-**Auflegen** ends the call. A lifted handset interrupts the relay supply. GPIO11
-reads that physical interlock and GPIO9 independently enables remote operation.
-Keep the physical interlock and the external pulldown in the cable/driver test.
+## Home Assistant, dashboard and phone
 
-Use a dedicated local HA softphone route with forwarding, groups, trunks and voicemail disabled. The local PBX can bridge internally while retaining a SIP dialog identity. Test an unanswered call with WAN disconnected.
+Install the local VoIP Stack Home Assistant integration from `n-IA-hane/esphome-intercom` at revision `270cbb92f223831bb785c3173248b9fb8d32a5b7`. Pair the ESPHome device using the configured per-unit Noise key. Register a local browser phone, use its exact routing name as `voip_target`, and verify that the bridge provides the ESP endpoint and roster. Disable forwarding, groups, trunks and voicemail on this route. The PBX can bridge internally while retaining a SIP dialog identity.
+
+Import [home-assistant/dashboard.yaml](home-assistant/dashboard.yaml) as a dedicated dashboard. Select the local softphone device in the VoIP card editor and adjust entity IDs if HA kept earlier names. On an entrance ring press **Annehmen**, then answer the ringing softphone and grant microphone access. **Haustür öffnen** requests confirmation and permits one pulse in the authorized active session. **Auflegen** mutes both directions and drops control. Use a local HTTPS origin on desktop or in the mobile Companion app. Test foreground, background and locked-phone behavior separately.
+
+The supervised entrance edge is valid for 25 s. A floor call grants no release permission. Firmware checks dialog identity, destination, duplex media formats, running audio and actual codec ID before connecting the hook. Opening also needs successful TX and RX within two seconds. A session expires after 120 s. Lifting the handset directly interrupts relay power. GPIO11 senses the physical interlock and GPIO9 independently enables remote operation. A missing sense cable pulls low at the core.
+
+The native API and OTA use Noise encryption. The ESP voice leg uses local SIP and RTP. Restrict voice traffic on a dedicated local segment to the authorized Home Assistant bridge. HA terminates the browser's secure media session. WAN-independent operation, latency, microphone permissions and audio quality are physical/integration acceptance items. Vendor licenses and origin records are under `vendor/`.

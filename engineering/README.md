@@ -9,7 +9,7 @@ The engineering variant uses the original Siedle station for its bus protocol. T
 | [Physical acceptance](ABNAHME.md) | OEM reference, electrical, acoustic, mechanical and mobile acceptance limits |
 | [Assembly export](assembly/export.py) | Strict schematic/board checks followed by BOM, CPL, Gerber, Excellon, drawings and STEP |
 | [Sourcing snapshot](sourcing/jlcpcb-2026-12-06.csv) | Manufacturer, MPN, order codes, observed stock and unit price |
-| [Enclosure source](../mechanical/handset-adapter/enclosure.py) | FreeCAD base and lid for the 88 × 70 mm adapter envelope |
+| [Enclosure source](../mechanical/handset-adapter/enclosure.py) | FreeCAD base and lid for all three populated PCBs (164 × 94 × 39.4 mm) |
 
 Run from the checkout with a new output directory for each command. The EDA validation uses KiCad 9.0.2 with matching official libraries, ngspice 44.2 and Python 3. Use FreeCAD 1.0 and ESPHome 2026.11.2 for their respective exports.
 
@@ -17,7 +17,7 @@ Run from the checkout with a new output directory for each command. The EDA vali
 python3 engineering/assembly/export.py /absolute/path/to/assembly
 python3 engineering/simulation/check.py /absolute/path/to/simulation
 /usr/bin/python3 engineering/tests/land_patterns.py
-PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 mechanical/handset-adapter/enclosure.py /absolute/path/to/case
+PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 mechanical/handset-adapter/enclosure.py /absolute/path/to/case --assembly /absolute/path/to/assembly
 bash engineering/check-voice.sh /absolute/path/to/voice
 ```
 

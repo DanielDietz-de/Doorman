@@ -40,7 +40,7 @@ def verify_adapter(out, adapter, core):
     for supply,a,b,c in product((4.75,5.25),(.99,1.01),(.99,1.01),(.99,1.01)):
         lower=1/(1/(adapter.value("R2")*b)+1/(core.value("R27")*c))
         readings.append(supply*lower/(lower+adapter.value("R1")*a))
-    assert min(readings) > .75*3.366 and max(readings) < 3.234
+    assert min(readings) > .75*3.48 and max(readings) < 3.10
     times=[]
     for set_ref,upper_ref,lower_ref in (("R5","R6","R7"),("R10","R11","R12")):
         for a,b in product((.99,1.01),repeat=2):

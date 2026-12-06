@@ -110,7 +110,7 @@ def contacts(out, core):
     for channel,series,shunt in (("entrance","R17","R16"),("floor","R19","R20")):
         for mode,window in (("idle",(.44,.67)),("active",(.74,1.00)),("short_rail",(1.00,1.40))):
             readings=[]
-            for supply,x,y,z,w,adc_error in product((3.234,3.366),(.99,1.01),(.99,1.01),
+            for supply,x,y,z,w,adc_error in product((3.10,3.48),(.99,1.01),(.99,1.01),
                                                     (.99,1.01),(.99,1.01),(-.04,.04)):
                 pull=core.value(shunt)*x
                 remote=0 if mode=="short_rail" else 10000*z+(22000*w if mode=="idle" else 0)

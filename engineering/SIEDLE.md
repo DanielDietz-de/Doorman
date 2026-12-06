@@ -26,7 +26,7 @@ crossed channels or every possible multiple fault.
 
 | Signal | Wire/pin | Purpose |
 |---|---|---|
-| Regulated 3.3 V ±2% | Core J2.5 / J2.4 | Supply / return from adapter J2.1 / J2.2. The adapter is the sole supply when connected. |
+| Regulated 3.3 V | Core J2.5 / J2.4 | Supply / return from adapter J2.1 / J2.2. The adapter is the sole supply when connected. |
 | TX+ / TX− | Core J2.2 / J2.3 | Differential AC output for a transformer primary and characterized load only. |
 | RX− / RX+ | Audio J3.1 / J3.2 | AC-coupled transformer secondary to the codec. Leave J3.3 isolated on the field side. |
 | Entrance / floor | Audio J2.1 / core J2.7 | Supervised NSC dry-contact returns. |
@@ -101,3 +101,4 @@ T1/T2 are Bourns LM-NP-1001-B1L. The manufacturer's REV 05/11 bottom view gives 
 - [TI Schmitt input buffer](https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf)
 - [ADI LTC6993](https://www.analog.com/en/products/ltc6993-1.html)
 - [Omron G6K](https://components.omron.com/us-en/products/relays/G6K)
+The fixed converter's DC accuracy includes up to −3.5/+4% in power-save mode (TI table 7.5). The controller and supervised-input corner tests use 3.10–3.48 V at the module, adding margin for harness loss and transients beyond the reference DC range. The 3.3 V rail and the cradle divider must be verified simultaneously under wireless load.

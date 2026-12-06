@@ -5,12 +5,10 @@
 	(uuid "2048a046-8e00-475d-aeec-41a343368725")
 	(paper "A3")
 	(title_block
-		(title "Doorman S3")
-		(date "2026-11-12")
-		(rev "2.2.1")
-		(comment 1 "Compatible with TCS (DE), Koch (CH), Scantron (DK), Niko, JUNG (DE) and SIEDLE (DE)")
-		(comment 3 "For TC:BUS and IN-HOME-BUS based intercom systems")
-		(comment 4 "Intercom Gateway")
+		(title "Siedle 1+n — Core")
+		(date "2026-12-06")
+		(rev "S0.1")
+		(comment 1 "Isolated handset retrofit prototype")
 	)
 	(lib_symbols
 		(symbol "+3.3V_1"
