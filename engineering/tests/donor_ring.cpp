@@ -47,6 +47,10 @@ int main() {
   assert(t.feed(0,12) == ToneEvent::none);
   t.feed(1500, 200);
   assert(t.sequence({1900}) == ToneEvent::none);
+  t.feed(600); t.feed(900);
+  t.decoder.inhibit(); // short ADC fault entirely between two PCNT callbacks
+  assert(t.sequence({1200}) == ToneEvent::none);
+  assert(t.sequence({600,900,1200}) == ToneEvent::entrance);
   t.feed(600); t.now += 500;
   assert(t.sequence({900,1200}) == ToneEvent::none);
   t.feed(1500); t.feed(std::numeric_limits<float>::quiet_NaN(),1);

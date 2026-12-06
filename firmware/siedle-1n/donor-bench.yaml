@@ -2,7 +2,6 @@ packages:
   station: !include doorman.yaml
 
 esphome:
-  includes: [donor_ring.h]
   on_shutdown:
     - priority: 750
       then:

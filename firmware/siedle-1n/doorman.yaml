@@ -2,11 +2,11 @@ esphome:
   name: doorman-siedle
   friendly_name: Doorman Siedle
   min_version: 2026.11.2
-  includes: [call_control.h, provisioning.h]
+  includes: [call_control.h, provisioning.h, donor_ring.h]
   on_shutdown:
-    priority: 750
-    then:
-      - script.execute: disconnect_line
+    - priority: 750
+      then:
+        - script.execute: disconnect_line
   on_boot:
     priority: -100
     then:
@@ -260,7 +260,11 @@ script:
       - speaker.mute_on: line_out
       - microphone.mute: line_mic
       - lambda: id(door_dialog).clear();
-      - lambda: siedle::controller().reset();
+      - lambda: |-
+          siedle::controller().reset();
+          siedle::tone_decoder().inhibit();
+          siedle::donor_entrance().clear();
+          siedle::donor_floor().clear();
       - script.stop: pulse_release
   - id: pulse_release
     mode: single
@@ -331,6 +335,7 @@ interval:
           const auto floor = siedle::decode_voltage(id(floor_adc).sample());
           const bool valid = entry != siedle::Level::fault && floor != siedle::Level::fault;
           if (!valid) {
+            siedle::tone_decoder().inhibit();
             if (id(contact_online).state) {
               id(disconnect_line).execute();
               id(end_transport).execute();

@@ -29,6 +29,19 @@ Path(sys.argv[1]).write_text(yaml.safe_dump({"api_encryption_key": key()}))
 Path(sys.argv[2]).write_text(yaml.safe_dump({"wifi_ssid": "isolated-build-fixture",
     "wifi_password": secrets.token_urlsafe(24), "api_encryption_key": key(), "voip_target": "bench-phone"}))
 PY
+# Inspect the merged profile; ESPHome replaces mismatched mapping/list types.
+esphome config "$fixture/$target" > "$fixture/expanded.yaml" 2> "$out/config.log"
+python3 - "$fixture/expanded.yaml" "$target" <<'PYCONFIG'
+from pathlib import Path
+import sys
+import yaml
+config = yaml.load(Path(sys.argv[1]).read_text(), Loader=yaml.BaseLoader)
+shutdown = [(action, args["id"]) for hook in config["esphome"]["on_shutdown"]
+            for step in hook["then"] for action, args in step.items()]
+assert ("script.execute", "disconnect_line") in shutdown
+if sys.argv[2] == "donor-bench.yaml":
+    assert ("switch.turn_off", "light_relay") in shutdown
+PYCONFIG
 build="$fixture/.esphome/build/doorman-siedle"
 mkdir -p "$build"
 cp "$profile/dependencies.lock" "$build/"
