@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+    outputs:
+      artifact: ${{ steps.transfer.outputs.artifact-id }}
     steps:
       - name: Retrieve the operator-selected draft with draft visibility
         env:
@@ -22,7 +24,8 @@ jobs:
           [[ "$draft" =~ ^siedle-s0\.1-candidate-${tested:0:12}-r[0-9]+a[0-9]+$ ]]
           test "$(gh release view "$draft" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
           gh release download "$draft" --repo "$GITHUB_REPOSITORY" --dir candidate
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - id: transfer
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: tested-draft-${{ github.run_id }}-${{ github.run_attempt }}
           path: candidate/
@@ -40,6 +43,7 @@ jobs:
     outputs:
       tag: ${{ steps.record.outputs.tag }}
       manifest: ${{ steps.record.outputs.manifest }}
+      artifact: ${{ steps.approved.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -47,7 +51,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: tested-draft-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ needs.recover-tested.outputs.artifact }}
+          merge-multiple: true
           path: candidate
       - name: Require accepted installation, original tested artifacts and green integrated build
         id: record
@@ -60,12 +65,17 @@ jobs:
           record=engineering/qualification/physical.json
           tested="$(jq -er .tested_commit "$record")"
           [[ "$tested" =~ ^[0-9a-f]{40}$ ]]
-          origin_run="$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/engineering-hardware.yml/runs" -f event=push -f branch=engineering/siedle-1n -f head_sha="$tested" -f status=success --jq '.workflow_runs[0].id // empty')"
-          test -n "$origin_run"
+          draft="$(jq -er .tested_draft "$record")"
+          [[ "$draft" =~ ^siedle-s0\.1-candidate-${tested:0:12}-r([0-9]+)a([0-9]+)$ ]]
+          run="${BASH_REMATCH[1]}"
+          attempt="${BASH_REMATCH[2]}"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/$attempt" | jq -e --arg sha "$tested" \
+            '.head_sha == $sha and .head_branch == "engineering/siedle-1n" and .event == "push" and .path == ".github/workflows/engineering-hardware.yml" and .conclusion == "success"'
           python3 engineering/qualification/verify_release.py candidate
           echo "tag=$(jq -er .release_tag "$record")" >> "$GITHUB_OUTPUT"
           echo "manifest=$(jq -er .tested_manifest_sha256 "$record")" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - id: approved
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: qualified-release-${{ github.run_id }}-${{ github.run_attempt }}
           path: candidate/
@@ -80,7 +90,8 @@ jobs:
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: qualified-release-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ needs.qualify.outputs.artifact }}
+          merge-multiple: true
           path: candidate
       - name: Publish reviewed bytes as a prototype prerelease
         env:
