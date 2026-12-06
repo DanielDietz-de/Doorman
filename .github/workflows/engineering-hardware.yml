@@ -7,30 +7,39 @@ on:
     branches: [engineering/siedle-1n]
 permissions:
   contents: read
+env:
+  SOURCE_REF: ${{ github.event.pull_request.head.sha || github.sha }}
 jobs:
   erc-drc:
     runs-on: ubuntu-24.04
-    container: debian:13
-    timeout-minutes: 35
+    container: debian:13@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+    timeout-minutes: 45
     steps:
-      - name: Install pinned EDA packages
+      - name: Install pinned EDA tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates kicad=9.0.2+dfsg-1 kicad-symbols=9.0.2-1 kicad-footprints=9.0.2-1 kicad-packages3d=9.0.2-1 ngspice=44.2+ds-1
+          apt-get install -y --no-install-recommends git ca-certificates kicad=9.0.2+dfsg-1 kicad-symbols=9.0.2-1 kicad-footprints=9.0.2-1 kicad-packages3d=9.0.2-1 ngspice=44.2+ds-1 freecad-python3=1.0.0+dfsg-8+deb13u3
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ env.SOURCE_REF }}
           persist-credentials: false
-      - name: Check lands, assembly data and electrical corners
+      - name: Validate lands, electrical corners, export drawings and check 3D assembly fit
+        shell: bash
         run: |
-          /usr/bin/python3 engineering/tests/land_patterns.py
+          set -euo pipefail
+          mkdir engineering-reports
+          /usr/bin/python3 engineering/tests/land_patterns.py | tee engineering-reports/lands.txt
           python3 engineering/assembly/export.py "$GITHUB_WORKSPACE/engineering-reports/assembly"
           python3 engineering/simulation/check.py "$GITHUB_WORKSPACE/engineering-reports/simulation"
+          PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 mechanical/handset-adapter/enclosure.py \
+            engineering-reports/case --assembly engineering-reports/assembly | tee engineering-reports/fit.txt
+          python3 engineering/assembly/cost.py engineering-reports/assembly --count 5 | tee engineering-reports/cost.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: engineering-hardware-reports
           path: engineering-reports/
-          if-no-files-found: warn
+          if-no-files-found: error
 
   voice:
     runs-on: ubuntu-24.04
@@ -39,8 +48,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ env.SOURCE_REF }}
           persist-credentials: false
-      - name: Compile the S3 profile and run controller regression tests
+      - name: Compile the S3, exercise call control and check private commissioning offline
         run: bash engineering/check-voice.sh "$GITHUB_WORKSPACE/voice-evidence"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -48,4 +58,72 @@ jobs:
           path: |
             voice-evidence/size.txt
             voice-evidence/firmware.sha256
+            voice-evidence/tests.txt
+            voice-evidence/firmware/firmware.factory.bin
+            voice-evidence/firmware/firmware.ota.bin
           if-no-files-found: error
+
+  home-assistant:
+    runs-on: ubuntu-24.04
+    container: python:3.14-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+    timeout-minutes: 40
+    steps:
+      - name: Install build tools for the Home Assistant test environment
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates ffmpeg libsndfile1 gcc g++ pkg-config libssl-dev libyaml-dev
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_REF }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: n-IA-hane/esphome-intercom
+          ref: 270cbb92f223831bb785c3173248b9fb8d32a5b7
+          path: qualification-upstream
+          persist-credentials: false
+      - name: Build local HA kit, exercise softphone and local SIP/RTP fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE"
+          python3 -m pip install -c engineering/tests/ha-constraints.txt -r qualification-upstream/requirements-ha-test.txt
+          python3 engineering/assembly/ha_kit.py qualification-upstream ha-reports/kit
+          PYTHON_BIN="$(command -v python3)" bash engineering/tests/ha-contract.sh qualification-upstream ha-reports/model
+          cd qualification-upstream
+          python3 -m pytest -q -ra --junitxml="$root/ha-reports/model/ha-integration.xml" \
+            tests/test_esphome_origination_ha.py tests/test_browser_phone_policy_ha.py tests/test_phone_control_ha.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: home-assistant-evidence
+          path: ha-reports/
+          if-no-files-found: error
+
+  candidate:
+    needs: [erc-drc, voice, home-assistant]
+    runs-on: ubuntu-24.04
+    container: debian:13@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+    timeout-minutes: 15
+    steps:
+      - run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates python3-yaml=6.0.2-1+b2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_REF }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: inputs
+      - name: Build seven separate prototype candidate archives with SHA-256 manifests
+        run: |
+          hw=inputs/engineering-hardware-reports
+          ha=inputs/home-assistant-evidence
+          python3 engineering/assembly/bundle.py --assembly "$hw/assembly" --case "$hw/case" \
+            --simulation "$hw/simulation" --model "$ha/model" --ha "$ha/kit" --voice inputs/voice-build-evidence --output candidate
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prototype-candidate-${{ env.SOURCE_REF }}
+          path: candidate/
+          if-no-files-found: error
+          compression-level: 0

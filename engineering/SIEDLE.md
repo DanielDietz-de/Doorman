@@ -86,6 +86,12 @@ The shielded 2.2 µH inductor has a catalog saturation rating of 6 A and maximum
 
 T1/T2 are Bourns LM-NP-1001-B1L. The manufacturer's REV 05/11 bottom view gives 1–4 and 8–5 winding pairs. The board top view has 7.62 mm winding span and 12.70 mm between rows. The STEP is the lead/body envelope built from that drawing. C6/C7 isolate the field-side DC operating point, and R18/R19 are omitted until the OEM bias/load is measured. The linear model includes winding resistance, inductance, leakage and nominal shunt loss. Site impedance and the field-side attenuation are bench qualification items.
 
+## Antenna and enclosure
+
+The nearest audio-ground via at x 101.240, y 48.412 mm on the audio PCB lies 1.646 mm from the projected edge of the module antenna region in the nominal assembly. A nominal 6.3 mm board separation falls short of Espressif’s 15 mm end-product recommendation. The modular stack therefore requires a radio comparison against the bare core at the same location. See the numerical limits in ABNAHME.md. Radio results have not been measured. A failed comparison requires a changed stack or antenna design before field use.
+
+[Espressif ESP32-S3 hardware design guidelines, module placement](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html)
+
 ## Manufacturer references
 
 - [Siedle 1+n handbook and NSC connection to HTS 711](https://www.siedle.de/xs_db/DOKUMENT_DB/www/Planungs_und_Installationsrichtlinien/Archiv_Planung_und_Installation/Planung_1%2Bn/Planung_Installation_1%2Bn_2004-2005_089969_DE.pdf)

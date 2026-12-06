@@ -3,6 +3,8 @@ import argparse
 import base64
 import binascii
 import hashlib
+from functools import reduce
+import operator
 import os
 from pathlib import Path
 import struct
@@ -35,9 +37,35 @@ def encode_settings(config):
         raise ValueError("use a unique, random 32-byte Noise key")
     ssid = field("wifi_ssid", 1, 32)
     password = field("wifi_password", 8, 63)
-    target = field("voip_target", 1, 96)
+    target = field("voip_target", 1, 64)
+    if target.strip() != target or any(c < 32 or c == 127 or c in b"|,;" for c in target):
+        raise ValueError("use an exact, unpadded local VoIP contact name without delimiters")
     data = PAYLOAD.pack(b"DMS3CFG1", key, ssid, password, target)
     return data + struct.pack("<I", zlib.crc32(data))
+
+
+def verify_esp_image(factory, offset, partition_end):
+    end = min(len(factory), partition_end)
+    header = factory[offset:offset+24]
+    if (len(header) != 24 or header[0] != 0xe9 or not 1 <= header[1] <= 16 or
+            int.from_bytes(header[12:14], "little") != 9 or header[23] != 1):
+        raise ValueError("invalid ESP32-S3 image header or missing validation digest")
+    checksum = 0xef
+    pos = offset + len(header)
+    for _ in range(header[1]):
+        if pos + 8 > end:
+            raise ValueError("truncated ESP segment header")
+        size = struct.unpack_from("<I", factory, pos+4)[0]
+        pos += 8
+        if size % 4 or pos + size > end:
+            raise ValueError("truncated or invalid ESP segment")
+        checksum = reduce(operator.xor, factory[pos:pos+size], checksum)
+        pos += size
+    checksum_pos = pos | 15
+    digest_pos = checksum_pos + 1
+    if (digest_pos + 32 > end or factory[checksum_pos] != checksum or
+            hashlib.sha256(factory[offset:digest_pos]).digest() != factory[digest_pos:digest_pos+32]):
+        raise ValueError("ESP image checksum or SHA-256 digest mismatch")
 
 
 def inspect_factory(factory):
@@ -57,6 +85,8 @@ def inspect_factory(factory):
                 (1, 0x40, CONFIG_OFFSET, CONFIG_SIZE, b"door_cfg")]
     if not all(row in records for row in expected):
         raise ValueError("factory image lacks the required data and application partitions")
+    verify_esp_image(factory, 0, 0x8000)
+    verify_esp_image(factory, 0x10000, 0x1d0000)
     if any(v != 0xff for v in factory[CONFIG_OFFSET:]):
         raise ValueError("the input factory image already contains unit configuration")
 

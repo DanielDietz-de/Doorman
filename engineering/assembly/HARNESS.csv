@@ -1,0 +1,16 @@
+Menge,Hersteller,MPN oder Spezifikation,Verwendung
+3,JST,XHP-2,Adapter J1 J4 J9
+5,JST,XHP-4,Adapter J2 J3 J5 J6 J7
+1,JST,XHP-6,Adapter J8
+32,JST,SXH-001T-P0.6N,Maximal bestückte Kontakte ohne Crimpausschuss für XHP-Gehäuse
+1,Littelfuse,59140-1-S-02-A,Separater Öffnerfreigabe-Auflagekontakt SPST NO bei aufgelegtem Hörer geschlossen
+1,Littelfuse,57140-000,Passender Magnet Position erst mit realer Hörerbewegung bestätigen
+2,Yageo,MFR-25FBF52-10K,10 kOhm 1 Prozent je eine Serienüberwachung am NSC
+2,Yageo,MFR-25FBF52-22K,22 kOhm 1 Prozent je ein Parallelwiderstand am NSC
+1,Siedle,NSC 602-0,Nur falls kompatibel und kein ungebundener Controller vorhanden
+1,standortabhängig,Externes isoliertes geregeltes 5-V-DC-Netzteil mindestens 1.5 A,Adapter J1
+1 Satz,standortabhängig,Isolierte Kupferlitze 24 AWG mit zu den Crimps passendem Außendurchmesser,Verdrahtung laut SIEDLE.md mit paarweise verdrillten Audioadern
+1 Satz,standortabhängig,Reversibler OEM-Zwischenstecker passend zur gemessenen Hörerrevision,Belegung und Stecker vor Bestellung bestimmen
+4,mechanisch,M2.5 x 6 Kunststoffschraube,Adapterbefestigung
+4,mechanisch,M3 x 10 Kunststoffschraube,Deckel
+2,mechanisch,Kabelbinder 2.5 mm,Zugentlastung

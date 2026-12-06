@@ -21,4 +21,4 @@ PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 mechanical/handset-adapter/encl
 bash engineering/check-voice.sh /absolute/path/to/voice
 ```
 
-The engineering exports are for bench review. The original Core 2.2.1 / Audio 2.3.0 and upstream deployment profiles remain available on the preserved reference branches.
+The candidate workflow builds separate board, enclosure, firmware, Home Assistant and verification ZIPs. See [prototype publication and physical acceptance](qualification/README.md), [qualification scope](qualification/RESULTS.md), [manufacturing instructions](assembly/FERTIGUNG.md) and [cost and availability](assembly/COSTING.md). The engineering exports are for bench review. The original Core 2.2.1 / Audio 2.3.0 and upstream deployment profiles remain available on the preserved reference branches.

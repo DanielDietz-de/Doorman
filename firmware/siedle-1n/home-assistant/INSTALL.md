@@ -1,0 +1,9 @@
+# Lokale Installation
+
+Das Archiv enthält die vollständige Home-Assistant-Integration `custom_components/voip_stack`, die mitgelieferte Browseroberfläche und die in der Manifestdatei angeforderte Python-Bibliothek. UPSTREAM.txt identifiziert die exakte Version. Die HOME-ASSISTANT-Installation, Browserberechtigungen und Benutzeranmeldung gehören zur Betriebsumgebung.
+
+Vor einer freigegebenen Installation das HA-Backup prüfen. Den Ordner `custom_components/voip_stack` unter dem Konfigurationsverzeichnis von Home Assistant bereitstellen. Falls die HA-Python-Umgebung dnspython 2.8.0 noch benötigt, bei der Erstinstallation die Paketauflösung erlauben oder die mitgelieferte Wheel-Datei über einen lokalen Paketindex bereitstellen. In einer selbst verwalteten HA-Python-Umgebung kann `python -m pip install --no-index --find-links wheels dnspython==2.8.0` denselben Schritt offline durchführen. HA OS verwaltet seine Python-Umgebung selbst. Nach Neustart die Integration „VoIP Stack“ über Geräte und Dienste hinzufügen.
+
+Das ESPHome-Gerät separat über die native API mit dem privaten Geräteschlüssel einbinden. Eine lokale Browser-Nebenstelle anlegen, den genauen Routingnamen in den Geräteeinstellungen der Doorman-Firmware hinterlegen und die in `dashboard.yaml` referenzierten Entities im Dashboard-Editor prüfen. Im VoIP-Karteneditor das Browsertelefon auswählen. Lokales HTTPS und Mikrofonberechtigung am jeweiligen Gerät prüfen. Ausschließlich autorisierten HA-Benutzern die Türbedienung zugänglich machen. Zugang zum nativen Gerät und zum lokalen SIP/RTP-Segment auf den berechtigten HA-Host einschränken.
+
+Bei der Abnahme Haustür- und Etagenruf getrennt prüfen. Rufannahme, beidseitige Sprache, Abbruch, Übernahme am Originalhörer, Öffnung nur im autorisierten Gespräch und Rückkehr in den Ruhezustand gemäß ABNAHME.md dokumentieren. Browser/Companion im Vordergrund, Hintergrund und bei gesperrtem Telefon mit getrenntem WAN testen.

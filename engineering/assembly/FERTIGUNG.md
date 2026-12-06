@@ -13,6 +13,9 @@ FR-4, Tg mindestens 135 °C, ENIG, grüne Lötstoppmaske, weiße Beschriftung, b
 
 Sichtprüfung: ESP-Modulorientierung, ES8311 mit Pin 1, TLV9002 mit korrektem DSG-WSON und Massepad, WSON-Schaltregler, FF-Pin 1 und beide Übertrager mit weißer Markierung kontrollieren. Header spiegelbildlich gegenüberliegend an den Markierungen der beiden Platinen ausrichten, Sitz des unkodierten Steckers vor dem Einschalten bestätigen. Lotbrücken, offene Lötstellen, freies Antennenfeld und Röntgenbefund der nicht einsehbaren Anschlussflächen prüfen. Alle als DNP markierten Positionen der Variante freilassen.
 
-Für den Kabelsatz passende JST-XH-Gegenstücke und die zum Leiterquerschnitt spezifizierten Crimpkontakte verwenden. Adern der beiden Audiokanäle jeweils verdrillen. Core J5/J7 und Audio J2/J3 sind Lötpunkte mit separater Zugentlastung. Am abgezogenen Kabelbaum jede Ader und die Kontaktmatrix im spannungsfreien Zustand prüfen. Unbekannte Anschlussbelegungen am konkreten Hörer anhand der Originalstation aufnehmen.
+Die Teile für den abnehmbaren Kabelsatz stehen in HARNESS.csv. Crimpreserve zusätzlich kalkulieren. Für den Kabelsatz passende JST-XH-Gegenstücke und die zum Leiterquerschnitt spezifizierten Crimpkontakte verwenden. Adern der beiden Audiokanäle jeweils verdrillen. Core J5/J7 und Audio J2/J3 sind Lötpunkte mit separater Zugentlastung. Am abgezogenen Kabelbaum jede Ader und die Kontaktmatrix im spannungsfreien Zustand prüfen. Unbekannte Anschlussbelegungen am konkreten Hörer anhand der Originalstation aufnehmen.
 
 Erst die Digitalplatinen mit begrenztem Strom und einem passiven Hörerersatz betreiben, Spannungsversorgung und sichere Grundzustände prüfen. Danach den freigegebenen isolierten Laboradapter gemäß Abnahmeplan zuschalten. Falsche oder ungeklärte Bestückung und unerwarteter Durchgang am Öffner sperren den Feldanschluss. Die Dateien, Messgrößen und Freigabeschritte sind im Lieferpaket enthalten.
+
+- [JST XH, Gehäuse und Crimpkontakte](https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf)
+- [Littelfuse 59140, zugehöriger Aktor 57140](https://www.littelfuse.com/products/sensors/speed-sensors/reed-sensors/59140)

@@ -33,15 +33,24 @@ inline uint32_t crc32(const uint8_t *bytes, size_t count) {
   return ~crc;
 }
 
-template <size_t N> bool valid_string(const char (&value)[N], size_t minimum) {
+template <size_t N> bool valid_string(const char (&value)[N], size_t minimum, size_t maximum = N - 1) {
   const auto *end = static_cast<const char *>(std::memchr(value, 0, N));
-  return end != nullptr && static_cast<size_t>(end - value) >= minimum;
+  return end != nullptr && static_cast<size_t>(end - value) >= minimum && static_cast<size_t>(end - value) <= maximum;
+}
+
+inline bool valid_target(const char (&value)[97]) {
+  if (!valid_string(value, 1, 64) || std::strpbrk(value, "|,;\r\n") != nullptr) return false;
+  for (const char *p = value; *p; ++p) {
+    const auto c = static_cast<unsigned char>(*p);
+    if (c < 32 || c == 127) return false;
+  }
+  return value[0] != ' ' && value[std::strlen(value) - 1] != ' ';
 }
 
 inline bool valid_settings(const UnitSettings &settings) {
   return !std::memcmp(settings.magic, "DMS3CFG1", 8) &&
-         valid_string(settings.wifi_name, 1) && valid_string(settings.wifi_password, 8) &&
-         valid_string(settings.target, 1) &&
+         valid_string(settings.wifi_name, 1) && valid_string(settings.wifi_password, 8, 63) &&
+         valid_target(settings.target) &&
          std::any_of(std::begin(settings.noise_key), std::end(settings.noise_key),
                      [](uint8_t b) { return b != 0; }) &&
          settings.checksum == crc32(reinterpret_cast<const uint8_t *>(&settings), offsetof(UnitSettings, checksum));
