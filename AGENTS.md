@@ -1,0 +1,7 @@
+# Doorman engineering policy
+
+This fork develops a locally controlled Siedle 1+n intercom with Home Assistant integration, including bidirectional speech. The original upstream dev baseline is 59ba13bdeb42a775a8572e9f620e910ae7a728bd (core 2.2.1, audio 2.3.0). Preserve upstream history and license. Use engineering/siedle-1n as the integration branch and feature branches/worktrees for changes. Do not push upstream or to the preserved master/dev branches.
+
+Use a dedicated hardware/embedded development host and local tools; use only isolated GitHub-hosted CI for this public repository. Never commit production credentials, internal network details, real audio recordings, or private evidence. Keep real deployment and manufacturing behind explicit approval. Use local component/package references for development; pin and audit all release dependencies and remove upstream cloud/resource dependencies from the finished design.
+
+Before release, demonstrate zero unresolved ERC/DRC/parity/unconnected findings (document any justified exclusions), validated schematics/PCB/BOM/CPL, reproducible fabrication outputs, firmware build and tests, protection against electrical faults, and physical Siedle compatibility. Never treat simulation, successful compilation, or baseline exports as proof of electrical safety or working bidirectional speech. Obtain the actual Siedle model and interface measurements before hardware validation. No fabrication orders, flash/deployment or production connection without approval.
