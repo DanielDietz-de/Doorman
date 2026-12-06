@@ -1,0 +1,113 @@
+name: Publish qualified Siedle prototype
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  recover-tested:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/engineering/siedle-1n'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      artifact: ${{ steps.transfer.outputs.artifact-id }}
+    steps:
+      - name: Retrieve the operator-selected draft with draft visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/engineering/qualification/physical.json?ref=$GITHUB_SHA" > record.json
+          tested="$(jq -er .tested_commit record.json)"
+          draft="$(jq -er .tested_draft record.json)"
+          [[ "$tested" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$draft" =~ ^siedle-s0\.1-candidate-${tested:0:12}-r[0-9]+a[0-9]+$ ]]
+          test "$(gh release view "$draft" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
+          gh release download "$draft" --repo "$GITHUB_REPOSITORY" --dir candidate
+      - id: transfer
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tested-draft-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate/
+          if-no-files-found: error
+          compression-level: 0
+
+  qualify:
+    needs: recover-tested
+    if: github.event_name == 'push' && github.ref == 'refs/heads/engineering/siedle-1n'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+    outputs:
+      tag: ${{ steps.record.outputs.tag }}
+      manifest: ${{ steps.record.outputs.manifest }}
+      artifact: ${{ steps.approved.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.recover-tested.outputs.artifact }}
+          merge-multiple: true
+          path: candidate
+      - name: Require accepted installation, original tested artifacts and green integrated build
+        id: record
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/issues/3" --jq '.state + "/" + .state_reason')" = closed/completed
+          record=engineering/qualification/physical.json
+          tested="$(jq -er .tested_commit "$record")"
+          [[ "$tested" =~ ^[0-9a-f]{40}$ ]]
+          draft="$(jq -er .tested_draft "$record")"
+          [[ "$draft" =~ ^siedle-s0\.1-candidate-${tested:0:12}-r([0-9]+)a([0-9]+)$ ]]
+          run="${BASH_REMATCH[1]}"
+          attempt="${BASH_REMATCH[2]}"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/$attempt" | jq -e --arg sha "$tested" \
+            '.head_sha == $sha and .head_branch == "engineering/siedle-1n" and .event == "push" and .path == ".github/workflows/engineering-hardware.yml" and .conclusion == "success"'
+          python3 engineering/qualification/verify_release.py candidate
+          echo "tag=$(jq -er .release_tag "$record")" >> "$GITHUB_OUTPUT"
+          echo "manifest=$(jq -er .tested_manifest_sha256 "$record")" >> "$GITHUB_OUTPUT"
+      - id: approved
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualified-release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate/
+          if-no-files-found: error
+          compression-level: 0
+  publish:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.qualify.outputs.artifact }}
+          merge-multiple: true
+          path: candidate
+      - name: Publish reviewed bytes as a prototype prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.qualify.outputs.tag }}
+          TESTED_MANIFEST: ${{ needs.qualify.outputs.manifest }}
+        run: |
+          set -euo pipefail
+          (cd candidate && echo "$TESTED_MANIFEST  SHA256SUMS" | sha256sum --strict --check && sha256sum --strict --check SHA256SUMS)
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq .object.sha)" = "$GITHUB_SHA"
+            test "$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isPrerelease,isDraft --jq '(.isPrerelease and (.isDraft | not))')" = true
+            gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" -D existing
+            diff -qr candidate existing
+            exit 0
+          fi
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Prototypenrelease Doorman S3 S0.1 · $RELEASE_TAG" \
+            --notes "Prototypenstand mit dokumentierter physischer Abnahme. Prüfergebnisse und Betreiberfreigabe siehe Issue #3. Keine Serienfreigabe." candidate/*

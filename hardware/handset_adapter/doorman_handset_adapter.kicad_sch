@@ -1,0 +1,4405 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "ab6b73d9-e95b-5aec-8abd-c739e65e22cf") (paper "A2") (title_block (title "Handset adapter, isolated audio and manual bypass") (rev "S0.1"))
+(lib_symbols
+	(symbol "Connector_Generic:Conn_01x06"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x06"
+			(at 0 -10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Conn_01x06_1_1"
+			(rectangle
+				(start -1.27 6.35)
+				(end 1.27 -8.89)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 5.207)
+				(end 0 4.953)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -7.493)
+				(end 0 -7.747)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -7.62 0)
+				(length 3.81)
+				(name "Pin_6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Timer:LTC6993xS6-1"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -5.08 6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LTC6993xS6-1"
+			(at 7.62 6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+			(at 0 -10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/69931234fc.pdf"
+			(at 1.27 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "TimerBlox Monostable Pulse Generator (One Shot), Rising-edge input, non-retriggerable, TSOT-23-6"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "Timer TimerBlox monostable pulse"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "TSOT*23*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "LTC6993xS6-1_0_1"
+			(rectangle
+				(start -6.35 5.08)
+				(end 6.35 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "LTC6993xS6-1_1_1"
+			(pin input line
+				(at -10.16 2.54 0)
+				(length 3.81)
+				(name "DIV"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 0 0)
+				(length 3.81)
+				(name "TRIG"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -10.16 -2.54 0)
+				(length 3.81)
+				(name "SET"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 7.62 270)
+				(length 2.54)
+				(name "V+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 0 180)
+				(length 3.81)
+				(name "OUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "power:PWR_FLAG"
+		(power)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Transistor_FET:Q_NMOS_GSD"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q_NMOS_GSD"
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "N-MOSFET transistor, gate/source/drain"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "transistor NMOS N-MOS N-MOSFET"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Q_NMOS_GSD_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 0.381) (xy 3.683 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Q_NMOS_GSD_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Regulator_Switching:TPS62170DSG"
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -7.62 11.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TPS62170DSG"
+			(at -1.27 11.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_SON:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias"
+			(at 3.81 -8.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tps62170.pdf"
+			(at 0 13.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "500mA Step-Down Converter with DCS-Control, adjustable output, 3-17V input voltage, WSON-8"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "step-down dc-dc buck regulator"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "WSON*EP*2x2mm*P0.5mm*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "TPS62170DSG_0_1"
+			(rectangle
+				(start -7.62 10.16)
+				(end 7.62 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "TPS62170DSG_1_1"
+			(pin power_in line
+				(at -10.16 7.62 0)
+				(length 2.54)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 5.08 0)
+				(length 2.54)
+				(name "EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at -10.16 -2.54 0)
+				(length 2.54)
+				(name "PG"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 -10.16 90)
+				(length 2.54)
+				(name "PAD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -10.16 90)
+				(length 2.54)
+				(name "PGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 2.54 -10.16 90)
+				(length 2.54)
+				(name "AGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 7.62 180)
+				(length 2.54)
+				(name "SW"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 10.16 5.08 180)
+				(length 2.54)
+				(name "VOS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(name "FB"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Device:L"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "L"
+			(at -1.27 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "L"
+			(at 1.905 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Inductor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "inductor choke coil reactor magnetic"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "L_0_1"
+			(arc
+				(start 0 2.54)
+				(mid 0.6323 1.905)
+				(end 0 1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 1.27)
+				(mid 0.6323 0.635)
+				(end 0 0)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 0)
+				(mid 0.6323 -0.635)
+				(end 0 -1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 -1.27)
+				(mid 0.6323 -1.905)
+				(end 0 -2.54)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "L_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Device:D_Schottky"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D_Schottky"
+			(at 0 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "diode Schottky"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "D_Schottky_0_1"
+			(polyline
+				(pts
+					(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_Schottky_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "74xGxx:74AUC1G74"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -5.08 10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74AUC1G74"
+			(at 10.16 -10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single D Flip-Flop, Low-Voltage CMOS"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "Single D Flip-Flop D CMOS"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "SSOP* VSSOP*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "74AUC1G74_0_1"
+			(rectangle
+				(start -7.62 7.62)
+				(end 7.62 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "74AUC1G74_1_1"
+			(pin input line
+				(at -12.7 5.08 0)
+				(length 5.08)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input clock
+				(at -12.7 -5.08 0)
+				(length 5.08)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -2.54 12.7 270)
+				(length 5.08)
+				(name "~{PRE}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -2.54 -12.7 90)
+				(length 5.08)
+				(name "~{CLR}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 2.54 12.7 270)
+				(length 5.08)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 2.54 -12.7 90)
+				(length 5.08)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 12.7 5.08 180)
+				(length 5.08)
+				(name "Q"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 12.7 -5.08 180)
+				(length 5.08)
+				(name "~{Q}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "74xGxx:74LVC1G17"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74LVC1G17"
+			(at 0 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at -2.54 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf"
+			(at 0 -6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single Schmitt Buffer Gate, Low-Voltage CMOS"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "Single Gate Buff Schmitt LVC CMOS"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23* SOT?553* Texas?R-PDSO-G5?DCK* Texas?R-PDSO-N5?DRL* Texas?X2SON*0.8x0.8mm*P0.48mm*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "74LVC1G17_0_1"
+			(polyline
+				(pts
+					(xy -7.62 6.35) (xy -7.62 -6.35) (xy 5.08 0) (xy -7.62 6.35)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.81 -1.27) (xy -2.54 -1.27) (xy -2.54 1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 -1.27) (xy -1.27 -1.27) (xy -1.27 1.27) (xy 0 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "74LVC1G17_1_1"
+			(pin input line
+				(at -12.7 0 0)
+				(length 5.08)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at -7.62 5.08 180)
+				(length 5.08)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -5.08 10.16 270)
+				(length 5.08)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -5.08 -10.16 90)
+				(length 5.08)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 0 180)
+				(length 5.08)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "74xGxx:74LVC1G11"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -5.08 10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74LVC1G11"
+			(at 7.62 -10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single AND 3-Input Gate, Low-Voltage CMOS"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "Single Gate AND triple LVC CMOS"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "SOT* SG-*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "74LVC1G11_0_1"
+			(arc
+				(start 0 6.35)
+				(mid 6.3224 0)
+				(end 0 -6.35)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -6.35) (xy -7.62 -6.35) (xy -7.62 6.35) (xy 0 6.35)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "74LVC1G11_1_1"
+			(pin input line
+				(at -15.24 5.08 0)
+				(length 7.62)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 0 0)
+				(length 7.62)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -5.08 0)
+				(length 7.62)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 10.16 270)
+				(length 3.81)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -10.16 90)
+				(length 3.81)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 12.7 0 180)
+				(length 6.35)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Connector_Generic:Conn_01x02"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x02"
+			(at 0 -5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Conn_01x02_1_1"
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Connector_Generic:Conn_01x04"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x04"
+			(at 0 -7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Conn_01x04_1_1"
+			(rectangle
+				(start -1.27 3.81)
+				(end 1.27 -6.35)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Relay:G6K-2"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "K"
+			(at 16.51 3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "G6K-2"
+			(at 16.51 1.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Miniature 2-pole relay, Single-side Stable"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "Miniature Relay Dual Pole DPDT Omron"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Relay*DPDT*Omron*G6K?2*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "G6K-2_0_0"
+			(text "+"
+				(at -9.271 2.921 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		)
+		(symbol "G6K-2_0_1"
+			(rectangle
+				(start -15.24 5.08)
+				(end 15.24 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -13.335 1.905)
+				(end -6.985 -1.905)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -12.7 -1.905) (xy -7.62 1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -10.16 5.08) (xy -10.16 1.905)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -10.16 -5.08) (xy -10.16 -1.905)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -6.985 0) (xy -6.35 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.715 0) (xy -5.08 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.445 0) (xy -3.81 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.175 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 5.08) (xy -2.54 2.54) (xy -1.905 3.175) (xy -2.54 3.81)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.905 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.635 0) (xy 0 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -2.54) (xy -1.905 3.81)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -2.54) (xy 0 -5.08)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.905 0) (xy 2.54 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 5.08) (xy 2.54 2.54) (xy 1.905 3.175) (xy 2.54 3.81)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.175 0) (xy 3.81 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.445 0) (xy 5.08 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 5.715 0) (xy 6.35 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 6.985 0) (xy 7.62 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 7.62 5.08) (xy 7.62 2.54) (xy 8.255 3.175) (xy 7.62 3.81)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 8.255 0) (xy 8.89 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 10.16 -2.54) (xy 8.255 3.81)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 10.16 -2.54) (xy 10.16 -5.08)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 12.7 5.08) (xy 12.7 2.54) (xy 12.065 3.175) (xy 12.7 3.81)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "G6K-2_1_1"
+			(pin passive line
+				(at -10.16 7.62 270)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -10.16 -7.62 90)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -2.54 7.62 270)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 7.62 270)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 7.62 270)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 10.16 -7.62 90)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 7.62 270)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "Transformer:TR1-SO8"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TR"
+			(at 0 6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TR1-SO8"
+			(at 0 -6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "TR1-SO8_0_1"
+			(polyline
+				(pts
+					(xy -2.54 5.08) (xy -1.524 5.08) (xy -1.524 3.048) (xy -1.524 3.048)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -1.524 3.048)
+				(mid -0.7653 2.286)
+				(end -1.524 1.524)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -1.524 1.524)
+				(mid -0.7653 0.762)
+				(end -1.524 0)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -1.524 0)
+				(mid -0.7653 -0.762)
+				(end -1.524 -1.524)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -1.524 -1.524)
+				(mid -0.7653 -2.286)
+				(end -1.524 -3.048)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.524 -3.048) (xy -1.524 -5.08) (xy -2.54 -5.08) (xy -2.54 -5.08)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -0.254 2.921)
+				(end 0.254 1.651)
+				(stroke
+					(width 0.0254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(rectangle
+				(start -0.254 1.397)
+				(end 0.254 0.127)
+				(stroke
+					(width 0.0254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(rectangle
+				(start -0.254 -0.127)
+				(end 0.254 -1.397)
+				(stroke
+					(width 0.0254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(rectangle
+				(start -0.254 -1.651)
+				(end 0.254 -2.921)
+				(stroke
+					(width 0.0254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.524 3.048) (xy 1.524 5.08) (xy 2.54 5.08) (xy 2.54 5.08)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 1.524 1.524)
+				(mid 0.7653 2.286)
+				(end 1.524 3.048)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 1.524 0)
+				(mid 0.7653 0.762)
+				(end 1.524 1.524)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 1.524 -1.524)
+				(mid 0.7653 -0.762)
+				(end 1.524 0)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 1.524 -3.048)
+				(mid 0.7653 -2.286)
+				(end 1.524 -1.524)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -5.08) (xy 1.524 -5.08) (xy 1.524 -3.048) (xy 1.524 -3.048)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TR1-SO8_1_1"
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 5.08 180)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -5.08 180)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(text "Power and cradle interlock" (exclude_from_sim no) (at 21.59 19.050 0) (effects (font (size 2 2)) (justify left)) (uuid "4c6d3748-503d-57af-b280-a63298e09f00"))
+(wire (pts (xy 30.480 33.020) (xy 25.400 33.020)) (stroke (width 0) (type default)) (uuid "0c43d480-5829-50ce-ab4a-c2fedb07cbe5"))
+(label "P5" (at 25.400 33.020 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "d55a99bc-29b6-5afb-84c3-3c8c4adfcac1"))
+(wire (pts (xy 30.480 35.560) (xy 25.400 35.560)) (stroke (width 0) (type default)) (uuid "f6dd283d-0fdd-56e7-88f6-b3ca1b22fe40"))
+(label "DG" (at 25.400 35.560 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "1c988923-2d88-5615-88c2-6cf83378b1da"))
+(symbol (lib_id "Connector_Generic:Conn_01x02") (at 35.560 33.020 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "232bc0d5-30c9-5cd1-96ed-cd7de2725a06") (property "Reference" "J1" (at 41.910 27.940 0) (effects (font (size 1 1)) ))
+(property "Value" "5V SELV" (at 41.910 25.400 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (at 35.560 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "B2B-XH-A(LF)(SN)" (at 35.560 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C158012" (at 35.560 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "1bded278-2fe0-5f6d-ab18-af895430519a"))
+(pin "2" (uuid "cc190f00-1e5f-5437-b012-fe0d9ddcc127"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "J1") (unit 1)))))
+(wire (pts (xy 91.440 30.480) (xy 86.360 30.480)) (stroke (width 0) (type default)) (uuid "7e50afab-7f26-5a5b-b52c-45e6939fa8e8"))
+(label "V33" (at 86.360 30.480 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "f7a56d12-9016-554f-8fa6-b3880740eb09"))
+(wire (pts (xy 91.440 33.020) (xy 86.360 33.020)) (stroke (width 0) (type default)) (uuid "a82390fd-698b-5d85-97dd-d751cc153d71"))
+(label "DG" (at 86.360 33.020 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "4ecd5f17-1de4-54ed-bd3e-b7ec0654af04"))
+(wire (pts (xy 91.440 35.560) (xy 86.360 35.560)) (stroke (width 0) (type default)) (uuid "9feeb9d5-63d7-5506-988c-f5db4fe96710"))
+(label "ENABLE" (at 86.360 35.560 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "3106e41c-dead-5f26-bd88-740598bfd91f"))
+(wire (pts (xy 91.440 38.100) (xy 86.360 38.100)) (stroke (width 0) (type default)) (uuid "24398eb7-5d73-57cd-96eb-dc9692b3e07f"))
+(label "SEATED" (at 86.360 38.100 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "dedca31f-868a-5ab3-8869-5eaeeeb494ee"))
+(symbol (lib_id "Connector_Generic:Conn_01x04") (at 96.520 33.020 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7046bdd7-9cd2-59b8-8c13-1b4c2333bd40") (property "Reference" "J2" (at 102.870 27.940 0) (effects (font (size 1 1)) ))
+(property "Value" "Core power and inhibit" (at 102.870 25.400 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical" (at 96.520 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "B4B-XH-A(LF)(SN)" (at 96.520 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C144395" (at 96.520 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "9edbcedd-7846-5f7b-a915-a3bbe9dec241"))
+(pin "2" (uuid "e8b4f1c5-8a55-5aa3-9693-3a446f8679be"))
+(pin "3" (uuid "3c169325-fabc-5e4c-a73e-31e9517eec92"))
+(pin "4" (uuid "8bed231c-9a34-5941-8361-4d8707549ff9"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "J2") (unit 1)))))
+(wire (pts (xy 152.400 33.020) (xy 147.320 33.020)) (stroke (width 0) (type default)) (uuid "41967827-0e62-5a44-82a4-3c32fafac5f6"))
+(label "P5" (at 147.320 33.020 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "6ec897ff-f570-5e08-ad5a-f6957d1bde19"))
+(wire (pts (xy 152.400 35.560) (xy 147.320 35.560)) (stroke (width 0) (type default)) (uuid "ddd6ccd6-8a35-5c81-a02d-0c232237abbe"))
+(label "COILP" (at 147.320 35.560 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "7c3abf9c-0399-5279-8b5f-1caf7d807d06"))
+(symbol (lib_id "Connector_Generic:Conn_01x02") (at 157.480 33.020 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d0f83375-13fc-5f4b-98c4-96d4a65c12db") (property "Reference" "J4" (at 163.830 27.940 0) (effects (font (size 1 1)) ))
+(property "Value" "Cradle dry contact" (at 163.830 25.400 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (at 157.480 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "B2B-XH-A(LF)(SN)" (at 157.480 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C158012" (at 157.480 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "5b6c651e-1623-5f19-98b2-5f4087cfcc56"))
+(pin "2" (uuid "362a81d4-0cc1-526a-8279-7fa1e2c1cbd5"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "J4") (unit 1)))))
+(wire (pts (xy 208.280 25.400) (xy 203.200 25.400)) (stroke (width 0) (type default)) (uuid "e2615b07-4d4e-50e1-b46c-d1d63cc0f259"))
+(label "P5" (at 203.200 25.400 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "f1e0430f-eb05-59c7-9dd8-00b89c4a0e2a"))
+(wire (pts (xy 208.280 27.940) (xy 203.200 27.940)) (stroke (width 0) (type default)) (uuid "f5287d3c-ffe9-5715-8805-494e565b944c"))
+(label "P5" (at 203.200 27.940 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "2ce1e3d0-4010-5592-b35b-d12559e16939"))
+(no_connect (at 208.280 35.560) (uuid "1693ff1b-3981-5c9f-9e95-d91b9624082a"))
+(wire (pts (xy 215.900 43.180) (xy 215.900 46.990)) (stroke (width 0) (type default)) (uuid "18fbc291-514d-5f43-bb5f-efaef9145f8b"))
+(label "DG" (at 215.900 46.990 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "aa09260f-33bb-5f1c-b48b-830ccbb6e77c"))
+(wire (pts (xy 218.440 43.180) (xy 218.440 46.990)) (stroke (width 0) (type default)) (uuid "a2701a18-b73e-5081-8a52-7280c30d49f7"))
+(label "DG" (at 218.440 46.990 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "1fcb53b1-e8b0-542a-a079-ba7f5e72c08d"))
+(wire (pts (xy 220.980 43.180) (xy 220.980 46.990)) (stroke (width 0) (type default)) (uuid "bbfa9bf2-f857-5ee5-a094-232f916a992f"))
+(label "DG" (at 220.980 46.990 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "34c096bb-87f8-5fc5-bd38-ecd5e21eceb9"))
+(wire (pts (xy 228.600 25.400) (xy 233.680 25.400)) (stroke (width 0) (type default)) (uuid "7f527f0e-09c7-560b-8d33-534a31507950"))
+(label "SW" (at 233.680 25.400 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "3e126adb-9850-5fd7-b748-09404980856c"))
+(wire (pts (xy 228.600 27.940) (xy 233.680 27.940)) (stroke (width 0) (type default)) (uuid "b3a6b98c-4031-53d8-b2fc-346f88ad7de1"))
+(label "V33" (at 233.680 27.940 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "a69ab926-0a63-5cdf-90dc-bce91d725ff2"))
+(wire (pts (xy 228.600 30.480) (xy 233.680 30.480)) (stroke (width 0) (type default)) (uuid "0fbf6e46-e067-5a59-800f-f4e800f243e7"))
+(label "DG" (at 233.680 30.480 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "2bc29edc-5b11-532c-86ca-f4841d61ca9d"))
+(symbol (lib_id "Regulator_Switching:TPS62170DSG") (at 218.440 33.020 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6060e4ee-253b-5b4c-843d-d383c2e0c968") (property "Reference" "U1" (at 224.790 27.940 0) (effects (font (size 1 1)) ))
+(property "Value" "TPS62162DSGR" (at 224.790 25.400 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Package_SON:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm" (at 218.440 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "TPS62162DSGR" (at 218.440 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C40256" (at 218.440 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(pin "2" (uuid "38bd22fe-a14f-54b2-922f-238bcfc77096"))
+(pin "3" (uuid "04b87163-6185-593b-9c3f-3afdaf5ce41c"))
+(pin "8" (uuid "977232d0-75f2-5eb6-aca9-a498cc2ec8d2"))
+(pin "9" (uuid "e6bd06c6-e179-5ba2-a3cb-ad9b85c2a2ee"))
+(pin "1" (uuid "faa88c85-3df8-53ce-a99d-62ca162cb1c3"))
+(pin "4" (uuid "89cc70eb-0d9c-56df-afa8-878564093a9d"))
+(pin "7" (uuid "a77b6cf9-dae4-592f-a143-92395bc6f2ef"))
+(pin "6" (uuid "a8e80859-84d4-5b4d-a293-470d9897d13a"))
+(pin "5" (uuid "9e5d5f9b-ef30-58e6-b38e-b63638511339"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "U1") (unit 1)))))
+(wire (pts (xy 279.400 29.210) (xy 279.400 25.400)) (stroke (width 0) (type default)) (uuid "fd23b2ec-5410-5450-add0-8fae61aaae32"))
+(label "SW" (at 279.400 25.400 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "04f8efa7-e708-5f3b-b28e-d5f2d298c6b1"))
+(wire (pts (xy 279.400 36.830) (xy 279.400 40.640)) (stroke (width 0) (type default)) (uuid "a7243a1f-fc43-5717-8ccd-b6496cad9d26"))
+(label "V33" (at 279.400 40.640 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "40d41a94-be0b-5f0d-bd98-e62b4361f6a3"))
+(symbol (lib_id "Device:L") (at 279.400 33.020 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9ff3db0b-6c37-5450-ab7b-0a052a998c35") (property "Reference" "L1" (at 285.750 27.940 0) (effects (font (size 1 1)) ))
+(property "Value" "2.2uH" (at 285.750 25.400 0) (effects (font (size 1 1)) ))
+(property "Footprint" "DoormanAdapter:SRP4020TA" (at 279.400 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "SRP4020TA-2R2M" (at 279.400 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C719179" (at 279.400 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "e9cc858d-bc55-583c-a482-ade081c43651"))
+(pin "2" (uuid "e2572ceb-b3a8-5ff0-be37-1c397219989e"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "L1") (unit 1)))))
+(wire (pts (xy 340.360 29.210) (xy 340.360 25.400)) (stroke (width 0) (type default)) (uuid "3240f079-e06e-5095-acb0-5e5b43f07cee"))
+(label "P5" (at 340.360 25.400 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "74ddb695-f14a-5d24-bd89-c8bc476192cc"))
+(wire (pts (xy 340.360 36.830) (xy 340.360 40.640)) (stroke (width 0) (type default)) (uuid "7254c287-4f4e-5543-8244-177be46cb9dc"))
+(label "DG" (at 340.360 40.640 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "226f430e-b137-5bbc-86cd-ee79828450b9"))
+(symbol (lib_id "Device:C") (at 340.360 33.020 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b2dae959-b051-55da-b38b-69875f8a9159") (property "Reference" "C1" (at 346.710 27.940 0) (effects (font (size 1 1)) ))
+(property "Value" "10uF" (at 346.710 25.400 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 340.360 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "CL31B106KBHNNNE" (at 340.360 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C89632" (at 340.360 33.020 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "3ca250e5-87d1-5f4e-9b07-27f78fdfc1bf"))
+(pin "2" (uuid "2bd0c9ce-72ab-5bb3-bf5d-7d229d7f0cef"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "C1") (unit 1)))))
+(wire (pts (xy 35.560 59.690) (xy 35.560 55.880)) (stroke (width 0) (type default)) (uuid "40a65017-4464-5e63-b276-e46cd273e24f"))
+(label "V33" (at 35.560 55.880 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "416477b4-3745-5c67-b3ff-1e6f7d3b742e"))
+(wire (pts (xy 35.560 67.310) (xy 35.560 71.120)) (stroke (width 0) (type default)) (uuid "2770eaba-bc08-5534-9934-1239b122c650"))
+(label "DG" (at 35.560 71.120 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "e6c2e345-2ec2-599c-86bd-58730577f174"))
+(symbol (lib_id "Device:C") (at 35.560 63.500 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "05aeeb5d-2730-5d52-a9b9-e9b3f782b04b") (property "Reference" "C2" (at 41.910 58.420 0) (effects (font (size 1 1)) ))
+(property "Value" "10uF" (at 41.910 55.880 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 35.560 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "CL31B106KBHNNNE" (at 35.560 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C89632" (at 35.560 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "de2dbce4-511d-57a5-9164-77789192acc7"))
+(pin "2" (uuid "85f2c991-33c1-52e5-8bdf-b496af16df88"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "C2") (unit 1)))))
+(wire (pts (xy 96.520 59.690) (xy 96.520 55.880)) (stroke (width 0) (type default)) (uuid "9fdb9d3d-51a9-53a4-b941-367b73b5e40c"))
+(label "V33" (at 96.520 55.880 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b5144ecf-3778-5eaf-a11e-96f9ae646208"))
+(wire (pts (xy 96.520 67.310) (xy 96.520 71.120)) (stroke (width 0) (type default)) (uuid "ece17e4d-fc4a-5dc9-9604-c8954e0b47c6"))
+(label "DG" (at 96.520 71.120 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "9aa3cdf9-7e3a-53e8-ad61-63e7ca812a60"))
+(symbol (lib_id "Device:C") (at 96.520 63.500 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1bab8ca0-cbcd-5069-851a-f8e885cba844") (property "Reference" "C3" (at 102.870 58.420 0) (effects (font (size 1 1)) ))
+(property "Value" "10uF" (at 102.870 55.880 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 96.520 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "CL31B106KBHNNNE" (at 96.520 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C89632" (at 96.520 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "02bcfc30-ca2f-5a40-9842-480e4fd9290c"))
+(pin "2" (uuid "0f3f5f10-72c8-53e4-9191-202ebe7c5b80"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "C3") (unit 1)))))
+(wire (pts (xy 157.480 59.690) (xy 157.480 55.880)) (stroke (width 0) (type default)) (uuid "9f72745e-d27f-5ec3-8960-86f9ac25c249"))
+(label "COILP" (at 157.480 55.880 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "ee539731-46b5-5141-8d17-05ad1a976062"))
+(wire (pts (xy 157.480 67.310) (xy 157.480 71.120)) (stroke (width 0) (type default)) (uuid "46aa5b7a-12c2-555e-803a-6f563d66a497"))
+(label "SEATED" (at 157.480 71.120 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "fb3cacd5-c502-5aef-b2cf-59515513b8bd"))
+(symbol (lib_id "Device:R") (at 157.480 63.500 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3ac7e29f-85f4-501e-be68-6eebd67868ec") (property "Reference" "R1" (at 163.830 58.420 0) (effects (font (size 1 1)) ))
+(property "Value" "10K" (at 163.830 55.880 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 157.480 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1002T5E" (at 157.480 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C25804" (at 157.480 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "25ea6f1e-f795-51eb-9530-28de79ed6179"))
+(pin "2" (uuid "a1795e9a-ad99-5281-921e-1e7015d7b2a7"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R1") (unit 1)))))
+(wire (pts (xy 218.440 59.690) (xy 218.440 55.880)) (stroke (width 0) (type default)) (uuid "11841cb1-8d2c-5987-8f5b-0fa1cf785bd7"))
+(label "SEATED" (at 218.440 55.880 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "78ba5fbb-1a21-5d3b-bdcd-e7012718f46d"))
+(wire (pts (xy 218.440 67.310) (xy 218.440 71.120)) (stroke (width 0) (type default)) (uuid "b42ccfea-508c-5a77-bf1e-df8a4c318d0a"))
+(label "DG" (at 218.440 71.120 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "ccfe2ad7-1770-548c-9d5d-4b7eb54ada43"))
+(symbol (lib_id "Device:R") (at 218.440 63.500 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "83186827-bc94-5f63-bacf-61565ec8d273") (property "Reference" "R2" (at 224.790 58.420 0) (effects (font (size 1 1)) ))
+(property "Value" "15K" (at 224.790 55.880 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 218.440 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1502T5E" (at 218.440 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C22809" (at 218.440 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "ec011c81-88a0-5294-92dc-df13b48075d6"))
+(pin "2" (uuid "08cc3547-5bb3-541d-b384-b5bbbf5295f8"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R2") (unit 1)))))
+(wire (pts (xy 279.400 59.690) (xy 279.400 55.880)) (stroke (width 0) (type default)) (uuid "fbde2f3f-ac98-54b0-b156-cbf262523778"))
+(label "ENABLE" (at 279.400 55.880 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "da8744ea-59b0-5eeb-a327-6f979d41b459"))
+(wire (pts (xy 279.400 67.310) (xy 279.400 71.120)) (stroke (width 0) (type default)) (uuid "eb1f5abe-5824-5162-9595-4c46212a91b9"))
+(label "DG" (at 279.400 71.120 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "416e759e-be0e-510b-a305-fc5aec26de57"))
+(symbol (lib_id "Device:R") (at 279.400 63.500 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7fd2c456-3dc2-57e6-a742-5df82923719d") (property "Reference" "R3" (at 285.750 58.420 0) (effects (font (size 1 1)) ))
+(property "Value" "10K" (at 285.750 55.880 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 279.400 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1002T5E" (at 279.400 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C25804" (at 279.400 63.500 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "7cb6cc5c-50db-5eaf-b894-f65de80f30c0"))
+(pin "2" (uuid "4786731c-d002-53e8-893f-91afcc23cbf7"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R3") (unit 1)))))
+(text "Hook watchdog and release timer" (exclude_from_sim no) (at 21.59 80.010 0) (effects (font (size 2 2)) (justify left)) (uuid "e0baf615-e736-5091-a3cd-530ade7c7fb5"))
+(wire (pts (xy 30.480 91.440) (xy 25.400 91.440)) (stroke (width 0) (type default)) (uuid "7e401379-15f9-54f2-83f9-791d028b0685"))
+(label "HB" (at 25.400 91.440 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "07ab22b5-2997-51ee-b428-1c73ba6ad864"))
+(wire (pts (xy 30.480 93.980) (xy 25.400 93.980)) (stroke (width 0) (type default)) (uuid "fc6fcfc0-6457-5338-90d6-9b810ce81aa2"))
+(label "DG" (at 25.400 93.980 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "9479d27d-712c-5a31-aee5-53c30c718b33"))
+(wire (pts (xy 30.480 96.520) (xy 25.400 96.520)) (stroke (width 0) (type default)) (uuid "1a002695-30d4-56d1-ab6b-b8c3d4917d63"))
+(label "V33" (at 25.400 96.520 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "c6f43fac-c453-5edd-9b78-a4485cd3497a"))
+(wire (pts (xy 30.480 99.060) (xy 25.400 99.060)) (stroke (width 0) (type default)) (uuid "f7222942-8626-54fa-82db-37f647b3e0e6"))
+(label "TRIGGER" (at 25.400 99.060 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "07e9d56d-2be0-58a7-b31d-169d3d0cb0e9"))
+(symbol (lib_id "Connector_Generic:Conn_01x04") (at 35.560 93.980 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c0260086-9849-5c99-b81d-238fea1ac861") (property "Reference" "J3" (at 41.910 88.900 0) (effects (font (size 1 1)) ))
+(property "Value" "Heartbeat and release" (at 41.910 86.360 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical" (at 35.560 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "B4B-XH-A(LF)(SN)" (at 35.560 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C144395" (at 35.560 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "3d609ace-c601-5b89-8ab5-9a1d6a5d0ca8"))
+(pin "2" (uuid "63fd8a0f-53ee-5637-9b2b-ea7e0ea288ef"))
+(pin "3" (uuid "1b3465bc-5f37-5b75-b8ef-cc8593817322"))
+(pin "4" (uuid "0aac4a43-9aee-5028-b119-b2f856682f23"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "J3") (unit 1)))))
+(wire (pts (xy 81.280 88.900) (xy 76.200 88.900)) (stroke (width 0) (type default)) (uuid "e76fabdb-9825-57f7-942e-3ce39633d814"))
+(label "CRADLE_OK" (at 76.200 88.900 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "7cb7b256-b407-5a47-9e68-d9f57a17e951"))
+(wire (pts (xy 81.280 93.980) (xy 76.200 93.980)) (stroke (width 0) (type default)) (uuid "2ad64eac-4077-507c-916a-05a0ac6c0aee"))
+(label "EN_WD" (at 76.200 93.980 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "6a4c8921-8d52-5722-8500-8794689df165"))
+(wire (pts (xy 81.280 99.060) (xy 76.200 99.060)) (stroke (width 0) (type default)) (uuid "76e9bea5-616d-535f-b805-d288dfffd2a5"))
+(label "ENABLE" (at 76.200 99.060 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "47f867ce-f8f7-5013-a257-6e8aeda3834c"))
+(wire (pts (xy 96.520 83.820) (xy 96.520 80.010)) (stroke (width 0) (type default)) (uuid "365a0952-f02c-5257-9529-1610d045339c"))
+(label "V33" (at 96.520 80.010 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "87c58ef8-449d-5f30-b0c3-9546a807cf92"))
+(wire (pts (xy 96.520 104.140) (xy 96.520 107.950)) (stroke (width 0) (type default)) (uuid "2b4db821-f2db-5369-8451-3e3ce6c9a458"))
+(label "DG" (at 96.520 107.950 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "c43c4c6a-ec5a-5452-ae21-f046b08d8fc4"))
+(wire (pts (xy 109.220 93.980) (xy 114.300 93.980)) (stroke (width 0) (type default)) (uuid "b19ddaae-538b-55e9-96b1-327b013ef986"))
+(label "PERMIT" (at 114.300 93.980 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "5f9de07f-39c2-507f-87d5-c784b7a4eb58"))
+(symbol (lib_id "74xGxx:74LVC1G11") (at 96.520 93.980 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f58eefea-111f-57cd-aa4d-4b063e48b4ad") (property "Reference" "U4" (at 102.870 88.900 0) (effects (font (size 1 1)) ))
+(property "Value" "SN74LVC1G11DBVR" (at 102.870 86.360 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 96.520 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "SN74LVC1G11DBVR" (at 96.520 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C22046" (at 96.520 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(pin "6" (uuid "5ee5bc8a-9a7b-5f87-9c7b-1c5edff8949e"))
+(pin "1" (uuid "1c47090e-b9ff-5cc3-b70b-7d45c875664d"))
+(pin "3" (uuid "2f8a40c3-30c4-54da-b856-92ab0b171f19"))
+(pin "5" (uuid "ec1cae68-c186-55a0-b2a5-27a4e6c717d7"))
+(pin "2" (uuid "5082d390-65eb-51fd-ac6c-7e24b08faf30"))
+(pin "4" (uuid "aa16f450-3f83-5c2d-a944-4166b003bfba"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "U4") (unit 1)))))
+(wire (pts (xy 144.780 88.900) (xy 139.700 88.900)) (stroke (width 0) (type default)) (uuid "962b178f-d22e-5e81-80ed-bc2415bf62cb"))
+(label "V33" (at 139.700 88.900 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "40515bf3-f0f8-569e-a2ee-96651d79e95d"))
+(wire (pts (xy 144.780 99.060) (xy 139.700 99.060)) (stroke (width 0) (type default)) (uuid "a70281b7-4875-5804-afdb-5936ab9d66bc"))
+(label "CLK" (at 139.700 99.060 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "7c096aad-500b-59f7-a481-a85bb71e5cef"))
+(wire (pts (xy 154.940 81.280) (xy 154.940 77.470)) (stroke (width 0) (type default)) (uuid "9703353d-bb5b-58c2-9d34-67f7a9849fd0"))
+(label "V33" (at 154.940 77.470 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "e0eca6e2-ba6d-582e-a9cf-3a1615417561"))
+(wire (pts (xy 154.940 106.680) (xy 154.940 110.490)) (stroke (width 0) (type default)) (uuid "093c4074-3323-5a73-8b48-ece0e2aa6159"))
+(label "PERMIT" (at 154.940 110.490 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "5cdddf82-e9ac-589b-aead-ac340116ab46"))
+(wire (pts (xy 160.020 81.280) (xy 160.020 77.470)) (stroke (width 0) (type default)) (uuid "d017008d-c44f-53b0-940d-9ed58ff47ad1"))
+(label "V33" (at 160.020 77.470 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "1db5873a-b607-51cb-8e7a-f29b1e191623"))
+(wire (pts (xy 160.020 106.680) (xy 160.020 110.490)) (stroke (width 0) (type default)) (uuid "f580a1ec-8fe2-55b4-b424-70979d791ee1"))
+(label "DG" (at 160.020 110.490 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "e0a07205-4791-579f-bc09-b2e68bd66acc"))
+(wire (pts (xy 170.180 88.900) (xy 175.260 88.900)) (stroke (width 0) (type default)) (uuid "56476c5e-619a-5c1c-929e-dda6644935b2"))
+(label "ARMED" (at 175.260 88.900 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "ac4a809f-78d0-5675-96e7-9adac11cc38d"))
+(no_connect (at 170.180 99.060) (uuid "36f024f1-c7a5-503f-80d2-a839dc9e3b19"))
+(symbol (lib_id "74xGxx:74AUC1G74") (at 157.480 93.980 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ed2caf84-1f93-5658-8811-d55f045b833e") (property "Reference" "U5" (at 163.830 88.900 0) (effects (font (size 1 1)) ))
+(property "Value" "SN74LVC1G74DCTR" (at 163.830 86.360 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm" (at 157.480 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "SN74LVC1G74DCTR" (at 157.480 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C840104" (at 157.480 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(pin "2" (uuid "6206fb8c-7a57-59e6-9c72-837ca8242c68"))
+(pin "1" (uuid "f1803b16-4abe-5e35-b423-fdeb94950e8b"))
+(pin "7" (uuid "edd7ed77-dacc-5781-9108-8d300b454d78"))
+(pin "6" (uuid "0f6a3451-7aa1-5092-abc4-3b4b23aea822"))
+(pin "8" (uuid "2bd9d25c-a2d5-5f4b-a65f-26e5fd0ef75a"))
+(pin "4" (uuid "5da21861-8355-5996-9bdb-e51c5d512f2b"))
+(pin "5" (uuid "cac81daa-7859-5264-b896-dfeb60b924d0"))
+(pin "3" (uuid "7b7bc201-75b7-5dfa-ae15-3b510cfaf174"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "U5") (unit 1)))))
+(wire (pts (xy 213.360 93.980) (xy 208.280 93.980)) (stroke (width 0) (type default)) (uuid "83889224-5923-5d0c-81e5-ce50163d3e3d"))
+(label "ARMED" (at 208.280 93.980 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "9ab02967-de47-58e5-b345-dd44c1216d68"))
+(wire (pts (xy 220.980 88.900) (xy 220.980 85.090)) (stroke (width 0) (type default)) (uuid "36ccd5b7-586e-5771-b3e3-6ec6189f8d9d"))
+(label "AUTH_SINK" (at 220.980 85.090 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "5dadaf67-aabb-559d-b0c7-7066f13e1b88"))
+(wire (pts (xy 220.980 99.060) (xy 220.980 102.870)) (stroke (width 0) (type default)) (uuid "9e386915-17e2-55d4-8462-ed203789d33f"))
+(label "HOOK_SINK" (at 220.980 102.870 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "bcf25b47-06ec-50f2-b164-fd44b1982c79"))
+(symbol (lib_id "Transistor_FET:Q_NMOS_GSD") (at 218.440 93.980 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "37bc9a35-e454-5726-ae68-f530d2df9143") (property "Reference" "Q4" (at 224.790 88.900 0) (effects (font (size 1 1)) ))
+(property "Value" "AO3400A" (at 224.790 86.360 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 218.440 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "AO3400A" (at 218.440 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C20917" (at 218.440 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "3811bdb3-60a0-519f-88ca-3073e5929052"))
+(pin "3" (uuid "2e49b116-a201-56d1-8fb3-5357ba623553"))
+(pin "2" (uuid "98e516b6-e98e-541b-8a1b-8e10373d258b"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "Q4") (unit 1)))))
+(wire (pts (xy 266.700 93.980) (xy 261.620 93.980)) (stroke (width 0) (type default)) (uuid "6c9e1e98-928a-5fdb-bda2-57fbea2e74bc"))
+(label "TRIGGER" (at 261.620 93.980 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "0552ec94-602a-59ef-b14e-0d1a01ec06dd"))
+(no_connect (at 271.780 88.900) (uuid "c3fae7d0-9571-5140-88cf-1e4d60eb94cc"))
+(wire (pts (xy 274.320 83.820) (xy 274.320 80.010)) (stroke (width 0) (type default)) (uuid "e78754fa-3acf-5fb4-a585-1007c15f1d46"))
+(label "V33" (at 274.320 80.010 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d945445c-83bd-51e9-9e19-a9efbd628aa9"))
+(wire (pts (xy 274.320 104.140) (xy 274.320 107.950)) (stroke (width 0) (type default)) (uuid "f9e08f6f-b587-599b-bbc2-11b439ba7de0"))
+(label "DG" (at 274.320 107.950 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "80d29baa-de99-500f-9d46-d95b90759996"))
+(wire (pts (xy 289.560 93.980) (xy 294.640 93.980)) (stroke (width 0) (type default)) (uuid "41f0829a-46f0-5f32-8946-9356f4d3fd47"))
+(label "CLK" (at 294.640 93.980 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "e983e5af-e202-5145-b9b5-e4231ca86d4a"))
+(symbol (lib_id "74xGxx:74LVC1G17") (at 279.400 93.980 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "91e53090-16e3-5d7e-9a4e-bb1b3ec404cf") (property "Reference" "U6" (at 285.750 88.900 0) (effects (font (size 1 1)) ))
+(property "Value" "SN74LVC1G17DBVR" (at 285.750 86.360 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 279.400 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "SN74LVC1G17DBVR" (at 279.400 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C7836" (at 279.400 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(pin "2" (uuid "180fb6e5-a8e2-5163-bb3c-8904e82aabaa"))
+(pin "1" (uuid "709b4ad8-2dac-5b07-ac8b-8e66d8772205"))
+(pin "5" (uuid "92af1049-7154-54bb-85a2-00ca1c6a0b83"))
+(pin "3" (uuid "c630af3c-42e3-5ff8-88a1-e67c2ef6f2c1"))
+(pin "4" (uuid "93caae85-e4fd-50c1-80d2-62b9bff54845"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "U6") (unit 1)))))
+(wire (pts (xy 327.660 93.980) (xy 322.580 93.980)) (stroke (width 0) (type default)) (uuid "d1688df3-3796-5e4b-9ceb-d7819c313246"))
+(label "SEATED" (at 322.580 93.980 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "a2ea210c-18da-5a49-8917-b455bb385d11"))
+(no_connect (at 332.740 88.900) (uuid "35b2dfa6-2754-5f4c-b06a-98c293850491"))
+(wire (pts (xy 335.280 83.820) (xy 335.280 80.010)) (stroke (width 0) (type default)) (uuid "5ad9f79e-798e-5cd4-8ad6-bdbf87f7689a"))
+(label "V33" (at 335.280 80.010 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "283cc337-2696-59c8-959a-3c39cb832c29"))
+(wire (pts (xy 335.280 104.140) (xy 335.280 107.950)) (stroke (width 0) (type default)) (uuid "5cb55268-ecff-548e-9ff7-d8e92e5b3bf6"))
+(label "DG" (at 335.280 107.950 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "dd85d792-08f9-5eb4-8255-83ac1d699ca5"))
+(wire (pts (xy 350.520 93.980) (xy 355.600 93.980)) (stroke (width 0) (type default)) (uuid "8449ffeb-93dc-599e-a967-1dce4f75affc"))
+(label "CRADLE_OK" (at 355.600 93.980 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "e9f58e2d-69a5-5721-befe-4e4a4145d4a8"))
+(symbol (lib_id "74xGxx:74LVC1G17") (at 340.360 93.980 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "88b2f1c8-6ab8-55f5-a715-97623e2b8100") (property "Reference" "U7" (at 346.710 88.900 0) (effects (font (size 1 1)) ))
+(property "Value" "SN74LVC1G17DBVR" (at 346.710 86.360 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 340.360 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "SN74LVC1G17DBVR" (at 340.360 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C7836" (at 340.360 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(pin "2" (uuid "66265f9d-a5e7-55da-86bd-08510310f6f9"))
+(pin "1" (uuid "89a8d982-0842-5de3-89b3-9d1e3d13a133"))
+(pin "5" (uuid "c0996c82-73ab-56d9-a6e6-c08007ebf1d7"))
+(pin "3" (uuid "6d1b0437-b35b-5c60-88f2-93ce6bbca6ac"))
+(pin "4" (uuid "2c0d9180-dbe1-5f12-b8c9-1487ee5b3422"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "U7") (unit 1)))))
+(wire (pts (xy 35.560 120.650) (xy 35.560 116.840)) (stroke (width 0) (type default)) (uuid "be417ff1-77d7-505c-9a92-f2fab472b6c8"))
+(label "V33" (at 35.560 116.840 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "5387516e-012c-52e8-8345-542b09964e82"))
+(wire (pts (xy 35.560 128.270) (xy 35.560 132.080)) (stroke (width 0) (type default)) (uuid "859b5765-3720-5d0c-bfe9-28f84ff69ad8"))
+(label "DG" (at 35.560 132.080 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "9342e36b-18bd-5241-a76e-674f24f803d5"))
+(symbol (lib_id "Device:C") (at 35.560 124.460 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c4ddd679-a9cd-5cae-8d71-f8fdfabe9d96") (property "Reference" "C10" (at 41.910 119.380 0) (effects (font (size 1 1)) ))
+(property "Value" "100nF" (at 41.910 116.840 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 35.560 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "CC0603KRX7R9BB104" (at 35.560 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C14663" (at 35.560 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "58869e2f-37de-507d-a9ab-a05ee5fb1cb3"))
+(pin "2" (uuid "6ceee628-9166-5c54-b8c2-0f4e198d51f7"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "C10") (unit 1)))))
+(wire (pts (xy 96.520 120.650) (xy 96.520 116.840)) (stroke (width 0) (type default)) (uuid "7881a757-622e-5c92-a312-9ccc9c464c18"))
+(label "V33" (at 96.520 116.840 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "c651b98d-d3a8-5a5d-b761-3cafa4f625e3"))
+(wire (pts (xy 96.520 128.270) (xy 96.520 132.080)) (stroke (width 0) (type default)) (uuid "9dc12162-db2e-58d5-8229-9c030aa2efd9"))
+(label "DG" (at 96.520 132.080 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "8890ed10-0702-5f50-8a49-19538fe2f4a4"))
+(symbol (lib_id "Device:C") (at 96.520 124.460 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3ca250e5-87d1-5f4e-9b07-27f78fdfc1bf") (property "Reference" "C11" (at 102.870 119.380 0) (effects (font (size 1 1)) ))
+(property "Value" "100nF" (at 102.870 116.840 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 96.520 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "CC0603KRX7R9BB104" (at 96.520 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C14663" (at 96.520 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "b93a84ba-595a-5902-9427-36a21a48ff60"))
+(pin "2" (uuid "2c499d83-0be7-5282-a1c9-8ae7733de632"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "C11") (unit 1)))))
+(wire (pts (xy 157.480 120.650) (xy 157.480 116.840)) (stroke (width 0) (type default)) (uuid "481d119a-420f-5b03-9731-bf6b3dddaa36"))
+(label "V33" (at 157.480 116.840 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "3ea72a60-c9c9-5e58-b50d-c92a0ca9ddbc"))
+(wire (pts (xy 157.480 128.270) (xy 157.480 132.080)) (stroke (width 0) (type default)) (uuid "f1eded75-484c-5695-9749-d9fdbf683f23"))
+(label "DG" (at 157.480 132.080 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "e7402fef-cbd2-5097-82e9-726c6eb0dc3b"))
+(symbol (lib_id "Device:C") (at 157.480 124.460 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7d452be3-6d14-5ead-ade7-b4deae8ec5fd") (property "Reference" "C8" (at 163.830 119.380 0) (effects (font (size 1 1)) ))
+(property "Value" "100nF" (at 163.830 116.840 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 157.480 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "CC0603KRX7R9BB104" (at 157.480 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C14663" (at 157.480 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "f62c17a2-2252-5aa4-a291-93158acce203"))
+(pin "2" (uuid "95220003-da20-5a21-bd00-e5355f0657ef"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "C8") (unit 1)))))
+(wire (pts (xy 218.440 120.650) (xy 218.440 116.840)) (stroke (width 0) (type default)) (uuid "296ef7f1-b4fc-5661-9d0d-73206c5f3dfc"))
+(label "V33" (at 218.440 116.840 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "696bf698-997a-5fc1-ac74-e9013a0e8f4b"))
+(wire (pts (xy 218.440 128.270) (xy 218.440 132.080)) (stroke (width 0) (type default)) (uuid "f287c805-713d-55d0-b7c9-b45d7e714fa9"))
+(label "DG" (at 218.440 132.080 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "77d8603d-57e8-56c1-a176-f304f995f5a8"))
+(symbol (lib_id "Device:C") (at 218.440 124.460 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6bf9cc57-995e-5b4e-bc6c-04dc426b92f1") (property "Reference" "C9" (at 224.790 119.380 0) (effects (font (size 1 1)) ))
+(property "Value" "100nF" (at 224.790 116.840 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 218.440 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "CC0603KRX7R9BB104" (at 218.440 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C14663" (at 218.440 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "9460b2c6-d971-5806-99ae-72d0682d009a"))
+(pin "2" (uuid "38b89f5f-0711-5e7b-9b86-1f25a7f4cd29"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "C9") (unit 1)))))
+(wire (pts (xy 274.320 124.460) (xy 269.240 124.460)) (stroke (width 0) (type default)) (uuid "df3e99ba-e052-5ce0-ae6c-2572cd820274"))
+(label "EN_WD" (at 269.240 124.460 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "8f2bdd10-1890-5be4-b785-6b2ba2e46eab"))
+(wire (pts (xy 281.940 119.380) (xy 281.940 115.570)) (stroke (width 0) (type default)) (uuid "acbe0aac-576a-5045-b6e3-777f921aad97"))
+(label "HOOK_SINK" (at 281.940 115.570 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "46081da0-9ff1-5ec3-a98a-c08ae88b5358"))
+(wire (pts (xy 281.940 129.540) (xy 281.940 133.350)) (stroke (width 0) (type default)) (uuid "3b518309-7fd3-556e-a551-b9ea73c8aa1f"))
+(label "ENABLE_SINK" (at 281.940 133.350 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "1bcad090-4251-5c2f-b5de-2cedca3f32b1"))
+(symbol (lib_id "Transistor_FET:Q_NMOS_GSD") (at 279.400 124.460 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bf01f25f-abeb-5ca3-8916-af64384bb514") (property "Reference" "Q1" (at 285.750 119.380 0) (effects (font (size 1 1)) ))
+(property "Value" "AO3400A" (at 285.750 116.840 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 279.400 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "AO3400A" (at 279.400 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C20917" (at 279.400 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "b2102840-d7ec-5044-89d4-5264cd219f0d"))
+(pin "3" (uuid "66fadcc3-6ae8-58af-92b3-41a54e62c63a"))
+(pin "2" (uuid "a32ce72f-5c00-50d3-b357-00a30a6f24d5"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "Q1") (unit 1)))))
+(wire (pts (xy 335.280 124.460) (xy 330.200 124.460)) (stroke (width 0) (type default)) (uuid "9553419e-5a2a-5f47-854a-c13a31875d46"))
+(label "EN_DOOR" (at 330.200 124.460 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "eb1ff166-00c1-5213-bd65-20b3b76fbd3c"))
+(wire (pts (xy 342.900 119.380) (xy 342.900 115.570)) (stroke (width 0) (type default)) (uuid "4d100c49-1074-560a-8091-cf34c1dee470"))
+(label "DOOR_SINK" (at 342.900 115.570 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "994c4190-760e-5bf6-a127-bdafa2de5653"))
+(wire (pts (xy 342.900 129.540) (xy 342.900 133.350)) (stroke (width 0) (type default)) (uuid "72ded1dc-95de-53d9-baf5-76ba83755192"))
+(label "AUTH_SINK" (at 342.900 133.350 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b09af4ad-f40a-5463-917b-6b316040b7a7"))
+(symbol (lib_id "Transistor_FET:Q_NMOS_GSD") (at 340.360 124.460 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6a34569b-a06b-5caf-a690-872357bbb1c9") (property "Reference" "Q2" (at 346.710 119.380 0) (effects (font (size 1 1)) ))
+(property "Value" "AO3400A" (at 346.710 116.840 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 340.360 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "AO3400A" (at 340.360 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C20917" (at 340.360 124.460 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "539e2783-1acd-5087-80b0-048d8c1853df"))
+(pin "3" (uuid "439a663b-84d7-51fc-9142-6ffefebb4b85"))
+(pin "2" (uuid "c29c4cb3-9b96-5bfb-9daf-a56fca8516c8"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "Q2") (unit 1)))))
+(wire (pts (xy 30.480 154.940) (xy 25.400 154.940)) (stroke (width 0) (type default)) (uuid "48696e80-0829-5efa-9cc5-d175f29b09ac"))
+(label "ENABLE" (at 25.400 154.940 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "909b7591-6fc1-5c61-b297-0eb7fbf52180"))
+(wire (pts (xy 38.100 149.860) (xy 38.100 146.050)) (stroke (width 0) (type default)) (uuid "3945f161-5090-5137-acf5-a6fcb9faca2f"))
+(label "ENABLE_SINK" (at 38.100 146.050 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "330756e2-c3d7-5158-bc61-f732f1585a8d"))
+(wire (pts (xy 38.100 160.020) (xy 38.100 163.830)) (stroke (width 0) (type default)) (uuid "4d8af8e0-a2ca-5dd8-8de8-c3b37cfd97ce"))
+(label "DG" (at 38.100 163.830 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "7aebfde5-1365-5a5d-b1f6-17d7d351fb47"))
+(symbol (lib_id "Transistor_FET:Q_NMOS_GSD") (at 35.560 154.940 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "aceac81e-67e6-544c-a1bd-fda93b1da7ea") (property "Reference" "Q3" (at 41.910 149.860 0) (effects (font (size 1 1)) ))
+(property "Value" "AO3400A" (at 41.910 147.320 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 35.560 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "AO3400A" (at 35.560 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C20917" (at 35.560 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "0b30aae7-179d-5a57-a15b-b471f2aebad9"))
+(pin "3" (uuid "d22c9a3b-ee38-5129-ac2a-1130d277cc44"))
+(pin "2" (uuid "27f92262-73e9-5334-948b-fdf9ecfdcc26"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "Q3") (unit 1)))))
+(wire (pts (xy 86.360 152.400) (xy 81.280 152.400)) (stroke (width 0) (type default)) (uuid "3be31106-e0db-5375-98c5-bb4d60998d06"))
+(label "DIV1" (at 81.280 152.400 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "852c9cb8-bcbe-5317-acfc-9b13f061bccd"))
+(wire (pts (xy 86.360 154.940) (xy 81.280 154.940)) (stroke (width 0) (type default)) (uuid "00e455e7-a77a-5afd-869e-27c859bacad6"))
+(label "HB" (at 81.280 154.940 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "451b8540-9529-5b5e-85d1-3117f2e8fc25"))
+(wire (pts (xy 86.360 157.480) (xy 81.280 157.480)) (stroke (width 0) (type default)) (uuid "b47dc51b-059e-50c4-8991-aea9d05d3f34"))
+(label "SET1" (at 81.280 157.480 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "ba7e3530-0b23-537b-9cd8-0c6d944aff93"))
+(wire (pts (xy 96.520 147.320) (xy 96.520 143.510)) (stroke (width 0) (type default)) (uuid "c6609215-f941-541e-8d2b-d87ed0468f02"))
+(label "V33" (at 96.520 143.510 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "74ac7494-b335-57e6-b11e-61105fcb881f"))
+(wire (pts (xy 96.520 162.560) (xy 96.520 166.370)) (stroke (width 0) (type default)) (uuid "ac492640-41f1-535a-9a0e-e3eacc1ace60"))
+(label "DG" (at 96.520 166.370 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "50684a33-e76c-562d-b33d-660d2ef1424c"))
+(wire (pts (xy 106.680 154.940) (xy 111.760 154.940)) (stroke (width 0) (type default)) (uuid "7e2f4719-102b-5973-a31f-1af71935e330"))
+(label "EN_WD" (at 111.760 154.940 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "73ba479e-9849-5c10-a3fb-98eafd89d1bf"))
+(symbol (lib_id "Timer:LTC6993xS6-1") (at 96.520 154.940 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f8ee75ef-40d8-5377-a246-0ef684afc54c") (property "Reference" "U2" (at 102.870 149.860 0) (effects (font (size 1 1)) ))
+(property "Value" "LTC6993IS6-2#TRMPBF" (at 102.870 147.320 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6" (at 96.520 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "LTC6993IS6-2#TRMPBF" (at 96.520 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C581046" (at 96.520 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(pin "4" (uuid "64db7f30-dd73-5fc3-8003-eb21c50b70c1"))
+(pin "1" (uuid "b440cc71-e252-55e1-b9d8-bb7a48b84fdd"))
+(pin "3" (uuid "0bbc8a29-7a94-5300-827e-75cdb81ab9d9"))
+(pin "5" (uuid "510e659a-3c6b-5fc3-a217-83450541df86"))
+(pin "2" (uuid "78673fe9-3da8-5f39-bccb-3ce60a3b82ce"))
+(pin "6" (uuid "e1506bcf-a00c-526b-9e69-88b1cb28053e"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "U2") (unit 1)))))
+(wire (pts (xy 157.480 151.130) (xy 157.480 147.320)) (stroke (width 0) (type default)) (uuid "854693a4-9c51-5c0a-9b67-66f4fa8ee590"))
+(label "HB" (at 157.480 147.320 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "ef32c911-b65b-5d78-a693-23e4a6735c19"))
+(wire (pts (xy 157.480 158.750) (xy 157.480 162.560)) (stroke (width 0) (type default)) (uuid "8acfc8c7-2932-562d-af91-860fad31d384"))
+(label "DG" (at 157.480 162.560 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "62f405a7-043e-5956-a6a7-a246005047aa"))
+(symbol (lib_id "Device:R") (at 157.480 154.940 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b2a0cd31-e7a0-532c-840c-b7ec40dbdbc2") (property "Reference" "R4" (at 163.830 149.860 0) (effects (font (size 1 1)) ))
+(property "Value" "10K" (at 163.830 147.320 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 157.480 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1002T5E" (at 157.480 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C25804" (at 157.480 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "50b75000-7914-5f18-8ed1-ab5306266e69"))
+(pin "2" (uuid "ed5f1fa0-d962-51ae-b226-ba6a2850ab17"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R4") (unit 1)))))
+(wire (pts (xy 218.440 151.130) (xy 218.440 147.320)) (stroke (width 0) (type default)) (uuid "0c7d423d-d2f8-5967-82fb-3edd184ff914"))
+(label "SET1" (at 218.440 147.320 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "5ba5cae4-4a74-5096-9f1c-923e7423edc3"))
+(wire (pts (xy 218.440 158.750) (xy 218.440 162.560)) (stroke (width 0) (type default)) (uuid "72ffe9c6-78f7-59cf-9d02-f7d8940e3e7d"))
+(label "DG" (at 218.440 162.560 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "23359345-d893-59b0-a835-2e6e3bf0c9ed"))
+(symbol (lib_id "Device:R") (at 218.440 154.940 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8ec2ff2c-3741-5804-9c48-414cb4bd5b45") (property "Reference" "R5" (at 224.790 149.860 0) (effects (font (size 1 1)) ))
+(property "Value" "59K" (at 224.790 147.320 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 218.440 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF5902T5E" (at 218.440 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C23085" (at 218.440 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "37e5e206-7ca3-5475-9294-bb6d8175dd7a"))
+(pin "2" (uuid "eb076a41-17cf-55ff-81e9-e9c078a1f8c8"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R5") (unit 1)))))
+(wire (pts (xy 279.400 151.130) (xy 279.400 147.320)) (stroke (width 0) (type default)) (uuid "5fef7732-d287-54c8-8b03-97569d6d00b5"))
+(label "V33" (at 279.400 147.320 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "829f19e0-1cd3-51a0-8326-131809d341be"))
+(wire (pts (xy 279.400 158.750) (xy 279.400 162.560)) (stroke (width 0) (type default)) (uuid "6ce3a58c-98d0-51de-b8e5-ac33637ee288"))
+(label "DIV1" (at 279.400 162.560 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "ad4de3e9-9246-596e-b95b-f3023adea90a"))
+(symbol (lib_id "Device:R") (at 279.400 154.940 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "72ce503b-2f2b-549f-844d-3f00e459036c") (property "Reference" "R6" (at 285.750 149.860 0) (effects (font (size 1 1)) ))
+(property "Value" "15K" (at 285.750 147.320 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 279.400 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1502T5E" (at 279.400 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C22809" (at 279.400 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "3610d865-b81e-57e9-a587-02df62443010"))
+(pin "2" (uuid "99ad38c5-a457-56f5-b606-d77b96e3aba7"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R6") (unit 1)))))
+(wire (pts (xy 340.360 151.130) (xy 340.360 147.320)) (stroke (width 0) (type default)) (uuid "cf120d01-80e5-5c7a-b147-45fd0ce5f229"))
+(label "DIV1" (at 340.360 147.320 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "f1bba19a-93ad-525d-accc-3c4b0886b773"))
+(wire (pts (xy 340.360 158.750) (xy 340.360 162.560)) (stroke (width 0) (type default)) (uuid "07ec3e35-a8f8-5446-9b4f-c677d46d869f"))
+(label "DG" (at 340.360 162.560 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "118568f4-1c3e-59b2-af1c-fd844e8b2264"))
+(symbol (lib_id "Device:R") (at 340.360 154.940 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "86e3352e-fc7a-56e2-b0d9-f21a22b022a5") (property "Reference" "R7" (at 346.710 149.860 0) (effects (font (size 1 1)) ))
+(property "Value" "10K" (at 346.710 147.320 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 340.360 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1002T5E" (at 340.360 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C25804" (at 340.360 154.940 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "598fc67f-fbf9-5ca2-b85c-3da10a615c62"))
+(pin "2" (uuid "dbda9464-e9d9-5b51-9311-64c9f8083e38"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R7") (unit 1)))))
+(wire (pts (xy 35.560 181.610) (xy 35.560 177.800)) (stroke (width 0) (type default)) (uuid "d9cd28f4-4280-58d8-a432-477d742f0d24"))
+(label "EN_WD" (at 35.560 177.800 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "54ccd553-85d5-5293-8d1f-ffc9c4771e02"))
+(wire (pts (xy 35.560 189.230) (xy 35.560 193.040)) (stroke (width 0) (type default)) (uuid "fd293833-bae7-5dda-a913-5eb3baa83d35"))
+(label "DG" (at 35.560 193.040 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "0ee0edd7-a1e7-5b8d-8738-34d11edb0ada"))
+(symbol (lib_id "Device:R") (at 35.560 185.420 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "76846632-ebf6-5270-86e4-dc741732de78") (property "Reference" "R8" (at 41.910 180.340 0) (effects (font (size 1 1)) ))
+(property "Value" "10K" (at 41.910 177.800 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 35.560 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1002T5E" (at 35.560 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C25804" (at 35.560 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "04327ac9-93b1-5004-9064-c24bfb3a808f"))
+(pin "2" (uuid "3fd4db1c-952c-505b-8f34-08c61a522b63"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R8") (unit 1)))))
+(wire (pts (xy 96.520 181.610) (xy 96.520 177.800)) (stroke (width 0) (type default)) (uuid "6a5718da-934b-540c-a285-612c8bf22d1a"))
+(label "V33" (at 96.520 177.800 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "c0a8e70a-5a99-5e3b-af6b-66489c575883"))
+(wire (pts (xy 96.520 189.230) (xy 96.520 193.040)) (stroke (width 0) (type default)) (uuid "ea81a8f9-d1b3-5bf9-af82-88d6d3bf1fdb"))
+(label "DG" (at 96.520 193.040 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "3cf1f54f-c719-5a2f-9f54-e49018de89cc"))
+(symbol (lib_id "Device:C") (at 96.520 185.420 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3cd30931-63bf-5a90-b327-de43d262d250") (property "Reference" "C4" (at 102.870 180.340 0) (effects (font (size 1 1)) ))
+(property "Value" "100nF" (at 102.870 177.800 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 96.520 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "CC0603KRX7R9BB104" (at 96.520 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C14663" (at 96.520 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "1449b6ef-3c44-5cb0-bfd2-c4829562b37f"))
+(pin "2" (uuid "82f74852-991f-5b99-ac07-d2684ec67ff6"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "C4") (unit 1)))))
+(wire (pts (xy 147.320 182.880) (xy 142.240 182.880)) (stroke (width 0) (type default)) (uuid "8d372faa-a68c-5f48-8b74-57b90e4b5c80"))
+(label "DIV2" (at 142.240 182.880 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "ab8b18e0-424d-548f-8858-e712b4eead74"))
+(wire (pts (xy 147.320 185.420) (xy 142.240 185.420)) (stroke (width 0) (type default)) (uuid "b4709be0-b9dd-5f9a-af05-1397092e5f3b"))
+(label "ARMED" (at 142.240 185.420 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "e2d74148-fa47-5861-9810-8f07bdacd5d9"))
+(wire (pts (xy 147.320 187.960) (xy 142.240 187.960)) (stroke (width 0) (type default)) (uuid "01ad5fe9-4ccd-50c5-bb95-9b416a3077ff"))
+(label "SET2" (at 142.240 187.960 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "0630fe65-a4d6-5ad3-b40a-6eea9a3695b5"))
+(wire (pts (xy 157.480 177.800) (xy 157.480 173.990)) (stroke (width 0) (type default)) (uuid "25b90ef3-63aa-532c-8163-5fce46b45b87"))
+(label "V33" (at 157.480 173.990 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "07c5daaa-1e30-5ebe-b516-fd9c1ef15bc9"))
+(wire (pts (xy 157.480 193.040) (xy 157.480 196.850)) (stroke (width 0) (type default)) (uuid "a9268d46-06e4-58d9-9e5f-c2cb6800b499"))
+(label "DG" (at 157.480 196.850 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "8450743a-ff39-5c7a-aac8-f9d437b38c08"))
+(wire (pts (xy 167.640 185.420) (xy 172.720 185.420)) (stroke (width 0) (type default)) (uuid "dce46963-b40a-5018-8b12-b6f2393f1248"))
+(label "EN_DOOR" (at 172.720 185.420 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "69eb489b-25e6-5ffe-b6ed-5cd7e5196728"))
+(symbol (lib_id "Timer:LTC6993xS6-1") (at 157.480 185.420 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d06a1397-49df-544c-a072-a9228c0407e6") (property "Reference" "U3" (at 163.830 180.340 0) (effects (font (size 1 1)) ))
+(property "Value" "LTC6993IS6-1#TRMPBF" (at 163.830 177.800 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6" (at 157.480 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "LTC6993IS6-1#TRMPBF" (at 157.480 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C581045" (at 157.480 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(pin "4" (uuid "b71b2f92-fde9-5b94-b4f1-653c25e27acb"))
+(pin "1" (uuid "f27cc055-136f-5510-a2bc-566a176bc65c"))
+(pin "3" (uuid "a751fba0-4663-5a0d-a8d8-dd0f89dcbdb0"))
+(pin "5" (uuid "6a2f117d-cd9d-5205-822d-085b504518f0"))
+(pin "2" (uuid "7e93e434-0740-5365-8c1a-1f2660808b4b"))
+(pin "6" (uuid "701950b3-5738-5353-8b89-bba52d1f1d9b"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "U3") (unit 1)))))
+(wire (pts (xy 218.440 181.610) (xy 218.440 177.800)) (stroke (width 0) (type default)) (uuid "9acecaec-8782-5c1f-9028-b226d584f9d8"))
+(label "TRIGGER" (at 218.440 177.800 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "53eb65b3-e500-520a-a8a9-2ebe6e49bd8e"))
+(wire (pts (xy 218.440 189.230) (xy 218.440 193.040)) (stroke (width 0) (type default)) (uuid "1d29b4c1-3b40-5f88-901b-7fc7876b01b4"))
+(label "DG" (at 218.440 193.040 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "eaaff3c0-dc05-5927-b1be-bd040dac2dd9"))
+(symbol (lib_id "Device:R") (at 218.440 185.420 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d001681b-0e3e-51d8-ba94-e904726d9527") (property "Reference" "R9" (at 224.790 180.340 0) (effects (font (size 1 1)) ))
+(property "Value" "10K" (at 224.790 177.800 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 218.440 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1002T5E" (at 218.440 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C25804" (at 218.440 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "cf3de47f-cd2f-5718-95df-b43026c2f0ab"))
+(pin "2" (uuid "4965c8e8-b237-5af8-94b5-73d18121e645"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R9") (unit 1)))))
+(wire (pts (xy 279.400 181.610) (xy 279.400 177.800)) (stroke (width 0) (type default)) (uuid "384b4464-7739-52ee-8556-046faf9298ca"))
+(label "SET2" (at 279.400 177.800 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "e185569e-694b-53b0-9597-328ba548ebed"))
+(wire (pts (xy 279.400 189.230) (xy 279.400 193.040)) (stroke (width 0) (type default)) (uuid "5a8dfd33-e76c-531f-a414-1c330ef927d2"))
+(label "DG" (at 279.400 193.040 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "7d9389b7-e6f9-5193-b687-9aa48465a908"))
+(symbol (lib_id "Device:R") (at 279.400 185.420 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "055274e5-b919-576f-99dd-dfb73981fa2c") (property "Reference" "R10" (at 285.750 180.340 0) (effects (font (size 1 1)) ))
+(property "Value" "59K" (at 285.750 177.800 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 279.400 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF5902T5E" (at 279.400 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C23085" (at 279.400 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "af560a4e-e079-5426-800c-b5f4a5e9a383"))
+(pin "2" (uuid "7e8499b9-8a2d-5f34-9c10-41cd573539bc"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R10") (unit 1)))))
+(wire (pts (xy 340.360 181.610) (xy 340.360 177.800)) (stroke (width 0) (type default)) (uuid "98b5ac85-804e-5581-9830-c9b767b0d89b"))
+(label "V33" (at 340.360 177.800 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "3c509611-63ef-5c49-8d20-058e7a65eb1c"))
+(wire (pts (xy 340.360 189.230) (xy 340.360 193.040)) (stroke (width 0) (type default)) (uuid "f2370234-5eeb-5436-a78f-c0efc82d3193"))
+(label "DIV2" (at 340.360 193.040 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "a92cb8c6-4a4f-5cdb-942a-e018f577c128"))
+(symbol (lib_id "Device:R") (at 340.360 185.420 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "25ea6f1e-f795-51eb-9530-28de79ed6179") (property "Reference" "R11" (at 346.710 180.340 0) (effects (font (size 1 1)) ))
+(property "Value" "15K" (at 346.710 177.800 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 340.360 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1502T5E" (at 340.360 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C22809" (at 340.360 185.420 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "091d4948-b789-5600-b912-f4d126f975d7"))
+(pin "2" (uuid "1e0f11ad-3360-57f3-b6fe-c39e5d763368"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R11") (unit 1)))))
+(wire (pts (xy 35.560 212.090) (xy 35.560 208.280)) (stroke (width 0) (type default)) (uuid "a527b009-f212-5044-913b-5f685c6f5cb8"))
+(label "DIV2" (at 35.560 208.280 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b43f0a80-56bc-538e-bed0-89696d1adc24"))
+(wire (pts (xy 35.560 219.710) (xy 35.560 223.520)) (stroke (width 0) (type default)) (uuid "bf5cad74-abc7-5ad8-89dc-e0bf3e4c40b0"))
+(label "DG" (at 35.560 223.520 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "f36cc595-d4a0-5ce6-880e-14744e261a25"))
+(symbol (lib_id "Device:R") (at 35.560 215.900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a1795e9a-ad99-5281-921e-1e7015d7b2a7") (property "Reference" "R12" (at 41.910 210.820 0) (effects (font (size 1 1)) ))
+(property "Value" "10K" (at 41.910 208.280 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 35.560 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1002T5E" (at 35.560 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C25804" (at 35.560 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "7966f61c-5882-5088-a6f8-089b748bb3e7"))
+(pin "2" (uuid "bb8497bf-66e1-5cbd-86d4-25f219e0197c"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R12") (unit 1)))))
+(wire (pts (xy 96.520 212.090) (xy 96.520 208.280)) (stroke (width 0) (type default)) (uuid "c483bb11-4d41-59cb-949e-e4733404f8af"))
+(label "EN_DOOR" (at 96.520 208.280 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "bf53dbbd-90d8-58c3-ad5b-c5455f951914"))
+(wire (pts (xy 96.520 219.710) (xy 96.520 223.520)) (stroke (width 0) (type default)) (uuid "af4150aa-e0cf-5a7c-911f-345e0dd315ff"))
+(label "DG" (at 96.520 223.520 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "66f1a66a-a8b5-504c-a6ea-78fe03d585c1"))
+(symbol (lib_id "Device:R") (at 96.520 215.900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5efca2fe-ad34-5462-96fd-f4bfd52904c4") (property "Reference" "R13" (at 102.870 210.820 0) (effects (font (size 1 1)) ))
+(property "Value" "10K" (at 102.870 208.280 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 96.520 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1002T5E" (at 96.520 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C25804" (at 96.520 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "714227bb-310a-5afe-8868-e3e66bc544ba"))
+(pin "2" (uuid "ac000f38-98bf-5174-be9b-e871897464cc"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R13") (unit 1)))))
+(wire (pts (xy 157.480 212.090) (xy 157.480 208.280)) (stroke (width 0) (type default)) (uuid "d5bf3334-0417-565d-afb1-23b7cd1bb734"))
+(label "V33" (at 157.480 208.280 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "17a129c3-6f84-5d03-a6d9-ce15f4fb6d25"))
+(wire (pts (xy 157.480 219.710) (xy 157.480 223.520)) (stroke (width 0) (type default)) (uuid "cbefd3fb-fb7e-52fd-b60a-48a55c9bb993"))
+(label "DG" (at 157.480 223.520 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "702b1443-18b5-5b3b-bf77-d30f9f559911"))
+(symbol (lib_id "Device:C") (at 157.480 215.900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "34916934-7b90-5853-bace-51f5b3f34e63") (property "Reference" "C5" (at 163.830 210.820 0) (effects (font (size 1 1)) ))
+(property "Value" "100nF" (at 163.830 208.280 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 157.480 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "CC0603KRX7R9BB104" (at 157.480 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C14663" (at 157.480 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "8a3b71ec-79b9-512a-b1e5-61fef3decb11"))
+(pin "2" (uuid "0e8db3a1-c7a7-53ac-989b-257ef980b78d"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "C5") (unit 1)))))
+(wire (pts (xy 214.630 215.900) (xy 209.550 215.900)) (stroke (width 0) (type default)) (uuid "043de0e4-61e3-591a-a320-5d11504f8c12"))
+(label "COILP" (at 209.550 215.900 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "8c3095a4-81dc-5dbb-9abc-1ddf0ac594eb"))
+(wire (pts (xy 222.250 215.900) (xy 227.330 215.900)) (stroke (width 0) (type default)) (uuid "70d45601-e1d5-59ce-90fe-1a1bb89ce302"))
+(label "HOOK_SINK" (at 227.330 215.900 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "83b1d701-c0bf-536b-8a29-b1bdc8704195"))
+(symbol (lib_id "Device:D_Schottky") (at 218.440 215.900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ba0cd1a6-4cac-5ad2-a9bd-1476e0484406") (property "Reference" "D1" (at 224.790 210.820 0) (effects (font (size 1 1)) ))
+(property "Value" "PMEG6010CEJ" (at 224.790 208.280 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Diode_SMD:D_SOD-323" (at 218.440 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "PMEG6010CEJ" (at 218.440 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C27636122" (at 218.440 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "8cca5967-4b4b-552c-a451-7ac7538c5eea"))
+(pin "2" (uuid "482a1b77-ba35-54ed-8b66-65d8cbd50982"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "D1") (unit 1)))))
+(wire (pts (xy 275.590 215.900) (xy 270.510 215.900)) (stroke (width 0) (type default)) (uuid "4d52d514-6a78-5b5a-a589-6fe7dc4107ac"))
+(label "COILP" (at 270.510 215.900 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "0e53b0ee-74c0-5f6b-ad51-096e34c1addd"))
+(wire (pts (xy 283.210 215.900) (xy 288.290 215.900)) (stroke (width 0) (type default)) (uuid "02d6691f-a80f-5f64-96fe-2d26b03d58c9"))
+(label "DOOR_SINK" (at 288.290 215.900 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "f9bc5ea1-2aaa-5dbd-8429-cd1d28fe708a"))
+(symbol (lib_id "Device:D_Schottky") (at 279.400 215.900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f5df907c-440c-5993-ac8f-0c98fb7e5026") (property "Reference" "D2" (at 285.750 210.820 0) (effects (font (size 1 1)) ))
+(property "Value" "PMEG6010CEJ" (at 285.750 208.280 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Diode_SMD:D_SOD-323" (at 279.400 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "PMEG6010CEJ" (at 279.400 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C27636122" (at 279.400 215.900 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "a790f84d-45d3-5047-89ba-ab5d2eadf188"))
+(pin "2" (uuid "e315a78b-b1c6-5119-b3ad-8108d9cb93d1"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "D2") (unit 1)))))
+(text "Isolated speech paths" (exclude_from_sim no) (at 21.59 232.410 0) (effects (font (size 2 2)) (justify left)) (uuid "2e5c632c-78e3-5e2a-a21b-4a3b456d8d4c"))
+(wire (pts (xy 30.480 243.840) (xy 25.400 243.840)) (stroke (width 0) (type default)) (uuid "350c2e4a-36c5-5ba1-ac7a-cdf8b89c2ad2"))
+(label "TXP" (at 25.400 243.840 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "508652e1-ffac-5f24-aed4-77e5d8b03295"))
+(wire (pts (xy 30.480 246.380) (xy 25.400 246.380)) (stroke (width 0) (type default)) (uuid "2781c6af-0489-54b5-9fdf-a34e13065118"))
+(label "TXN" (at 25.400 246.380 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "592b2ab3-c7a4-5664-ac69-fe5022be2309"))
+(wire (pts (xy 30.480 248.920) (xy 25.400 248.920)) (stroke (width 0) (type default)) (uuid "85703c17-f350-55e6-bc98-569a784b45ce"))
+(label "RXN" (at 25.400 248.920 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "4d4644d4-3016-5afe-ac57-93fb275e2307"))
+(wire (pts (xy 30.480 251.460) (xy 25.400 251.460)) (stroke (width 0) (type default)) (uuid "d01a05e6-712e-5b8a-b538-1b473148db31"))
+(label "RXP" (at 25.400 251.460 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "1043b891-f03a-51a0-be73-a2706b3fd0ab"))
+(symbol (lib_id "Connector_Generic:Conn_01x04") (at 35.560 246.380 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8acda00c-3fa4-59aa-9b7c-8296cc104eeb") (property "Reference" "J5" (at 41.910 241.300 0) (effects (font (size 1 1)) ))
+(property "Value" "Codec audio" (at 41.910 238.760 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical" (at 35.560 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "B4B-XH-A(LF)(SN)" (at 35.560 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C144395" (at 35.560 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "b4a7cd60-0f46-5148-88e5-d2e9c57304e9"))
+(pin "2" (uuid "b9d750d2-ed17-5e01-9aad-07ed767a3455"))
+(pin "3" (uuid "e6d192e5-abeb-5074-8466-5557cff8570d"))
+(pin "4" (uuid "2150bebe-a6bf-5e48-899d-3f1fe9ab0029"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "J5") (unit 1)))))
+(wire (pts (xy 91.440 241.300) (xy 86.360 241.300)) (stroke (width 0) (type default)) (uuid "112f2b6c-ae32-5e30-ab05-b8bc8932cb8a"))
+(label "TXP" (at 86.360 241.300 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "742b3795-100c-5def-a9cd-0f654d0caebb"))
+(wire (pts (xy 91.440 251.460) (xy 86.360 251.460)) (stroke (width 0) (type default)) (uuid "82091e03-d3b0-5e6c-8262-b016b0980170"))
+(label "TXN" (at 86.360 251.460 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "a357534b-8f33-5801-8bcb-4808540ed47d"))
+(wire (pts (xy 101.600 241.300) (xy 106.680 241.300)) (stroke (width 0) (type default)) (uuid "1c71ffe4-bb7e-5887-8bb1-314bb650f1b9"))
+(label "MF_SEC" (at 106.680 241.300 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "bc52897b-59de-5ebc-97aa-4c6b50eed483"))
+(wire (pts (xy 101.600 251.460) (xy 106.680 251.460)) (stroke (width 0) (type default)) (uuid "dc09ee15-b052-5bda-b16f-d4c5f3d8968f"))
+(label "MF_REF" (at 106.680 251.460 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "40b77026-4f33-5a6e-ae20-9d5270d3d711"))
+(symbol (lib_id "Transformer:TR1-SO8") (at 96.520 246.380 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cfc4633a-3ba3-5cd8-9654-059fcc4a5be4") (property "Reference" "T1" (at 102.870 241.300 0) (effects (font (size 1 1)) ))
+(property "Value" "LM-NP-1001-B1L" (at 102.870 238.760 0) (effects (font (size 1 1)) ))
+(property "Footprint" "DoormanAdapter:LM-NP-1001-B1L" (at 96.520 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "LM-NP-1001-B1L" (at 96.520 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C5361839" (at 96.520 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "5ae1dfd9-231f-5390-ba45-de308aebe474"))
+(pin "4" (uuid "c61b1757-29e0-5258-9701-3233af77489f"))
+(pin "8" (uuid "1bedaca6-ff1e-52d7-9cf2-b5b1123a2d87"))
+(pin "5" (uuid "60b9365c-1f5b-597f-a401-24818c24190b"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "T1") (unit 1)))))
+(wire (pts (xy 152.400 241.300) (xy 147.320 241.300)) (stroke (width 0) (type default)) (uuid "49de0c75-e0b6-521c-9d60-e8610ba5c217"))
+(label "RXP" (at 147.320 241.300 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "3a14d7a5-aa52-571d-ad05-020e77d2cfee"))
+(wire (pts (xy 152.400 251.460) (xy 147.320 251.460)) (stroke (width 0) (type default)) (uuid "4d14f999-f65c-52ae-b9b4-28b74b26ebbe"))
+(label "RXN" (at 147.320 251.460 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "d2ee316a-c172-5c2b-9c08-cc585ced6396"))
+(wire (pts (xy 162.560 241.300) (xy 167.640 241.300)) (stroke (width 0) (type default)) (uuid "3de9a1e8-6640-5d3e-8a19-cfab287ec182"))
+(label "RF_SEC" (at 167.640 241.300 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "8ab86103-0ee0-58d7-b4c4-ac98650400f7"))
+(wire (pts (xy 162.560 251.460) (xy 167.640 251.460)) (stroke (width 0) (type default)) (uuid "d7a963cf-71bc-5d08-85df-85356c207b5e"))
+(label "RF_REF" (at 167.640 251.460 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "ea5a2b95-311f-52e4-83d5-5721ac04e7da"))
+(symbol (lib_id "Transformer:TR1-SO8") (at 157.480 246.380 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "abb7366a-cd4c-5d03-92aa-baac453cbefa") (property "Reference" "T2" (at 163.830 241.300 0) (effects (font (size 1 1)) ))
+(property "Value" "LM-NP-1001-B1L" (at 163.830 238.760 0) (effects (font (size 1 1)) ))
+(property "Footprint" "DoormanAdapter:LM-NP-1001-B1L" (at 157.480 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "LM-NP-1001-B1L" (at 157.480 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C5361839" (at 157.480 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "47816a26-916a-56a4-af40-0aff710afe86"))
+(pin "4" (uuid "cad7395c-7861-5054-8147-7f448ea678ee"))
+(pin "8" (uuid "af3fdfcb-fc7a-510b-9f6f-322234733e8f"))
+(pin "5" (uuid "eba52fd5-0338-5da8-93c4-ec6bf89ee175"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "T2") (unit 1)))))
+(wire (pts (xy 218.440 242.570) (xy 218.440 238.760)) (stroke (width 0) (type default)) (uuid "056ed0d3-dffc-5a1d-a5e5-c659c2aa55fd"))
+(label "MF_SEC" (at 218.440 238.760 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "0734913b-1a6e-598a-98aa-fef6a7b7511d"))
+(wire (pts (xy 218.440 250.190) (xy 218.440 254.000)) (stroke (width 0) (type default)) (uuid "a38fb56d-3bda-52d0-a281-9b5b65806b64"))
+(label "MF_PAD" (at 218.440 254.000 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "c134f052-1c21-5025-82f3-7e476ec94658"))
+(symbol (lib_id "Device:R") (at 218.440 246.380 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "25a2a797-0ad8-5a62-b219-cfdf2c0defb6") (property "Reference" "R14" (at 224.790 241.300 0) (effects (font (size 1 1)) ))
+(property "Value" "4K7" (at 224.790 238.760 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 218.440 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF4701T5E" (at 218.440 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C23162" (at 218.440 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "95f7500f-8166-5c3d-9037-e93912354ce0"))
+(pin "2" (uuid "ec7bb18d-c1b4-56ed-8b54-44369f707621"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R14") (unit 1)))))
+(wire (pts (xy 279.400 242.570) (xy 279.400 238.760)) (stroke (width 0) (type default)) (uuid "793e5b4d-55e1-5f49-b432-a49514d05e53"))
+(label "MF_PAD" (at 279.400 238.760 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "88331488-fd5f-5b5f-8596-f18a6a567d2d"))
+(wire (pts (xy 279.400 250.190) (xy 279.400 254.000)) (stroke (width 0) (type default)) (uuid "7caacfed-5d52-5f46-89ce-9c66b0d04e9f"))
+(label "MF_REF" (at 279.400 254.000 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "2826b424-4390-52a5-a051-206481866a44"))
+(symbol (lib_id "Device:R") (at 279.400 246.380 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d3fd8aa8-3ec9-5b6f-9389-7e88dcdaf71e") (property "Reference" "R15" (at 285.750 241.300 0) (effects (font (size 1 1)) ))
+(property "Value" "100R" (at 285.750 238.760 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 279.400 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1000T5E" (at 279.400 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C22775" (at 279.400 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "39483196-739d-5270-9ad9-f1bceda3c8e5"))
+(pin "2" (uuid "24d2a9ba-0591-5ec4-a0c4-8211d2dae92c"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R15") (unit 1)))))
+(wire (pts (xy 340.360 242.570) (xy 340.360 238.760)) (stroke (width 0) (type default)) (uuid "54b25810-5dfc-5d24-8807-1fe10235fd9a"))
+(label "MF_PAD" (at 340.360 238.760 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "bafedc62-f328-5d6c-be9e-a6ced2293e42"))
+(wire (pts (xy 340.360 250.190) (xy 340.360 254.000)) (stroke (width 0) (type default)) (uuid "10dcd043-ef07-5d13-b05e-07f9ab741be7"))
+(label "MF_REMOTE" (at 340.360 254.000 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b47b2982-6150-540f-95cc-9bd37cdcaf2e"))
+(symbol (lib_id "Device:C") (at 340.360 246.380 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8bd2a091-4f89-5474-8c4a-cac05313dd0d") (property "Reference" "C6" (at 346.710 241.300 0) (effects (font (size 1 1)) ))
+(property "Value" "10uF" (at 346.710 238.760 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 340.360 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "CL31B106KBHNNNE" (at 340.360 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C89632" (at 340.360 246.380 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "513e187b-9a61-5c58-9d6f-86c44ca86e3c"))
+(pin "2" (uuid "93bb2135-4df7-5877-8715-25623dddf251"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "C6") (unit 1)))))
+(wire (pts (xy 35.560 273.050) (xy 35.560 269.240)) (stroke (width 0) (type default)) (uuid "40b5995c-c239-5d1d-96ac-d5e9df0e35d8"))
+(label "RF_SEC" (at 35.560 269.240 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "f5605b80-7646-51fb-a914-ac8baf2ca53b"))
+(wire (pts (xy 35.560 280.670) (xy 35.560 284.480)) (stroke (width 0) (type default)) (uuid "ecd751f4-3d02-531d-aed3-1312308569c0"))
+(label "RF_AC" (at 35.560 284.480 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "904a95f5-60ff-554a-9cbe-c9788e82a108"))
+(symbol (lib_id "Device:R") (at 35.560 276.860 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "76aa5fcd-d4b8-5c55-9340-f9563677def9") (property "Reference" "R16" (at 41.910 271.780 0) (effects (font (size 1 1)) ))
+(property "Value" "470R" (at 41.910 269.240 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 35.560 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF4700T5E" (at 35.560 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C23179" (at 35.560 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "30712c30-18d6-536f-8573-98265dee46f5"))
+(pin "2" (uuid "564fdfac-d339-5646-b5d7-6bea6cda8b53"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R16") (unit 1)))))
+(wire (pts (xy 96.520 273.050) (xy 96.520 269.240)) (stroke (width 0) (type default)) (uuid "6a9dd808-f8f3-54ac-b51b-2fccb139baab"))
+(label "RF_AC" (at 96.520 269.240 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "852b4212-1c6b-57db-821e-ea10df4bb259"))
+(wire (pts (xy 96.520 280.670) (xy 96.520 284.480)) (stroke (width 0) (type default)) (uuid "186c3c70-48cf-5968-ba4a-9c240c5f6f48"))
+(label "RF_REMOTE" (at 96.520 284.480 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "125c3a82-1746-59dd-9819-8a0aca7feaea"))
+(symbol (lib_id "Device:C") (at 96.520 276.860 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "eff1ba9b-b83b-5cfb-8421-fe85d279dab2") (property "Reference" "C7" (at 102.870 271.780 0) (effects (font (size 1 1)) ))
+(property "Value" "10uF" (at 102.870 269.240 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 96.520 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "CL31B106KBHNNNE" (at 96.520 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C89632" (at 96.520 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "ee6fbb04-879d-5c95-ad78-88c88af37bad"))
+(pin "2" (uuid "f11252b3-14b6-5cc7-8f2b-33ecb32c72a6"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "C7") (unit 1)))))
+(wire (pts (xy 157.480 273.050) (xy 157.480 269.240)) (stroke (width 0) (type default)) (uuid "4678d211-1b67-522f-a828-bf6a11de3b72"))
+(label "RXP" (at 157.480 269.240 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "a9876806-6a54-5604-b4f8-fbfc1a84f7e9"))
+(wire (pts (xy 157.480 280.670) (xy 157.480 284.480)) (stroke (width 0) (type default)) (uuid "e309c2db-efcb-5a16-b5cf-0a4853e21ab7"))
+(label "RXN" (at 157.480 284.480 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "c7481ead-d02e-52c6-a735-0130747a6e4a"))
+(symbol (lib_id "Device:R") (at 157.480 276.860 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ac9388af-b54b-5595-85c5-73dc3f2ce940") (property "Reference" "R17" (at 163.830 271.780 0) (effects (font (size 1 1)) ))
+(property "Value" "470R" (at 163.830 269.240 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 157.480 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF4700T5E" (at 157.480 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C23179" (at 157.480 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "136fd043-9eb2-5d11-8844-67274b9235ae"))
+(pin "2" (uuid "809aa6e9-93e2-5571-b987-86711d643226"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R17") (unit 1)))))
+(wire (pts (xy 218.440 273.050) (xy 218.440 269.240)) (stroke (width 0) (type default)) (uuid "14240338-91aa-55de-8efb-272d8a11434d"))
+(label "MF_REMOTE" (at 218.440 269.240 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "4c5b79aa-23b2-5c09-bd6d-76bb2ac34ec4"))
+(wire (pts (xy 218.440 280.670) (xy 218.440 284.480)) (stroke (width 0) (type default)) (uuid "2e6d4688-8931-57eb-9ccc-ddff24e47206"))
+(label "MF_REF" (at 218.440 284.480 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "6cf48dac-2978-59ef-b2f5-8365d3cfa55b"))
+(symbol (lib_id "Device:R") (at 218.440 276.860 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "d111fd0d-5d13-5b85-b81f-d592baa1e6f1") (property "Reference" "R18" (at 224.790 271.780 0) (effects (font (size 1 1)) ))
+(property "Value" "4K7" (at 224.790 269.240 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 218.440 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF4701T5E" (at 218.440 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C23162" (at 218.440 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "4b28899c-d823-5683-900b-c7ae8b5fc706"))
+(pin "2" (uuid "1a0f3b4f-7bd1-509f-96fb-ec8b3c1d0976"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R18") (unit 1)))))
+(wire (pts (xy 279.400 273.050) (xy 279.400 269.240)) (stroke (width 0) (type default)) (uuid "3ad994e0-a374-571f-8955-41cc19a421f3"))
+(label "RF_REMOTE" (at 279.400 269.240 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "1010f140-9d36-5d75-85c8-d9504c284a98"))
+(wire (pts (xy 279.400 280.670) (xy 279.400 284.480)) (stroke (width 0) (type default)) (uuid "3865354f-2945-5d5d-af3c-a24bf71db5bc"))
+(label "RF_REF" (at 279.400 284.480 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "c0ea2d79-842e-5574-94f8-07b6447d9438"))
+(symbol (lib_id "Device:R") (at 279.400 276.860 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "9b1e40a1-e90b-54cf-ab8f-d951927129e9") (property "Reference" "R19" (at 285.750 271.780 0) (effects (font (size 1 1)) ))
+(property "Value" "100R" (at 285.750 269.240 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 279.400 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF1000T5E" (at 279.400 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C22775" (at 279.400 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "241424f8-f9c5-5292-9ad3-4ee83c052585"))
+(pin "2" (uuid "af0e2f2c-c857-598d-8914-0e4ddf9a082a"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R19") (unit 1)))))
+(wire (pts (xy 340.360 273.050) (xy 340.360 269.240)) (stroke (width 0) (type default)) (uuid "b9bbad0e-dc3f-593d-9319-a5b169b832fd"))
+(label "MF_SEC" (at 340.360 269.240 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "5a0e3e33-dbb5-5386-80fe-6a05c75ca8ff"))
+(wire (pts (xy 340.360 280.670) (xy 340.360 284.480)) (stroke (width 0) (type default)) (uuid "f2c14fb8-0f5e-585c-9819-8f964ce0c902"))
+(label "MF_REF" (at 340.360 284.480 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "28dc2c89-c91f-5958-923f-7e911ceeb67f"))
+(symbol (lib_id "Device:R") (at 340.360 276.860 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b9509171-175d-5412-9773-3d64c8448e1a") (property "Reference" "R20" (at 346.710 271.780 0) (effects (font (size 1 1)) ))
+(property "Value" "470R" (at 346.710 269.240 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 340.360 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "0603WAF4700T5E" (at 340.360 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C23179" (at 340.360 276.860 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "c9cc1336-d626-5646-b997-aae36734d445"))
+(pin "2" (uuid "dcb01212-d8e9-59a4-b42a-45216b2fc77d"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "R20") (unit 1)))))
+(text "Handset and manual bypass" (exclude_from_sim no) (at 21.59 293.370 0) (effects (font (size 2 2)) (justify left)) (uuid "04c18768-16f7-592c-b651-9c99f31aa687"))
+(wire (pts (xy 25.400 299.720) (xy 25.400 295.910)) (stroke (width 0) (type default)) (uuid "bffd92e1-3586-58e8-9db8-17a450af33ab"))
+(label "COILP" (at 25.400 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "5f3900be-fec0-5512-9d15-ba59ffb1803b"))
+(wire (pts (xy 25.400 314.960) (xy 25.400 318.770)) (stroke (width 0) (type default)) (uuid "872270d1-fc36-5c1a-8897-11dd2cc8f17a"))
+(label "HOOK_SINK" (at 25.400 318.770 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "3ec3b4b9-d128-511b-ae18-3c3289a9cdb1"))
+(wire (pts (xy 33.020 299.720) (xy 33.020 295.910)) (stroke (width 0) (type default)) (uuid "5e2b3a9f-2fd6-5df5-ba60-eebced72c147"))
+(label "H_MIC_P" (at 33.020 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "2ef1ca0b-0b92-5a27-88e3-5ae976a44400"))
+(wire (pts (xy 35.560 314.960) (xy 35.560 318.770)) (stroke (width 0) (type default)) (uuid "d49963c8-c4d1-5e6e-8a2d-b9c974845c83"))
+(label "B_MIC_P" (at 35.560 318.770 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "c34195e5-9a29-5cee-9e7a-b2bf67eceea7"))
+(wire (pts (xy 38.100 299.720) (xy 38.100 295.910)) (stroke (width 0) (type default)) (uuid "6721d300-900c-5ceb-8645-d9508726e917"))
+(label "MF_REMOTE" (at 38.100 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b92eb6e4-777d-5cbc-8c7a-5867ea13c84b"))
+(wire (pts (xy 43.180 299.720) (xy 43.180 295.910)) (stroke (width 0) (type default)) (uuid "a6a6caf4-741c-54b6-997b-0e8373e8453a"))
+(label "H_MIC_N" (at 43.180 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "09d7299a-1e3a-5e40-8bcd-cc4f4051d708"))
+(wire (pts (xy 45.720 314.960) (xy 45.720 318.770)) (stroke (width 0) (type default)) (uuid "9db71a68-7176-53e7-8ee8-62c7d79c0f68"))
+(label "B_MIC_N" (at 45.720 318.770 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "85113629-d41b-564b-8c06-d64053ce89eb"))
+(wire (pts (xy 48.260 299.720) (xy 48.260 295.910)) (stroke (width 0) (type default)) (uuid "fa82378a-1ec2-5a80-ae79-a1ea53df86e0"))
+(label "MF_REF" (at 48.260 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d08ccb37-76b7-5bff-bba7-56c8e804018f"))
+(symbol (lib_id "Relay:G6K-2") (at 35.560 307.340 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b28188b3-3ee6-5d8b-b014-baa1a0527b9d") (property "Reference" "K1" (at 41.910 302.260 0) (effects (font (size 1 1)) ))
+(property "Value" "G6K-2F-Y-TR DC5" (at 41.910 299.720 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y" (at 35.560 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "G6K-2F-Y-TR DC5" (at 35.560 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C47190" (at 35.560 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "253b0650-6b0f-5704-89a8-7a4326452b3c"))
+(pin "8" (uuid "aa84fe5f-16b7-5ea4-a4a0-26310632f9da"))
+(pin "2" (uuid "521f9698-3659-500c-99c4-23bad15da20c"))
+(pin "3" (uuid "fc38d2ef-71af-5e05-9ac0-548a360d4844"))
+(pin "4" (uuid "9c5c779b-effc-50f0-b9e5-81f27d1050df"))
+(pin "7" (uuid "b08554cd-0ea8-5737-aa0b-89aab7be41e0"))
+(pin "6" (uuid "1e5ed5d5-172f-56af-985c-20fe48d3bef7"))
+(pin "5" (uuid "1fd11ccb-1c8a-5b9e-aebe-6f145c8643ad"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "K1") (unit 1)))))
+(wire (pts (xy 86.360 299.720) (xy 86.360 295.910)) (stroke (width 0) (type default)) (uuid "c2a1ea7a-dd4d-597b-9a99-ea6c2e14381d"))
+(label "COILP" (at 86.360 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "45c6702f-ce92-5ad0-ab36-a31ea7559b07"))
+(wire (pts (xy 86.360 314.960) (xy 86.360 318.770)) (stroke (width 0) (type default)) (uuid "5b412fa9-0d92-596d-8766-9f430fd47a55"))
+(label "HOOK_SINK" (at 86.360 318.770 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "decd09cb-788b-58ae-b3f2-957d36e496c0"))
+(wire (pts (xy 93.980 299.720) (xy 93.980 295.910)) (stroke (width 0) (type default)) (uuid "9c4e75f4-0ca0-508f-ac66-de29626f6c71"))
+(label "H_EAR_P" (at 93.980 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "a9a325c6-743e-5933-bee9-34666c68fbb0"))
+(wire (pts (xy 96.520 314.960) (xy 96.520 318.770)) (stroke (width 0) (type default)) (uuid "d7b1f468-de98-5de2-9c67-84f14ff59c98"))
+(label "B_EAR_P" (at 96.520 318.770 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "ce533b00-0ef9-5178-ba82-7a291473b188"))
+(wire (pts (xy 99.060 299.720) (xy 99.060 295.910)) (stroke (width 0) (type default)) (uuid "52112dd2-ff5f-5637-a2af-fbd44957021b"))
+(label "RF_REMOTE" (at 99.060 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "10c1ff71-7db5-5d6a-a4e0-8f671400b7ad"))
+(wire (pts (xy 104.140 299.720) (xy 104.140 295.910)) (stroke (width 0) (type default)) (uuid "48046dd1-35e5-5c25-848d-f7e830bc2a19"))
+(label "H_EAR_N" (at 104.140 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "8f7d85ff-36ba-52c4-9083-14cb9b5a4986"))
+(wire (pts (xy 106.680 314.960) (xy 106.680 318.770)) (stroke (width 0) (type default)) (uuid "b5c2214b-f98a-5f37-b0aa-d90604433930"))
+(label "B_EAR_N" (at 106.680 318.770 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "5ac48109-2763-5454-9f25-1d6868f105a8"))
+(wire (pts (xy 109.220 299.720) (xy 109.220 295.910)) (stroke (width 0) (type default)) (uuid "ebfc6d02-255c-5003-8293-cd8d0a99b109"))
+(label "RF_REF" (at 109.220 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "0c76c033-2dc9-542f-b9d0-500adcb2b76c"))
+(symbol (lib_id "Relay:G6K-2") (at 96.520 307.340 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "94439134-9751-5797-a657-9e6e222c808f") (property "Reference" "K2" (at 102.870 302.260 0) (effects (font (size 1 1)) ))
+(property "Value" "G6K-2F-Y-TR DC5" (at 102.870 299.720 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y" (at 96.520 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "G6K-2F-Y-TR DC5" (at 96.520 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C47190" (at 96.520 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "f37b8268-1c09-5acc-bef2-7c8f3b387009"))
+(pin "8" (uuid "85a9adee-c1b5-51ed-aa44-515d3e7c6d13"))
+(pin "2" (uuid "701f6fc5-6393-5236-9f46-021f2b78ee67"))
+(pin "3" (uuid "0ba599dd-a674-5bc6-b98d-d556cf69b546"))
+(pin "4" (uuid "0d01a41f-05ed-598d-97bd-5e8a461ae6b4"))
+(pin "7" (uuid "7d097194-2563-58f9-b2a3-ace04ce412d7"))
+(pin "6" (uuid "f86d9c68-60a7-5a89-81b0-3ab93297006f"))
+(pin "5" (uuid "fa96a066-944a-5f3c-ab6e-d78a596d3a04"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "K2") (unit 1)))))
+(wire (pts (xy 147.320 299.720) (xy 147.320 295.910)) (stroke (width 0) (type default)) (uuid "af709584-5dfe-5807-a6b0-c348df5703ec"))
+(label "COILP" (at 147.320 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "38be76a7-2ded-5e94-b98a-9cd5d66b779d"))
+(wire (pts (xy 147.320 314.960) (xy 147.320 318.770)) (stroke (width 0) (type default)) (uuid "46c9cd33-877c-5230-b3d1-ba25ab230966"))
+(label "HOOK_SINK" (at 147.320 318.770 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "f2ee1dcf-6707-5d7d-b25d-1c64e5a62956"))
+(wire (pts (xy 154.940 299.720) (xy 154.940 295.910)) (stroke (width 0) (type default)) (uuid "9ac4e8cd-08c5-52ec-98e9-764146b9a918"))
+(label "HOOK_NC1" (at 154.940 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "0c3defe9-9aad-5f32-bd01-1b7e845dfcb7"))
+(wire (pts (xy 157.480 314.960) (xy 157.480 318.770)) (stroke (width 0) (type default)) (uuid "5d3b0406-1f97-5c3a-b3d2-7a9bed1ad7ff"))
+(label "HOOK_COM1" (at 157.480 318.770 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "dc3601e7-2a7f-525e-9da0-8ffcf62cbe11"))
+(wire (pts (xy 160.020 299.720) (xy 160.020 295.910)) (stroke (width 0) (type default)) (uuid "16f2bb88-eaf0-5ed4-8ee2-5d74a0210e34"))
+(label "HOOK_NO1" (at 160.020 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b5f0c6bd-fa54-5b79-90c2-4e634dec8f81"))
+(wire (pts (xy 165.100 299.720) (xy 165.100 295.910)) (stroke (width 0) (type default)) (uuid "d2c900a1-7a80-5efa-b426-22c1e31691c2"))
+(label "HOOK_NC2" (at 165.100 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "97865c93-34fa-5393-9e6b-bdabeb6745b1"))
+(wire (pts (xy 167.640 314.960) (xy 167.640 318.770)) (stroke (width 0) (type default)) (uuid "951961b5-deba-5d2e-b8f5-e07d448998f7"))
+(label "HOOK_COM2" (at 167.640 318.770 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "c82a0a42-f7ac-54a9-b0c7-aae026bb5288"))
+(wire (pts (xy 170.180 299.720) (xy 170.180 295.910)) (stroke (width 0) (type default)) (uuid "d5ba3e6a-1674-54cf-98ec-e7f956108f97"))
+(label "HOOK_NO2" (at 170.180 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "0a04853f-a6f8-5c23-99e2-f622e969a48d"))
+(symbol (lib_id "Relay:G6K-2") (at 157.480 307.340 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f7232d84-5198-5497-8e6e-d79690480616") (property "Reference" "K3" (at 163.830 302.260 0) (effects (font (size 1 1)) ))
+(property "Value" "G6K-2F-Y-TR DC5" (at 163.830 299.720 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y" (at 157.480 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "G6K-2F-Y-TR DC5" (at 157.480 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C47190" (at 157.480 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "0322603f-05e1-5a10-b66c-3c398f5e7c16"))
+(pin "8" (uuid "3ab9eaf8-bda7-57b7-9046-956881cb1535"))
+(pin "2" (uuid "98c4281d-af04-5fb5-85a8-9b08e5c3d00e"))
+(pin "3" (uuid "961d4896-274e-5c17-a892-68e1ec1ba27c"))
+(pin "4" (uuid "dd3b1fdd-0ca5-58f1-82b7-4b18bb5f5645"))
+(pin "7" (uuid "5ed827e6-1998-5d27-b4c9-29202edf141c"))
+(pin "6" (uuid "dd3e2e53-528e-52fa-8a87-058b8c08256f"))
+(pin "5" (uuid "7d37cb77-8bdf-54c9-9b42-405d22e36931"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "K3") (unit 1)))))
+(wire (pts (xy 208.280 299.720) (xy 208.280 295.910)) (stroke (width 0) (type default)) (uuid "02e9a6e5-30f3-5a9d-b039-9c769c521f9a"))
+(label "COILP" (at 208.280 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "92e33dc6-4c5b-5f82-b6d5-35942bd72d77"))
+(wire (pts (xy 208.280 314.960) (xy 208.280 318.770)) (stroke (width 0) (type default)) (uuid "ef588eff-b271-5f59-b7f9-43e06e284308"))
+(label "DOOR_SINK" (at 208.280 318.770 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "3438a13b-aa85-512f-951f-fd09d1ed42b5"))
+(no_connect (at 215.900 299.720) (uuid "6f51105d-e2ee-5cc1-8ac1-3939cacc238f"))
+(wire (pts (xy 218.440 314.960) (xy 218.440 318.770)) (stroke (width 0) (type default)) (uuid "3c17d655-f916-58ac-9255-38203c4e304f"))
+(label "OPEN_A" (at 218.440 318.770 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "7a26269c-f13b-5467-bfe1-13049c690e3a"))
+(wire (pts (xy 220.980 299.720) (xy 220.980 295.910)) (stroke (width 0) (type default)) (uuid "accc13d8-8a13-5029-a578-f14e076fd3cf"))
+(label "OPEN_LINK" (at 220.980 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "c1c1f874-bd19-5887-bf0c-a0c3bbec361c"))
+(no_connect (at 226.060 299.720) (uuid "9eeab940-1c5a-5747-be52-80d69bb0ee6b"))
+(wire (pts (xy 228.600 314.960) (xy 228.600 318.770)) (stroke (width 0) (type default)) (uuid "223499f1-8ead-597b-bac1-4242d0c4e7ce"))
+(label "OPEN_LINK" (at 228.600 318.770 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "a443bda2-fdfd-5703-ba6c-31d60ed8de7c"))
+(wire (pts (xy 231.140 299.720) (xy 231.140 295.910)) (stroke (width 0) (type default)) (uuid "6552b3cc-e037-555b-805b-e70f072b50f0"))
+(label "OPEN_B" (at 231.140 295.910 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "8aa0245f-8a1b-5872-bc1f-68bac1278187"))
+(symbol (lib_id "Relay:G6K-2") (at 218.440 307.340 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f8d27033-4f13-5cc0-8bac-bf91d0f3b64d") (property "Reference" "K4" (at 224.790 302.260 0) (effects (font (size 1 1)) ))
+(property "Value" "G6K-2F-Y-TR DC5" (at 224.790 299.720 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y" (at 218.440 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "G6K-2F-Y-TR DC5" (at 218.440 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C47190" (at 218.440 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "c77c9854-d3de-56e9-971c-b16d39e479a6"))
+(pin "8" (uuid "cf0b5440-3c95-5596-ab6c-b367adf5dab0"))
+(pin "2" (uuid "a225a868-d336-52ea-b9cd-28f83ccc617a"))
+(pin "3" (uuid "547de773-cb31-5de8-887e-4d79b9104b93"))
+(pin "4" (uuid "ecaf77b7-0a21-5ddd-9b0a-6c9557e791eb"))
+(pin "7" (uuid "bff02e69-3aa8-50ce-8e05-bcc1eb597fff"))
+(pin "6" (uuid "4cacc9b2-7fd0-544f-a62f-06cfeec2b728"))
+(pin "5" (uuid "94698913-8514-5009-811c-21ec49c80544"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "K4") (unit 1)))))
+(wire (pts (xy 274.320 304.800) (xy 269.240 304.800)) (stroke (width 0) (type default)) (uuid "189dd5ee-5e06-5e4d-b39f-0d47f95c206e"))
+(label "B_MIC_P" (at 269.240 304.800 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "8d3064cf-3218-557c-a60c-804cb5868b98"))
+(wire (pts (xy 274.320 307.340) (xy 269.240 307.340)) (stroke (width 0) (type default)) (uuid "80da5f00-dc5e-5545-8f1e-f638751f1017"))
+(label "B_MIC_N" (at 269.240 307.340 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "f88f0eb4-9518-5f42-a8cc-35045f1f7131"))
+(wire (pts (xy 274.320 309.880) (xy 269.240 309.880)) (stroke (width 0) (type default)) (uuid "3d7bd68b-19c7-510c-a0c8-1ece2c8def6d"))
+(label "B_EAR_P" (at 269.240 309.880 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "979e0302-ed5a-51da-9d46-265bffc919fa"))
+(wire (pts (xy 274.320 312.420) (xy 269.240 312.420)) (stroke (width 0) (type default)) (uuid "fde9dfec-6f84-532e-b290-ffe168285ae8"))
+(label "B_EAR_N" (at 269.240 312.420 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "037fe916-57be-563b-ae7b-9cbb3d96035c"))
+(symbol (lib_id "Connector_Generic:Conn_01x04") (at 279.400 307.340 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a04801c1-b968-54c7-a8cd-9eccca7e6063") (property "Reference" "J6" (at 285.750 302.260 0) (effects (font (size 1 1)) ))
+(property "Value" "Base transducers" (at 285.750 299.720 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical" (at 279.400 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "B4B-XH-A(LF)(SN)" (at 279.400 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C144395" (at 279.400 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "f244cd43-ad8e-5170-bbff-15389b569ca4"))
+(pin "2" (uuid "729dc5e1-875c-545c-8318-33348177e777"))
+(pin "3" (uuid "fedfab55-dea0-52ae-820c-ed1432595889"))
+(pin "4" (uuid "ed8e829d-439a-5649-b430-10ea53441c04"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "J6") (unit 1)))))
+(wire (pts (xy 335.280 304.800) (xy 330.200 304.800)) (stroke (width 0) (type default)) (uuid "0cb8cb2c-b91c-503b-b614-d111bb346116"))
+(label "H_MIC_P" (at 330.200 304.800 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "ca275a6d-c0d4-5946-aed5-e79ca0fdc40f"))
+(wire (pts (xy 335.280 307.340) (xy 330.200 307.340)) (stroke (width 0) (type default)) (uuid "d286c00c-8a85-5a25-ad55-fbfc0fb04d67"))
+(label "H_MIC_N" (at 330.200 307.340 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "0c479ecd-2e58-59ad-afb5-c6c3845100c4"))
+(wire (pts (xy 335.280 309.880) (xy 330.200 309.880)) (stroke (width 0) (type default)) (uuid "2dac5e97-3df7-54f6-b790-94911b9aaf8f"))
+(label "H_EAR_P" (at 330.200 309.880 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "e7cadaa8-d2e0-5e24-a9df-5331c4798a9e"))
+(wire (pts (xy 335.280 312.420) (xy 330.200 312.420)) (stroke (width 0) (type default)) (uuid "6bc225ba-4cdb-55bf-9956-8d05831ef9f4"))
+(label "H_EAR_N" (at 330.200 312.420 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "fd6b142e-a3d7-5b61-9fa2-72b47aa3d32f"))
+(symbol (lib_id "Connector_Generic:Conn_01x04") (at 340.360 307.340 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5640d8fa-a8dd-5b67-874e-24030af94034") (property "Reference" "J7" (at 346.710 302.260 0) (effects (font (size 1 1)) ))
+(property "Value" "Original handset" (at 346.710 299.720 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical" (at 340.360 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "B4B-XH-A(LF)(SN)" (at 340.360 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C144395" (at 340.360 307.340 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "cdf13563-6d4d-55a4-a478-94965bda2114"))
+(pin "2" (uuid "4876fa81-56a9-537b-b155-0fd2223866c9"))
+(pin "3" (uuid "7246c021-9df2-5baa-aef0-7aabdc9dda30"))
+(pin "4" (uuid "4ae211d2-910d-5acf-9f06-a3bc8e9e420e"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "J7") (unit 1)))))
+(wire (pts (xy 30.480 332.740) (xy 25.400 332.740)) (stroke (width 0) (type default)) (uuid "c353a22a-d89b-5b22-a9c1-9fdb24840c78"))
+(label "HOOK_COM1" (at 25.400 332.740 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "7645bf3d-d1b1-53da-8894-a235ea2002d3"))
+(wire (pts (xy 30.480 335.280) (xy 25.400 335.280)) (stroke (width 0) (type default)) (uuid "bbcec3f4-6c91-57ed-ae8f-52173555c933"))
+(label "HOOK_NC1" (at 25.400 335.280 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "f75d420f-2807-5d7e-bef5-606d8ae9a207"))
+(wire (pts (xy 30.480 337.820) (xy 25.400 337.820)) (stroke (width 0) (type default)) (uuid "03efcecc-0201-5510-9a68-86df57c9dfbf"))
+(label "HOOK_NO1" (at 25.400 337.820 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "970bc241-8e57-5755-8fe8-2771688fafa3"))
+(wire (pts (xy 30.480 340.360) (xy 25.400 340.360)) (stroke (width 0) (type default)) (uuid "1468ea91-b76a-56f3-bdb2-3511512fa614"))
+(label "HOOK_COM2" (at 25.400 340.360 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "a8fdd8e1-0613-597d-b980-7aa4c0542dc2"))
+(wire (pts (xy 30.480 342.900) (xy 25.400 342.900)) (stroke (width 0) (type default)) (uuid "a981a260-0c78-57ac-a80b-823314207cf6"))
+(label "HOOK_NC2" (at 25.400 342.900 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "0a2c6dc5-784f-5f5e-9011-0e547aa62543"))
+(wire (pts (xy 30.480 345.440) (xy 25.400 345.440)) (stroke (width 0) (type default)) (uuid "12cc5557-2fde-5d55-b1c1-46911b312569"))
+(label "HOOK_NO2" (at 25.400 345.440 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "daa7e669-27cf-5829-bbba-b6a214ab4ec9"))
+(symbol (lib_id "Connector_Generic:Conn_01x06") (at 35.560 337.820 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "67299a6a-11a8-5061-af9d-5eab129ed705") (property "Reference" "J8" (at 41.910 332.740 0) (effects (font (size 1 1)) ))
+(property "Value" "Hook contacts" (at 41.910 330.200 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical" (at 35.560 337.820 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "B6B-XH-A(LF)(SN)" (at 35.560 337.820 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C144397" (at 35.560 337.820 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "28b03ce0-85d5-5c7d-84ee-2e93b559df74"))
+(pin "2" (uuid "84750602-003f-5c7b-9276-70e81df88760"))
+(pin "3" (uuid "a694ebf8-e5fa-5d39-83e2-5519f220153e"))
+(pin "4" (uuid "1504628d-6ed8-5f7e-bd84-afeff2bb8c97"))
+(pin "5" (uuid "28329913-5079-5c7a-abe6-42e2bf339989"))
+(pin "6" (uuid "472be92f-5190-59fd-8c1f-467edbeeebfa"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "J8") (unit 1)))))
+(wire (pts (xy 91.440 337.820) (xy 86.360 337.820)) (stroke (width 0) (type default)) (uuid "376a6944-a8dd-5502-8f5b-200987961325"))
+(label "OPEN_A" (at 86.360 337.820 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "f682e7f2-09dc-506b-86f4-1dafadd83d89"))
+(wire (pts (xy 91.440 340.360) (xy 86.360 340.360)) (stroke (width 0) (type default)) (uuid "92475749-a912-5b96-ae76-4f11302216c7"))
+(label "OPEN_B" (at 86.360 340.360 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "7ac1887a-af82-571e-8094-d8ffbf2e4b74"))
+(symbol (lib_id "Connector_Generic:Conn_01x02") (at 96.520 337.820 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "39d22302-a8c1-5c05-8d1a-52f6b2033577") (property "Reference" "J9" (at 102.870 332.740 0) (effects (font (size 1 1)) ))
+(property "Value" "Opener button" (at 102.870 330.200 0) (effects (font (size 1 1)) ))
+(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (at 96.520 337.820 0) (effects (font (size 1 1)) (hide yes)))
+(property "MPN" "B2B-XH-A(LF)(SN)" (at 96.520 337.820 0) (effects (font (size 1 1)) (hide yes)))
+(property "LCSC" "C158012" (at 96.520 337.820 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "b1afff32-28be-5586-9295-8694df1f6e7f"))
+(pin "2" (uuid "288df56a-45e5-5912-9d94-4b76ef0bf832"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "J9") (unit 1)))))
+(wire (pts (xy 419.100 53.340) (xy 419.100 57.150)) (stroke (width 0) (type default)) (uuid "767e49b5-5211-5c49-9df7-960ea4b77dbb"))
+(label "P5" (at 419.100 57.150 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "0b38d778-2cdd-5864-bcc9-0ea7971bec17"))
+(symbol (lib_id "power:PWR_FLAG") (at 419.100 53.340 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1ed1c40f-44f7-5c11-98a8-eef6de1e7d4a") (property "Reference" "#FLG01" (at 425.450 48.260 0) (effects (font (size 1 1)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 425.450 45.720 0) (effects (font (size 1 1)) (hide yes)))
+(property "Footprint" "" (at 419.100 53.340 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "8889ef82-d57b-5d18-b3f1-51930c95ff84"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "#FLG01") (unit 1)))))
+(wire (pts (xy 419.100 73.660) (xy 419.100 77.470)) (stroke (width 0) (type default)) (uuid "49d09e44-67f5-5392-a758-65b73d256ad0"))
+(label "DG" (at 419.100 77.470 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "109a3e7d-7829-5cdc-9603-ad541b10b1f2"))
+(symbol (lib_id "power:PWR_FLAG") (at 419.100 73.660 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e908c06e-dab1-55f1-a0a4-ea953ea9581e") (property "Reference" "#FLG02" (at 425.450 68.580 0) (effects (font (size 1 1)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 425.450 66.040 0) (effects (font (size 1 1)) (hide yes)))
+(property "Footprint" "" (at 419.100 73.660 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "423762bf-0736-5e53-83ce-5cf19aaf9638"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "#FLG02") (unit 1)))))
+(wire (pts (xy 419.100 93.980) (xy 419.100 97.790)) (stroke (width 0) (type default)) (uuid "b6bbd8f1-99a4-52a7-b8e3-d83e421c8c1e"))
+(label "V33" (at 419.100 97.790 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "0b735e6f-46cf-5df1-a9c8-5557506f55f2"))
+(symbol (lib_id "power:PWR_FLAG") (at 419.100 93.980 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "44331bba-cb9d-52d9-8afd-ea53970e417a") (property "Reference" "#FLG03" (at 425.450 88.900 0) (effects (font (size 1 1)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 425.450 86.360 0) (effects (font (size 1 1)) (hide yes)))
+(property "Footprint" "" (at 419.100 93.980 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid "210c0d0e-5fb3-55bb-904d-1e4cd6193443"))(instances (project "doorman_handset_adapter" (path "/ab6b73d9-e95b-5aec-8abd-c739e65e22cf" (reference "#FLG03") (unit 1)))))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no))

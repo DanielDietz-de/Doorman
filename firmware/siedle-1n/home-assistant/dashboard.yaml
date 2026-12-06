@@ -1,0 +1,55 @@
+title: Türsprechanlage
+views:
+  - title: Eingang
+    path: eingang
+    icon: mdi:door
+    cards:
+      - type: entities
+        title: Sprechanlage
+        show_header_toggle: false
+        entities:
+          - entity: binary_sensor.doorman_siedle_entrance_ring
+            name: Haustürruf
+          - entity: binary_sensor.doorman_siedle_floor_ring
+            name: Etagenruf
+          - entity: binary_sensor.doorman_siedle_handset_seated
+            name: Hörer liegt auf
+          - entity: binary_sensor.doorman_siedle_contact_interface_online
+            name: Rufleitungen betriebsbereit
+          - entity: binary_sensor.doorman_siedle_codec_identified
+            name: Audiocodec erkannt
+      - type: horizontal-stack
+        cards:
+          - type: button
+            entity: button.doorman_siedle_answer_entrance
+            name: Annehmen
+            icon: mdi:phone
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.doorman_siedle_answer_entrance
+          - type: button
+            entity: button.doorman_siedle_end_call
+            name: Auflegen
+            icon: mdi:phone-hangup
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.doorman_siedle_end_call
+      - type: custom:voip-stack-card
+        mode: ha_softphone
+        # Select the registered local browser phone using the integration card editor.
+        device_id: REPLACE_WITH_HOME_ASSISTANT_SOFTPHONE_DEVICE_ID
+      - type: button
+        entity: button.doorman_siedle_open_entrance
+        name: Haustür öffnen
+        icon: mdi:door-open
+        tap_action:
+          action: perform-action
+          confirmation:
+            text: Haustür für dieses Gespräch öffnen?
+          perform_action: button.press
+          target:
+            entity_id: button.doorman_siedle_open_entrance

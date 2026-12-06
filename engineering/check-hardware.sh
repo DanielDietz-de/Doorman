@@ -11,9 +11,9 @@ for lib in sym-lib-table fp-lib-table; do
 done
 kicad-cli version
 rc=0
-for board in core_board extension_audio; do
+for board in core_board extension_audio handset_adapter; do
   mkdir -p "$out/$board"
-  kicad-cli sch erc --format json --severity-error --severity-warning --exit-code-violations -o "$out/$board/erc.json" "$root/hardware/$board/doorman_$board.kicad_sch" || rc=1
-  kicad-cli pcb drc --format json --schematic-parity --severity-error --severity-warning --exit-code-violations -o "$out/$board/drc.json" "$root/hardware/$board/doorman_$board.kicad_pcb" || rc=1
+  kicad-cli sch erc --format json --severity-all --exit-code-violations -o "$out/$board/erc.json" "$root/hardware/$board/doorman_$board.kicad_sch" || rc=1
+  kicad-cli pcb drc --format json --schematic-parity --severity-all --exit-code-violations -o "$out/$board/drc.json" "$root/hardware/$board/doorman_$board.kicad_pcb" || rc=1
 done
 exit "$rc"

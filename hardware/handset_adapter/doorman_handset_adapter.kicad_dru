@@ -1,0 +1,4 @@
+(version 1)
+(rule "Handset to logic functional separation"
+  (condition "((A.NetClass == 'Handset') && (B.NetClass == 'Default')) || ((B.NetClass == 'Handset') && (A.NetClass == 'Default'))")
+  (constraint clearance (min 0.75mm)))

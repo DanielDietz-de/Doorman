@@ -1,4 +1,4 @@
 # Audio Extension Board KiCad Files
 
 This directory contains all the related Audio Extension Board files.
-You can also find an interactive BOM [here](https://github.com/azoninc/doorman/tree/master/hardware/extension_audio/bom).
+Generate the assembly BOM and placement table for this revision with `python3 engineering/assembly/export.py /absolute/new-directory` from the repository root.

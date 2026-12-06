@@ -5,12 +5,10 @@
 	(uuid "2048a046-8e00-475d-aeec-41a343368725")
 	(paper "A3")
 	(title_block
-		(title "Doorman S3")
-		(date "2026-11-12")
-		(rev "2.2.1")
-		(comment 1 "Compatible with TCS (DE), Koch (CH), Scantron (DK), Niko, JUNG (DE) and SIEDLE (DE)")
-		(comment 3 "For TC:BUS and IN-HOME-BUS based intercom systems")
-		(comment 4 "Intercom Gateway")
+		(title "Siedle 1+n — Core")
+		(date "2026-12-06")
+		(rev "S0.1")
+		(comment 1 "Isolated handset retrofit prototype")
 	)
 	(lib_symbols
 		(symbol "+3.3V_1"
@@ -3705,7 +3703,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "PCM_JLCPCB-Diode-Packages:Bridge Rectifier, MB10S"
+		(symbol "DoormanParts:MB10S"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3725,7 +3723,7 @@
 					)
 				)
 			)
-			(property "Footprint" "PCM_JLCPCB:MBS_L4.7-W3.8-P2.40-LS7.0-TL"
+			(property "Footprint" "Package_TO_SOT_SMD:TO-269AA"
 				(at 0 -10.16 0)
 				(effects
 					(font
@@ -3916,8 +3914,8 @@
 					(hide yes)
 				)
 			)
-			(symbol "Bridge Rectifier, MB10S_0_1"
-				(pin power_out line
+			(symbol "MB10S_0_1"
+				(pin passive line
 					(at -7.62 2.54 0)
 					(length 2.54)
 					(name "+"
@@ -3935,7 +3933,7 @@
 						)
 					)
 				)
-				(pin power_out line
+				(pin passive line
 					(at -7.62 0 0)
 					(length 2.54)
 					(name "-"
@@ -3953,7 +3951,7 @@
 						)
 					)
 				)
-				(pin power_in line
+				(pin passive line
 					(at 7.62 2.54 180)
 					(length 2.54)
 					(name "AC"
@@ -3971,7 +3969,7 @@
 						)
 					)
 				)
-				(pin power_in line
+				(pin passive line
 					(at 7.62 0 180)
 					(length 2.54)
 					(name "AC"
@@ -3990,7 +3988,7 @@
 					)
 				)
 			)
-			(symbol "Bridge Rectifier, MB10S_1_1"
+			(symbol "MB10S_1_1"
 				(rectangle
 					(start -5.08 5.08)
 					(end 5.08 -2.54)
@@ -6105,7 +6103,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Transistor_FET:IRLML0030"
+		(symbol "DoormanParts:IRLML0040"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -6122,7 +6120,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "IRLML0030"
+			(property "Value" "IRLML0040"
 				(at 5.08 0 0)
 				(effects
 					(font
@@ -6142,7 +6140,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.infineon.com/dgdl/irlml0030pbf.pdf?fileId=5546d462533600a401535664773825df"
+			(property "Datasheet" "https://www.lcsc.com/datasheet/C5364305.pdf"
 				(at 5.08 -3.81 0)
 				(effects
 					(font
@@ -6152,7 +6150,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "5.3A Id, 30V Vds, 27mOhm Rds, N-Channel HEXFET Power MOSFET, SOT-23"
+			(property "Description" "N-channel MOSFET, Guangdong Hottech IRLML0040, SOT-23"
 				(at 0 0 0)
 				(effects
 					(font
@@ -6179,7 +6177,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "IRLML0030_0_1"
+			(symbol "IRLML0040_0_1"
 				(polyline
 					(pts
 						(xy 0.254 1.905) (xy 0.254 -1.905)
@@ -6346,7 +6344,7 @@
 					)
 				)
 			)
-			(symbol "IRLML0030_1_1"
+			(symbol "IRLML0040_1_1"
 				(pin input line
 					(at -5.08 0 0)
 					(length 2.54)
@@ -6404,7 +6402,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "easyeda2kicad:GAQY211G2S"
+		(symbol "DoormanParts:GAQY252G3S"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -6416,7 +6414,7 @@
 					)
 				)
 			)
-			(property "Value" "GAQY211G2S"
+			(property "Value" "GAQY252G3S"
 				(at 0 -12.7 0)
 				(effects
 					(font
@@ -6424,7 +6422,7 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:SOP-4_L4.4-W4.0-P2.54-LS7.0-TL"
+			(property "Footprint" "Doorman:SOP-4_L4.4-W4.0-P2.54-LS7.0-TL"
 				(at 0 -15.24 0)
 				(effects
 					(font
@@ -6433,7 +6431,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "https://www.lcsc.com/datasheet/C7435106.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -6451,7 +6449,7 @@
 					(hide yes)
 				)
 			)
-			(property "LCSC Part" "C7435104"
+			(property "LCSC Part" "C7435106"
 				(at 0 -17.78 0)
 				(effects
 					(font
@@ -6460,7 +6458,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "GAQY211G2S_0_1"
+			(symbol "GAQY252G3S_0_1"
 				(rectangle
 					(start -7.62 10.16)
 					(end 10.16 -10.16)
@@ -6917,8 +6915,8 @@
 					)
 				)
 			)
-			(symbol "GAQY211G2S_1_1"
-				(pin input line
+			(symbol "GAQY252G3S_1_1"
+				(pin passive line
 					(at -12.7 7.62 0)
 					(length 5.08)
 					(name "1"
@@ -6936,7 +6934,7 @@
 						)
 					)
 				)
-				(pin output line
+				(pin passive line
 					(at -12.7 -7.62 0)
 					(length 5.08)
 					(name "2"
@@ -6993,7 +6991,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "easyeda2kicad:XL-2020RGBC-SK6812B"
+		(symbol "DoormanParts:XL-2020RGBC-SK6812B"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -7014,7 +7012,7 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:LED-SMD_6P-L2.0-W2.0_XL-2020RGBC"
+			(property "Footprint" "Doorman:LED-SMD_6P-L2.0-W2.0_XL-2020RGBC"
 				(at 0 -11.43 0)
 				(effects
 					(font
@@ -7062,7 +7060,7 @@
 						(type background)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -8.89 3.81 0)
 					(length 2.54)
 					(name "VDD"
@@ -7080,7 +7078,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -8.89 1.27 0)
 					(length 2.54)
 					(name "DI1"
@@ -7098,7 +7096,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -8.89 -1.27 0)
 					(length 2.54)
 					(name "DI2"
@@ -7116,7 +7114,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -8.89 -3.81 0)
 					(length 2.54)
 					(name "GND"
@@ -7134,7 +7132,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin output line
 					(at 8.89 3.81 180)
 					(length 2.54)
 					(name "DO"
@@ -7152,7 +7150,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin no_connect line
 					(at 8.89 -3.81 180)
 					(length 2.54)
 					(name "NC"
@@ -7919,7 +7917,7 @@
 		)
 		(uuid "15f5ecc2-aef8-470d-842e-60abce96026c")
 	)
-	(text "TC:BUS Data(Idle ~22-24V)\nLow 8V, High 24V\n\nIn-Home-Bus Carrier (Idle ~27-30V)\nLow 3V, High 30V(max)\n\n1+n (Idle ~15V)\nLow ~15V, High ~24V\n\nTriggers at ~15.5V"
+	(text "Legacy interface intentionally unpopulated on Siedle assembly"
 		(exclude_from_sim no)
 		(at 115.062 233.68 0)
 		(effects
@@ -7930,7 +7928,7 @@
 		)
 		(uuid "1999d336-9d3c-44f3-95c3-852ba213e9b6")
 	)
-	(text "No external ps"
+	(text "Leave jumper unpopulated"
 		(exclude_from_sim no)
 		(at 119.38 26.416 0)
 		(effects
@@ -7984,7 +7982,7 @@
 		)
 		(uuid "68d6a529-81a5-45d8-9715-5b2b84d9141f")
 	)
-	(text "3.3V Output"
+	(text "Regulated 3.3 V input"
 		(exclude_from_sim no)
 		(at 205.74 43.688 0)
 		(effects
@@ -8017,7 +8015,7 @@
 		)
 		(uuid "81c93874-eb4e-419f-908c-62af8a940f91")
 	)
-	(text "External (P)"
+	(text "External rail via J2.5"
 		(exclude_from_sim no)
 		(at 133.604 26.416 0)
 		(effects
@@ -8060,7 +8058,7 @@
 		)
 		(uuid "9b73a196-6ec4-4b0b-9d48-8ee2ccfe5bbf")
 	)
-	(text "Fix Bus Wire polarity"
+	(text "Bridge omitted; TX pair only"
 		(exclude_from_sim no)
 		(at 218.44 25.908 0)
 		(effects
@@ -8126,7 +8124,7 @@
 		)
 		(uuid "cf3883f3-4527-4d22-8278-b95ba656f835")
 	)
-	(text "1+n (Idle 0V)\nLow 0V, High ~24V\n\nCan be used as fallback solution\nfor TC:BUS readings as well"
+	(text "Legacy interface intentionally unpopulated on Siedle assembly"
 		(exclude_from_sim no)
 		(at 123.698 272.034 0)
 		(effects
@@ -8456,7 +8454,7 @@
 		(uuid "de87d953-78ff-46f2-8029-8e33de4d441d")
 	)
 	(no_connect
-		(at 82.55 101.6)
+		(at 82.55 99.06)
 		(uuid "eeed7129-bed9-4d95-a690-3477a3adca2a")
 	)
 	(no_connect
@@ -10513,7 +10511,7 @@
 		)
 		(uuid "c62f0461-5161-4825-b016-3b1dcec6a36c")
 	)
-	(global_label "BUS_WIRE1"
+	(global_label "TX_NEG"
 		(shape bidirectional)
 		(at 243.84 35.56 180)
 		(fields_autoplaced yes)
@@ -10601,7 +10599,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE1"
+	(global_label "TX_NEG"
 		(shape bidirectional)
 		(at 259.08 139.7 180)
 		(fields_autoplaced yes)
@@ -10821,7 +10819,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE1"
+	(global_label "TX_NEG"
 		(shape bidirectional)
 		(at 261.62 187.96 0)
 		(fields_autoplaced yes)
@@ -11019,7 +11017,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE2"
+	(global_label "TX_POS"
 		(shape bidirectional)
 		(at 259.08 142.24 180)
 		(fields_autoplaced yes)
@@ -11173,7 +11171,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE2"
+	(global_label "TX_POS"
 		(shape bidirectional)
 		(at 243.84 38.1 180)
 		(fields_autoplaced yes)
@@ -11217,9 +11215,9 @@
 			)
 		)
 	)
-	(global_label "IO40"
+	(global_label "HOOK_WATCHDOG"
 		(shape bidirectional)
-		(at 82.55 99.06 0)
+		(at 82.55 101.6 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11229,7 +11227,7 @@
 		)
 		(uuid "a4f2be51-6cd1-43cd-a3a5-a3854208a82e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 91.0008 99.06 0)
+			(at 91.0008 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11239,7 +11237,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE2"
+	(global_label "TX_POS"
 		(shape bidirectional)
 		(at 248.92 187.96 180)
 		(fields_autoplaced yes)
@@ -11591,7 +11589,7 @@
 			)
 		)
 	)
-	(global_label "IO40"
+	(global_label "HOOK_WATCHDOG"
 		(shape bidirectional)
 		(at 259.08 132.08 180)
 		(fields_autoplaced yes)
@@ -11989,13 +11987,13 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_FET:IRLML0030")
+		(lib_id "DoormanParts:IRLML0040")
 		(at 198.12 99.06 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "03dc292e-0c6f-4947-8f17-d9d40a000933")
 		(property "Reference" "Q5"
 			(at 203.454 98.0439 0)
@@ -12026,7 +12024,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.infineon.com/dgdl/irlml0030pbf.pdf?fileId=5546d462533600a401535664773825df"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5364305.pdf"
 			(at 203.2 102.87 0)
 			(effects
 				(font
@@ -12098,7 +12096,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0499f58a-6473-4798-bd6f-1b0f83a00a5c")
 		(property "Reference" "R26"
 			(at 187.452 182.88 0)
@@ -12789,7 +12787,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "093bee44-f99a-40ed-9408-752c8ccbf174")
 		(property "Reference" "Q1"
 			(at 134.112 187.1979 0)
@@ -13023,7 +13021,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "09680e89-ca09-42f5-828d-39da317f9c87")
 		(property "Reference" "U2"
 			(at 165.1 41.148 0)
@@ -13322,7 +13320,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0e06fc20-93cc-4a47-b904-7d4c45bbe639")
 		(property "Reference" "Q2"
 			(at 158.496 98.806 0)
@@ -13549,7 +13547,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0e499c6b-7b45-4099-9359-7a07fec47824")
 		(property "Reference" "R24"
 			(at 196.342 145.034 0)
@@ -13771,7 +13769,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0fec4f55-350e-415e-9194-14260a7fbf8a")
 		(property "Reference" "R14"
 			(at 187.96 141.732 90)
@@ -14753,7 +14751,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "202bac98-08a4-486c-b757-faa9b0444cd1")
 		(property "Reference" "R12"
 			(at 136.398 202.184 0)
@@ -15042,7 +15040,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "2417a039-bfc3-4149-845e-faba38a96916")
 		(property "Reference" "R13"
 			(at 205.486 129.032 0)
@@ -16003,7 +16001,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "2b685efb-e4e5-4c6e-a853-e9b5463c5f14")
 		(property "Reference" "R8"
 			(at 149.86 113.03 0)
@@ -16528,7 +16526,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PCM_Espressif:ESP32-S3-MINI-1"
+		(property "Footprint" "Doorman:ESP32-S3-MINI-1"
 			(at 82.55 118.11 0)
 			(effects
 				(font
@@ -17032,7 +17030,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "3ab7f48e-49a6-42c6-b6b5-776d995d4688")
 		(property "Reference" "R15"
 			(at 205.232 88.138 0)
@@ -17788,7 +17786,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "4971c67f-9a89-4399-9b63-2343bad26623")
 		(property "Reference" "Q1"
 			(at 148.336 107.188 0)
@@ -18245,7 +18243,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "4e82eefb-2966-44b0-a36f-8b5d1db9bc5d")
 		(property "Reference" "R6"
 			(at 120.142 201.93 0)
@@ -18466,7 +18464,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "4fae9448-1c51-4519-82ce-53e94a86f043")
 		(property "Reference" "C3"
@@ -19113,7 +19111,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "5b18e13c-5084-4819-bf0a-2338f46e233b")
 		(property "Reference" "C5"
 			(at 180.086 53.086 90)
@@ -19849,7 +19847,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6243677a-61f4-42bd-9218-5496f7fcebdc")
 		(property "Reference" "L1"
 			(at 187.96 45.212 90)
@@ -20153,7 +20151,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100K"
+		(property "Value" "18K"
 			(at 116.84 254 90)
 			(effects
 				(font
@@ -20170,7 +20168,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 116.84 254 0)
 			(effects
 				(font
@@ -20179,7 +20177,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "18 kOhm 1% 0603, 100 mW"
 			(at 116.84 254 0)
 			(effects
 				(font
@@ -20188,7 +20186,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25810"
 			(at 116.84 254 0)
 			(effects
 				(font
@@ -20197,7 +20195,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0603WAF1802T5E"
 			(at 116.84 254 0)
 			(effects
 				(font
@@ -20577,13 +20575,13 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_FET:IRLML0030")
+		(lib_id "DoormanParts:IRLML0040")
 		(at 198.12 139.7 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6e3bdc55-7b0f-400a-9850-6cc8338a1ab1")
 		(property "Reference" "Q3"
 			(at 203.454 138.684 0)
@@ -20614,7 +20612,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.infineon.com/dgdl/irlml0030pbf.pdf?fileId=5546d462533600a401535664773825df"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5364305.pdf"
 			(at 203.2 143.51 0)
 			(effects
 				(font
@@ -21610,6 +21608,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 142.24 49.53 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "48735d18-63d5-4c14-8037-170794328e66")
+		(property "Reference" "#FLG06"
+			(at 142.24 47.625 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 142.24 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 142.24 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 142.24 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f62d6bea-9aca-46b4-8654-8b17a2140a8e")
+		)
+		(instances
+			(project "doorman"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "#FLG06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_name "GND_1")
 		(lib_id "power:GND")
 		(at 133.35 121.92 0)
@@ -21684,7 +21748,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "782a5e2e-56a0-4395-a7aa-7fb749a98f7e")
 		(property "Reference" "R23"
 			(at 131.826 104.14 0)
@@ -22730,7 +22794,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "85fbd99d-af2a-49e8-b5af-5c66c8965858")
 		(property "Reference" "R2"
 			(at 129.54 101.092 90)
@@ -23370,7 +23434,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "92cd30ff-d010-4c7c-a22e-4e16bf2e0444")
 		(property "Reference" "R10"
 			(at 121.92 51.562 90)
@@ -23656,7 +23720,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "97243824-64b8-4025-a546-750241a9b759")
 		(property "Reference" "D1"
 			(at 145.542 41.402 90)
@@ -24213,7 +24277,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "9a754817-228f-476f-b785-d4e7d9654536")
 		(property "Reference" "D5"
 			(at 132.842 41.402 90)
@@ -24629,7 +24693,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "a1c18903-306c-49ae-9a51-5649b2abe0a5")
 		(property "Reference" "Q6"
 			(at 173.99 197.612 0)
@@ -25751,7 +25815,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "b2c18b44-7c81-438f-a299-8fe37b1f439a")
 		(property "Reference" "C4"
@@ -25974,7 +26038,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b6d4f726-b055-4d58-b299-de5187f1fa94")
 		(property "Reference" "D6"
 			(at 117.602 41.402 90)
@@ -26327,7 +26391,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "bbd77e1f-02ce-4301-b3ad-65572e7090a9")
 		(property "Reference" "Q6"
 			(at 197.866 188.4679 0)
@@ -26573,7 +26637,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100K"
+		(property "Value" "18K"
 			(at 165.1 182.88 90)
 			(effects
 				(font
@@ -26590,7 +26654,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 165.1 182.88 0)
 			(effects
 				(font
@@ -26599,7 +26663,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "18 kOhm 1% 0603, 100 mW"
 			(at 165.1 182.88 0)
 			(effects
 				(font
@@ -26608,7 +26672,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25810"
 			(at 165.1 182.88 0)
 			(effects
 				(font
@@ -26617,7 +26681,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0603WAF1802T5E"
 			(at 165.1 182.88 0)
 			(effects
 				(font
@@ -26843,14 +26907,14 @@
 		)
 	)
 	(symbol
-		(lib_id "PCM_JLCPCB-Diode-Packages:Bridge Rectifier, MB10S")
+		(lib_id "DoormanParts:MB10S")
 		(at 251.46 38.1 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "cd5ce1be-280e-4be3-b88f-e78667eb85ea")
 		(property "Reference" "D2"
 			(at 251.46 27.94 0)
@@ -27145,7 +27209,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "cf2a5a80-7849-4b23-bdfd-b8949b8160e8")
 		(property "Reference" "R18"
 			(at 171.45 197.612 90)
@@ -27367,7 +27431,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "d07aa84e-d678-4a7c-8b95-7c68e173e271")
 		(property "Reference" "R5"
 			(at 118.11 182.88 0)
@@ -28080,7 +28144,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "d4d82bf4-decd-43c9-a0a8-39834f4abc14")
 		(property "Reference" "R4"
 			(at 187.96 101.092 90)
@@ -28654,7 +28718,7 @@
 		)
 	)
 	(symbol
-		(lib_id "easyeda2kicad:GAQY211G2S")
+		(lib_id "DoormanParts:GAQY252G3S")
 		(at 55.88 149.86 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -28688,7 +28752,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2308151358_SUPSiC-GAQY211G2S_C7435104.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C7435106.pdf"
 			(at 55.88 149.86 0)
 			(effects
 				(font
@@ -28888,7 +28952,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "db04cc5f-eb71-44e5-9aae-3ffb7e4c71b5")
 		(property "Reference" "R21"
 			(at 196.342 104.394 0)
@@ -29580,7 +29644,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "e59ea2c5-c3fc-4bc0-9460-b87010415d18")
 		(property "Reference" "R11"
 			(at 157.988 113.03 0)
@@ -30930,7 +30994,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "f5bb780f-c8c1-4967-b01d-8b9b15aa4959")
 		(property "Reference" "D7"
 			(at 152.4 88.392 90)
@@ -31278,13 +31342,13 @@
 		)
 	)
 	(symbol
-		(lib_id "easyeda2kicad:XL-2020RGBC-SK6812B")
+		(lib_id "DoormanParts:XL-2020RGBC-SK6812B")
 		(at 86.36 193.04 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "fd548766-2575-4e5d-9233-8e6537d391b8")
 		(property "Reference" "D8"
 			(at 82.804 183.388 0)
@@ -31516,7 +31580,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "ffaed15e-e8f6-4dbc-81ba-67d364155dce")
 		(property "Reference" "JP1"
 			(at 115.062 32.766 90)
@@ -31737,4 +31801,448 @@
 		)
 	)
 	(embedded_fonts no)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 210.8200 210.8200 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "010fff58-35e9-47ea-8961-e237cd106688")
+		(property "Reference" "C9"
+			(at 210.5660 206.2480 90)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 210.8200 207.7720 90)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 210.8200 210.8200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.8200 210.8200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "50V 100nF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 210.8200 210.8200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 210.8200 210.8200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 210.8200 210.8200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "0603"
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Capacitance" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage Rated" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "81d36edf-381f-4341-a4f8-c727b977d331")
+		)
+		(pin "2"
+			(uuid "3fc73af9-c60c-4e61-af7b-8751affb41ce")
+		)
+		(instances
+			(project "doorman"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "GND" (shape passive) (at 208.28 210.82 180) (effects (font (size 1 1)) (justify right)) (uuid "859333b4-4694-4d4a-abb8-3514d4566d68"))
+	(global_label "BUS_VOLTAGE" (shape passive) (at 213.36 210.82 0) (effects (font (size 1 1)) (justify left)) (uuid "6b06c064-e11a-48b3-97d8-210e42f99d8c"))
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 210.8200 223.5200 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b33b6ef1-c0e0-4b1f-b80e-97db96a3104a")
+		(property "Reference" "C10"
+			(at 210.5660 218.9480 90)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 210.8200 220.4720 90)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 210.8200 223.5200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.8200 223.5200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "50V 100nF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 210.8200 223.5200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 210.8200 223.5200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 210.8200 223.5200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "0603"
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Capacitance" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage Rated" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bf938d3d-8e64-4baa-a069-7307b554e46a")
+		)
+		(pin "2"
+			(uuid "26c92ecb-5561-427c-a862-7907185b571f")
+		)
+		(instances
+			(project "doorman"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "GND" (shape passive) (at 208.28 223.52 180) (effects (font (size 1 1)) (justify right)) (uuid "0a64b5da-446f-4248-92e4-78ff2ddf07c1"))
+	(global_label "ERT_DETECT" (shape passive) (at 213.36 223.52 0) (effects (font (size 1 1)) (justify left)) (uuid "50832ab2-733b-45c3-ad48-36039cd617c1"))
 )

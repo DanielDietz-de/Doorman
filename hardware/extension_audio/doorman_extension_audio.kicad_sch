@@ -5,9 +5,10 @@
 	(uuid "2048a046-8e00-475d-aeec-41a343368725")
 	(paper "A4")
 	(title_block
-		(title "Doorman S3 Audio Extension Board")
-		(date "2026-04-16")
-		(rev "2.3.0")
+		(title "Siedle 1+n — Audio")
+		(date "2026-12-06")
+		(rev "S0.1")
+		(comment 1 "Isolated handset retrofit prototype")
 	)
 	(lib_symbols
 		(symbol "+3.3V_2"
@@ -1839,7 +1840,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "easyeda2kicad:ES8311"
+		(symbol "DoormanParts:ES8311"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1859,7 +1860,7 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:WQFN-20_L3.0-W3.0-P0.40-BL-EP1.7"
+			(property "Footprint" "Doorman:QFN40P300X300X60-21N"
 				(at 0 -20.32 0)
 				(effects
 					(font
@@ -1918,7 +1919,7 @@
 						(type none)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -27.94 10.16 0)
 					(length 2.54)
 					(name "CCLK"
@@ -1936,7 +1937,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -27.94 7.62 0)
 					(length 2.54)
 					(name "MCLK"
@@ -1954,7 +1955,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -27.94 5.08 0)
 					(length 2.54)
 					(name "PVDD"
@@ -1972,7 +1973,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -27.94 2.54 0)
 					(length 2.54)
 					(name "DVDD"
@@ -1990,7 +1991,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -27.94 0 0)
 					(length 2.54)
 					(name "DGND"
@@ -2008,7 +2009,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -27.94 -2.54 0)
 					(length 2.54)
 					(name "SCLK/DMIC_SCL"
@@ -2026,7 +2027,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin output line
 					(at -27.94 -5.08 0)
 					(length 2.54)
 					(name "ASDOUT"
@@ -2044,7 +2045,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -27.94 -7.62 0)
 					(length 2.54)
 					(name "LRCK"
@@ -2062,7 +2063,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -27.94 -10.16 0)
 					(length 2.54)
 					(name "DSDIN"
@@ -2080,7 +2081,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -27.94 -12.7 0)
 					(length 2.54)
 					(name "AGND"
@@ -2098,7 +2099,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at 27.94 12.7 180)
 					(length 2.54)
 					(name "EP"
@@ -2116,7 +2117,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at 27.94 10.16 180)
 					(length 2.54)
 					(name "CE"
@@ -2134,7 +2135,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 27.94 7.62 180)
 					(length 2.54)
 					(name "CDATA"
@@ -2152,7 +2153,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 27.94 5.08 180)
 					(length 2.54)
 					(name "MIC1P/DMIC_SDA"
@@ -2170,7 +2171,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at 27.94 2.54 180)
 					(length 2.54)
 					(name "MIC1N"
@@ -2188,7 +2189,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 27.94 0 180)
 					(length 2.54)
 					(name "VMID"
@@ -2206,7 +2207,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 27.94 -2.54 180)
 					(length 2.54)
 					(name "ADCVREF"
@@ -2224,7 +2225,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 27.94 -5.08 180)
 					(length 2.54)
 					(name "DACVREF"
@@ -2242,7 +2243,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin output line
 					(at 27.94 -7.62 180)
 					(length 2.54)
 					(name "OUTN"
@@ -2260,7 +2261,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin output line
 					(at 27.94 -10.16 180)
 					(length 2.54)
 					(name "OUTP"
@@ -2278,7 +2279,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at 27.94 -12.7 180)
 					(length 2.54)
 					(name "AVDD"
@@ -2299,7 +2300,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "easyeda2kicad:TLV9002IDSGR"
+		(symbol "DoormanParts:TLV9002IDSGR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2319,7 +2320,7 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:WSON-8_L2.0-W2.0-P0.65-BL-EP"
+			(property "Footprint" "Doorman:TI_DSG0008A_WSON-8_2x2mm_P0.5mm"
 				(at 0 -7.62 0)
 				(effects
 					(font
@@ -2458,7 +2459,7 @@
 						(type none)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -10.16 2.54 0)
 					(length 5.08)
 					(name "IN1-"
@@ -2476,7 +2477,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -10.16 -2.54 0)
 					(length 5.08)
 					(name "IN1+"
@@ -2530,7 +2531,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 2.54 -10.16 90)
 					(length 5.08)
 					(name "EP"
@@ -2616,7 +2617,7 @@
 						(type none)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -10.16 2.54 0)
 					(length 5.08)
 					(name "IN2-"
@@ -2634,7 +2635,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -10.16 -2.54 0)
 					(length 5.08)
 					(name "IN2+"
@@ -3036,7 +3037,7 @@
 		)
 		(uuid "293e57a0-9072-4f60-b126-f39ad16f6d87")
 	)
-	(text "Bus Audio Coupling"
+	(text "Balanced transmitter: isolated fixture only"
 		(exclude_from_sim no)
 		(at 195.326 22.606 0)
 		(effects
@@ -3058,7 +3059,7 @@
 		)
 		(uuid "8ac1b19d-6e5c-45a6-915f-b41d3b6c13cb")
 	)
-	(text "Free GPIO"
+	(text "Supervised entrance contact"
 		(exclude_from_sim no)
 		(at 95.504 129.794 0)
 		(effects
@@ -3069,7 +3070,7 @@
 		)
 		(uuid "936b358d-a7ab-44f7-af46-3c87b555479c")
 	)
-	(text "Alternative Input & Output"
+	(text "RX harness / unused output pads"
 		(exclude_from_sim no)
 		(at 139.954 140.716 0)
 		(effects
@@ -5001,7 +5002,7 @@
 			)
 		)
 	)
-	(global_label "DVDD"
+	(global_label "+3.3V"
 		(shape input)
 		(at 33.02 95.25 180)
 		(fields_autoplaced yes)
@@ -5067,7 +5068,7 @@
 			)
 		)
 	)
-	(global_label "AVDD"
+	(global_label "+3.3V"
 		(shape input)
 		(at 60.96 95.25 180)
 		(fields_autoplaced yes)
@@ -5287,7 +5288,7 @@
 			)
 		)
 	)
-	(global_label "PIN2"
+	(global_label "ENTRANCE_INPUT"
 		(shape input)
 		(at 60.96 152.4 0)
 		(fields_autoplaced yes)
@@ -5353,7 +5354,7 @@
 			)
 		)
 	)
-	(global_label "PIN2"
+	(global_label "ENTRANCE_INPUT"
 		(shape input)
 		(at 101.6 135.89 0)
 		(fields_autoplaced yes)
@@ -5463,7 +5464,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE2"
+	(global_label "TX_POS"
 		(shape input)
 		(at 260.35 106.68 0)
 		(fields_autoplaced yes)
@@ -5529,7 +5530,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE2"
+	(global_label "TX_POS"
 		(shape input)
 		(at 60.96 154.94 0)
 		(fields_autoplaced yes)
@@ -5683,7 +5684,7 @@
 			)
 		)
 	)
-	(global_label "DVDD"
+	(global_label "+3.3V"
 		(shape input)
 		(at 59.69 49.53 180)
 		(fields_autoplaced yes)
@@ -5705,7 +5706,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE1"
+	(global_label "TX_NEG"
 		(shape input)
 		(at 48.26 154.94 180)
 		(fields_autoplaced yes)
@@ -5815,7 +5816,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE1"
+	(global_label "TX_NEG"
 		(shape input)
 		(at 261.62 36.83 0)
 		(fields_autoplaced yes)
@@ -5859,7 +5860,7 @@
 			)
 		)
 	)
-	(global_label "AVDD"
+	(global_label "+3.3V"
 		(shape input)
 		(at 142.24 66.04 0)
 		(fields_autoplaced yes)
@@ -6942,72 +6943,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VCC")
-		(at 22.86 181.61 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1c718b89-91c4-4b42-92a5-d12792d4cd87")
-		(property "Reference" "#PWR017"
-			(at 22.86 177.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VCC"
-			(at 22.86 186.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 22.86 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 22.86 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 22.86 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "bff34bf8-baca-415d-a26c-512f02012309")
-		)
-		(instances
-			(project "doorman_audio_extension"
-				(path "/2048a046-8e00-475d-aeec-41a343368725"
-					(reference "#PWR017")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_name "GND_7")
 		(lib_id "power:GND")
 		(at 106.68 138.43 0)
@@ -7910,7 +7845,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2uF"
+		(property "Value" "10uF"
 			(at 256.54 33.528 90)
 			(effects
 				(font
@@ -7937,7 +7872,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "2.2uF 50V X7R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "10uF ±10% 50V Ceramic Capacitor X7R 1206"
 			(at 257.81 36.83 0)
 			(effects
 				(font
@@ -7946,7 +7881,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C50254"
+		(property "LCSC" "C89632"
 			(at 257.81 36.83 0)
 			(effects
 				(font
@@ -7955,7 +7890,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL31B225KBHNNNE"
+		(property "MPN" "CL31B106KBHNNNE"
 			(at 257.81 36.83 0)
 			(effects
 				(font
@@ -8318,7 +8253,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "3d26ae3b-1c4c-4441-9971-5129fe24b4a9")
 		(property "Reference" "R1"
 			(at 227.33 34.544 90)
@@ -8492,7 +8427,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "3e996036-a6d7-4581-a788-d61a16e0a75d")
 		(property "Reference" "C5"
 			(at 134.874 123.952 90)
@@ -10649,7 +10584,7 @@
 		)
 	)
 	(symbol
-		(lib_id "easyeda2kicad:TLV9002IDSGR")
+		(lib_id "DoormanParts:TLV9002IDSGR")
 		(at 252.73 63.5 270)
 		(mirror x)
 		(unit 1)
@@ -10674,7 +10609,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Doorman:WSON-8_L2.0-W2.0-P0.65-BL-EP"
+		(property "Footprint" "Doorman:TI_DSG0008A_WSON-8_2x2mm_P0.5mm"
 			(at 245.11 63.5 0)
 			(effects
 				(font
@@ -10838,7 +10773,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6e8e6bc3-1a0c-42d9-a8f0-75148cc8b49b")
 		(property "Reference" "R5"
 			(at 182.88 100.33 0)
@@ -11163,7 +11098,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.00mm:PinHeader_2x07_P2.00mm_Vertical_SMD"
+		(property "Footprint" "Doorman:ExtensionHeader_2x07_P2.00mm_RowNumbered"
 			(at 55.88 147.32 0)
 			(effects
 				(font
@@ -11639,7 +11574,7 @@
 				)
 			)
 		)
-		(property "Value" "GPIO"
+		(property "Value" "Entrance sense harness"
 			(at 92.456 137.668 0)
 			(effects
 				(font
@@ -12401,7 +12336,7 @@
 		)
 	)
 	(symbol
-		(lib_id "easyeda2kicad:ES8311")
+		(lib_id "DoormanParts:ES8311")
 		(at 99.06 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12917,7 +12852,7 @@
 				)
 			)
 		)
-		(property "Value" "Input"
+		(property "Value" "Isolated RX harness"
 			(at 119.253 152.908 0)
 			(effects
 				(font
@@ -13230,7 +13165,7 @@
 				)
 			)
 		)
-		(property "Value" "Output"
+		(property "Value" "Unused DAC pads"
 			(at 118.872 131.318 0)
 			(effects
 				(font
@@ -13749,7 +13684,7 @@
 				)
 			)
 		)
-		(property "Value" "150R"
+		(property "Value" "62R"
 			(at 252.73 44.45 90)
 			(effects
 				(font
@@ -13766,7 +13701,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 252.73 44.45 0)
 			(effects
 				(font
@@ -13775,7 +13710,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 150Ω 200V 250mW Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 200V 500mW 62Ω Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
 			(at 252.73 44.45 0)
 			(effects
 				(font
@@ -13784,7 +13719,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17917"
+		(property "LCSC" "C7468371"
 			(at 252.73 44.45 90)
 			(effects
 				(font
@@ -13793,7 +13728,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "1206W4F1500T5E"
+		(property "MPN" "FRP1206F62R0TS"
 			(at 252.73 44.45 90)
 			(effects
 				(font
@@ -14324,72 +14259,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 22.86 181.61 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9dd2154d-2bd3-43d5-a6df-946a0e1ad3a6")
-		(property "Reference" "#FLG02"
-			(at 22.86 179.705 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 22.86 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 22.86 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 22.86 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 22.86 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a23fa727-8355-466f-a1f2-cd714a7400e0")
-		)
-		(instances
-			(project "doorman"
-				(path "/2048a046-8e00-475d-aeec-41a343368725"
-					(reference "#FLG02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_name "+3.3V_2")
 		(lib_id "power:+3.3V")
 		(at 72.39 93.98 0)
@@ -14540,7 +14409,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2uF"
+		(property "Value" "10uF"
 			(at 255.27 103.378 90)
 			(effects
 				(font
@@ -14567,7 +14436,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "2.2uF 50V X7R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "10uF ±10% 50V Ceramic Capacitor X7R 1206"
 			(at 256.54 106.68 0)
 			(effects
 				(font
@@ -14576,7 +14445,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C50254"
+		(property "LCSC" "C89632"
 			(at 256.54 106.68 0)
 			(effects
 				(font
@@ -14585,7 +14454,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL31B225KBHNNNE"
+		(property "MPN" "CL31B106KBHNNNE"
 			(at 256.54 106.68 0)
 			(effects
 				(font
@@ -15196,7 +15065,7 @@
 				)
 			)
 		)
-		(property "Value" "150R"
+		(property "Value" "62R"
 			(at 251.46 114.3 90)
 			(effects
 				(font
@@ -15213,7 +15082,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 251.46 114.3 0)
 			(effects
 				(font
@@ -15222,7 +15091,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 150Ω 200V 250mW Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 200V 500mW 62Ω Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
 			(at 251.46 114.3 0)
 			(effects
 				(font
@@ -15231,7 +15100,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17917"
+		(property "LCSC" "C7468371"
 			(at 251.46 114.3 90)
 			(effects
 				(font
@@ -15240,7 +15109,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "1206W4F1500T5E"
+		(property "MPN" "FRP1206F62R0TS"
 			(at 251.46 114.3 90)
 			(effects
 				(font
@@ -15602,7 +15471,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "bb3e36bd-f3de-4840-945d-1d2c9e9ed92f")
 		(property "Reference" "C3"
 			(at 138.684 133.604 90)
@@ -15974,7 +15843,7 @@
 		)
 	)
 	(symbol
-		(lib_id "easyeda2kicad:TLV9002IDSGR")
+		(lib_id "DoormanParts:TLV9002IDSGR")
 		(at 251.46 132.08 270)
 		(mirror x)
 		(unit 2)
@@ -15999,7 +15868,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Doorman:WSON-8_L2.0-W2.0-P0.65-BL-EP"
+		(property "Footprint" "Doorman:TI_DSG0008A_WSON-8_2x2mm_P0.5mm"
 			(at 243.84 132.08 0)
 			(effects
 				(font
@@ -16714,7 +16583,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "e3b9946e-38ea-4f7f-9750-646183d92990")
 		(property "Reference" "R3"
 			(at 227.33 104.648 90)

@@ -1,0 +1,58 @@
+"""Validate exact, physically tested candidate bytes for a protected-branch publication."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[2]
+LABELS = ("core_board", "extension_audio", "handset_adapter", "mechanics", "firmware", "home-assistant", "verification")
+
+
+def check_archives(candidate, tested, approved_digest):
+    wanted = {f"Doorman-S3-S0.1-{tested[:12]}-{name}.zip" for name in LABELS} | {"SOURCE.json"}
+    checks = candidate / "SHA256SUMS"
+    if hashlib.sha256(checks.read_bytes()).hexdigest() != approved_digest:
+        raise ValueError("the delivered manifest differs from the physically accepted manifest")
+    if {p.name for p in candidate.iterdir()} != wanted | {"SHA256SUMS"}:
+        raise ValueError("incomplete or unexpected candidate archive set")
+    covered = set()
+    for line in checks.read_text().splitlines():
+        match = re.fullmatch(r"([a-f0-9]{64})  ([A-Za-z0-9_.-]+)", line)
+        if not match:
+            raise ValueError("invalid checksum record")
+        expected, name = match.groups()
+        if name not in wanted or name in covered or hashlib.sha256((candidate / name).read_bytes()).hexdigest() != expected:
+            raise ValueError("invalid or duplicate candidate checksum")
+        covered.add(name)
+    if covered != wanted:
+        raise ValueError("checksums must cover every archive and the source identity")
+    source = json.loads((candidate / "SOURCE.json").read_text())
+    if source["source_commit"] != tested or source["design"] != "S0.1":
+        raise ValueError("archive source differs from physically tested source")
+
+
+def verify(candidate):
+    record = json.loads((ROOT / "engineering/qualification/physical.json").read_text())
+    tested = record["tested_commit"]
+    if (not re.fullmatch(r"[a-f0-9]{40}", tested) or record["issue"] != 3 or
+            not re.fullmatch(r"siedle-s0\.1-prototype\.[1-9][0-9]*", record["release_tag"])):
+        raise ValueError("invalid physical qualification identity or release tag")
+    if not re.fullmatch(r"siedle-s0\.1-candidate-" + tested[:12] + r"-r[0-9]+a[0-9]+", record["tested_draft"]):
+        raise ValueError("draft identifier does not match the tested commit")
+    for field in ("verified_handset", "pcb_revision", "evidence_reference", "operator_approval_reference"):
+        if not isinstance(record.get(field), str) or not record[field].strip():
+            raise ValueError(f"missing reviewed qualification field {field}")
+    if record.get("result") != "passed" or record.get("scope") != "prototype":
+        raise ValueError("physical acceptance for a prototype is required")
+    subprocess.run(["git", "merge-base", "--is-ancestor", tested, "HEAD"], cwd=ROOT, check=True)
+    subprocess.run(["git", "diff", "--exit-code", tested, "HEAD", "--", ".",
+                    ":(exclude)engineering/qualification/physical.json"], cwd=ROOT, check=True)
+    check_archives(candidate.resolve(), tested, record["tested_manifest_sha256"])
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("candidate", type=Path)
+    verify(cli.parse_args().candidate)
