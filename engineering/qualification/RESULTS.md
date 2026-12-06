@@ -1,5 +1,7 @@
 # Nachweisumfang S0.1
 
+Die Bestandsaufnahme vom 6. Dezember 2026 umfasst 14 Upstream-Branches, 52 Issues und 40 Pull Requests (13 Issues und 3 PRs offen). Die technische Referenz ist Upstream-Commit `59ba13bdeb42a775a8572e9f620e910ae7a728bd` mit Core 2.2.1 und Audio 2.3.0. Der Integrationsstand begann bei `445f50d01d3052e77c42154da1aa31c41b28231f`. Die vorhandenen Upstream-Referenzbranches dienen weiter dem Vergleich. Die TCS- und Siedle-In-Home-Bus-Telegrammprofile schalten andere Anschlüsse. Die 1+n-Ausführung verwendet die unveränderte Originalstation für das Busprotokoll und wertet die zwei separaten Rufkontakte aus. [Upstream-Audioentwicklung](https://github.com/AzonInc/Doorman/issues/5) · [Siedle-Bus-Support](https://github.com/AzonInc/Doorman/issues/74) · [In-Home-Bus-Änderung](https://github.com/AzonInc/Doorman/pull/89)
+
 | Prüfung | Ausgangsstand | S0.1 |
 |---|---|---|
 | Core, KiCad ERC / DRC / unverbundene Elemente / Schaltplanabweichungen | 14 / 1 / 0 / 1 | 0 / 0 / 0 / 0 |

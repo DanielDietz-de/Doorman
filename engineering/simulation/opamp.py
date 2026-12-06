@@ -34,7 +34,18 @@ def model():
     return library
 
 
-def run_cases(output):
+def harmonics(interval):
+    y = [row[1] for row in interval]
+    peaks = [2/len(y)*abs(sum(v*cmath.exp(-2j*math.pi*k*i/256) for i,v in enumerate(y)))
+             for k in range(1,6)]
+    return peaks[0] / 1.2, 100*math.sqrt(sum(v*v for v in peaks[1:])) / peaks[0]
+
+
+def run_cases(output, circuit):
+    series_nominal, output_cap, input_cap, bias = (circuit.value(ref) for ref in ("R6","C12","C8","R8"))
+    for ref,expected in (("R10",series_nominal),("C4",output_cap),("C14",input_cap),
+                         ("R7",bias),("R4",bias),("R9",bias)):
+        assert math.isclose(circuit.value(ref), expected), f"{ref}: asymmetric TX network"
     rows = []
     library = model()
     # Six load/frequency combinations at two rail, ambient and passive corners.
@@ -47,21 +58,25 @@ def run_cases(output):
         for idx,(load,frequency,corner) in enumerate(cases + [(300,1000,0)]):
             base = idx == len(cases)
             rail, temp, rscale, cscale = ((3.10,40,1.01,0.5),(3.48,0,0.99,1.10))[corner]
-            series = (150 if base else 62) * rscale
-            coupling = (2.2e-6 if base else 10e-6) * cscale
+            series = (150 if base else series_nominal) * rscale
+            coupling = (2.2e-6 if base else output_cap) * cscale
             dt = 1/(frequency*256)
+            # Each input sees a 10k/10k divider. Discard eight input RC time
+            # constants before the final 12 periods, then check convergence.
+            settle_cycles = math.ceil(8 * bias/2 * input_cap * cscale * frequency)
+            start, stop = settle_cycles/frequency, (settle_cycles+12)/frequency
             deck = f"""Doorman loaded TX, 0.6 V peak per DAC output, symmetric drive
 .include tlv9002.lib
 .temp {temp}
 Vcc rail 0 {rail}
 Vtone a 0 dc 0 sin(0 0.6 {frequency}) ac 1
 Ein b 0 a 0 -1
-CinA a inA {10e-6*cscale}
-CinB b inB {10e-6*cscale}
-R1 rail inA 10k
-R2 inA 0 10k
-R3 rail inB 10k
-R4 inB 0 10k
+CinA a inA {input_cap*cscale}
+CinB b inB {input_cap*cscale}
+R1 rail inA {bias}
+R2 inA 0 {bias}
+R3 rail inB {bias}
+R4 inB 0 {bias}
 Xpos inA p rail 0 p TLV9002
 Xneg inB n rail 0 n TLV9002
 Rp p cp {series}
@@ -72,7 +87,7 @@ Rload op on {load}
 Rref on 0 100meg
 .control
 set wr_singlescale
-tran {dt} {12/frequency} 0 {dt}
+tran {dt} {stop} {start} {dt}
 linearize v(op) v(on) v(p) v(n)
 let diff = v(op)-v(on)
 wrdata transient.dat diff v(p) v(n)
@@ -98,11 +113,10 @@ quit
             # Four whole periods sampled uniformly, excluding t_stop itself.
             interval = data[8*256:12*256]
             assert len(interval) == 1024 and abs(interval[-1][0]-interval[0][0]-1023*dt) < dt/100
-            y = [r[1] for r in interval]
-            peaks = [2/len(y)*abs(sum(v*cmath.exp(-2j*math.pi*k*i/256) for i,v in enumerate(y)))
-                     for k in range(1,6)]
-            gain = peaks[0]/1.2
-            thd = 100*math.sqrt(sum(v*v for v in peaks[1:]))/peaks[0]
+            assert abs(interval[0][0]-(settle_cycles+8)/frequency) < dt/100
+            gain, thd = harmonics(interval)
+            prior_gain, prior_thd = harmonics(data[4*256:8*256])
+            assert abs(gain-prior_gain) < 0.00015 and abs(thd-prior_thd) < 0.0003
             headroom = min(min(r[2],r[3],rail-r[2],rail-r[3]) for r in interval)
             assert all(math.isfinite(x) for x in (gain,thd,headroom,rms_noise))
             assert 0.40 < gain < 1 and thd < 1 and headroom > 0.60 and 0 < rms_noise < 20e-6
