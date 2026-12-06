@@ -21,3 +21,5 @@ Erst die Digitalplatinen mit begrenztem Strom und einem passiven Hörerersatz be
 - [Littelfuse 59140, zugehöriger Aktor 57140](https://www.littelfuse.com/products/sensors/speed-sensors/reed-sensors/59140)
 
 Der DFM-Lauf kontrolliert Kupferlagen, Mindestleiterbreite, DRC-Kupferabstände, Via-Bohrung, Via- und PTH-Restringe. Der kleinste PTH-Restring auf dem vierlagigen Core beträgt 0,175 mm an dem unbestückten JP1. Tabelle und Einzelwerte stehen im Prüfpaket. [JLCPCB-Fähigkeiten für starre Leiterplatten](https://jlcpcb.com/capabilities/Capabilities)
+
+Die CPL verwendet bei Bourns LM-NP und JST-XH den Mittelpunkt der Gehäusekontur auf F.Fab. Diese THT-Footprints haben den CAD-Ursprung auf Pin 1. Der Export berücksichtigt die platzierte Drehung und die Y-Richtung des Gerber-Koordinatensystems. Bei B0.1 liegt J1 deshalb bei X 20,750 / Y −6,525 mm und T1 bei X 35,810 / Y −31,350 mm. [JLCPCB-Definition für CPL-Koordinaten](https://jlcpcb.com/help/article/pick-place-file-for-pcb-assembly)

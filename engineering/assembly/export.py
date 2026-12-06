@@ -4,6 +4,7 @@ import csv
 from collections import defaultdict
 from decimal import Decimal
 import hashlib
+import pcbnew
 from pathlib import Path
 import subprocess
 import tempfile
@@ -39,6 +40,26 @@ def unique(rows, key):
     return by_key
 
 
+def off_origin_centers(board):
+    """JST XH and Bourns THT footprints use pad 1 as the insertion origin."""
+    centers = {}
+    for footprint in board.GetFootprints():
+        name = footprint.GetFPIDAsString()
+        if not (name.startswith("Connector_JST:JST_XH_B") or name == "DoormanAdapter:LM-NP-1001-B1L"):
+            continue
+        fab = pcbnew.B_Fab if footprint.IsFlipped() else pcbnew.F_Fab
+        outlines = [item.GetBoundingBox() for item in footprint.GraphicalItems()
+                    if isinstance(item, pcbnew.PCB_SHAPE) and item.GetLayer() == fab]
+        if not outlines:
+            raise ValueError(f"{name}: missing fabrication body outline")
+        # Work in board coordinates. Footprint rotation and bottom-side flip
+        # are already applied. KiCad's absolute position CSV uses Y upwards.
+        cx = (min(box.GetLeft() for box in outlines) + max(box.GetRight() for box in outlines)) // 2
+        cy = (min(box.GetTop() for box in outlines) + max(box.GetBottom() for box in outlines)) // 2
+        centers[footprint.GetReference()] = [Decimal(cx) / 1000000, -Decimal(cy) / 1000000]
+    return centers
+
+
 def assembly_tables(sch, pcb, destination, catalog, tmp):
     run("sch", "export", "bom", "--exclude-dnp", "--fields",
         "Reference,Value,Footprint,MPN,Part,LCSC,LCSC Part", "-o", tmp/"bom.csv", sch)
@@ -48,6 +69,7 @@ def assembly_tables(sch, pcb, destination, catalog, tmp):
     positions = unique(read_csv(tmp/"pos.csv"), "Ref")
     if bom.keys() != positions.keys():
         raise ValueError(f"BOM/CPL reference mismatch: {sorted(bom.keys() ^ positions.keys())}")
+    centers = off_origin_centers(pcbnew.LoadBoard(str(pcb.resolve())))
     groups = defaultdict(list)
     placement = []
     for ref, row in bom.items():
@@ -59,6 +81,8 @@ def assembly_tables(sch, pcb, destination, catalog, tmp):
             raise ValueError(f"{ref}: verify MPN and land pattern for {code}")
         side = {"top": "Top", "bottom": "Bottom"}[pos["Side"]]
         values = [Decimal(pos[k]) for k in ("PosX", "PosY", "Rot")]
+        if ref in centers:
+            values[:2] = centers[ref]
         if not all(v.is_finite() for v in values):
             raise ValueError(f"{ref}: invalid placement")
         groups[(row["Value"], pos["Package"], item["Manufacturer"], mpn, code)].append(ref)
