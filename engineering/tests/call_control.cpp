@@ -63,8 +63,14 @@ int main() {
   assert(c.media_connected(start + 13U));
   assert(c.request_release(start + 14U));
   assert(!c.request_release(start + 15U));
-  assert(!c.request_release(start + 120013U));
-  assert(c.expired(start + 120013U));
+  c.reset();
+  c.ring(start);
+  assert(c.answer(start + 10U));
+  const uint32_t media_start = start + 13U;
+  assert(c.media_connected(media_start));
+  assert(!c.expired(media_start + 119999U));
+  assert(c.expired(media_start + 120000U));
+  assert(!c.request_release(media_start + 120000U));
   c.reset();
   assert(!c.talking() && !c.request_release(start + 120014U));
   c.ring(0);
