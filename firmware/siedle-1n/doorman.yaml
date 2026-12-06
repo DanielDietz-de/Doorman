@@ -335,15 +335,21 @@ interval:
               id(disconnect_line).execute();
               id(end_transport).execute();
             }
+            siedle::donor_entrance().clear();
+            siedle::donor_floor().clear();
             siedle::entrance_input().reset();
             siedle::floor_input().reset();
             id(entrance_contact).publish_state(false);
             id(floor_contact).publish_state(false);
           } else {
             const uint32_t now = millis();
-            if (siedle::entrance_input().sample(entry == siedle::Level::active, now) && id(handset_seated).state)
+            if (!id(handset_seated).state) {
+              siedle::donor_entrance().clear();
+              siedle::donor_floor().clear();
+            }
+            if (siedle::entrance_input().sample(entry == siedle::Level::active || siedle::donor_entrance().sample(now), now) && id(handset_seated).state)
               siedle::controller().ring(now);
-            siedle::floor_input().sample(floor == siedle::Level::active, now);
+            siedle::floor_input().sample(floor == siedle::Level::active || siedle::donor_floor().sample(now), now);
             id(entrance_contact).publish_state(siedle::entrance_input().active());
             id(floor_contact).publish_state(siedle::floor_input().active());
           }

@@ -18,7 +18,7 @@ def estimate(assembly, count):
     totals = Counter()
     parts, service = Decimal(0), Decimal(0)
     print("Boards | placements | BOM USD per set | setup plus stencil USD per lot")
-    for board in ("core_board", "extension_audio", "handset_adapter"):
+    for board in ("core_board", "extension_audio", "handset_adapter", "donor_bench"):
         usage = Counter()
         for row in rows(assembly/board/"BOM.csv"):
             usage[row["LCSC Part #"]] += len(row["Designator"].split(","))

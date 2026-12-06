@@ -43,5 +43,5 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("output", type=Path)
     path = cli.parse_args().output
-    values = {n: check(n, layers) for n, layers in (("core_board",4),("extension_audio",4),("handset_adapter",2))}
+    values = {n: check(n, layers) for n, layers in (("core_board",4),("extension_audio",4),("handset_adapter",2),("donor_bench",2))}
     path.write_text(json.dumps(values, indent=2) + "\n")

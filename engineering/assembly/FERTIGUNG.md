@@ -1,6 +1,6 @@
 # PCBA-Fertigung und Montage, S0.1
 
-Die drei Platinendesigns einzeln hochladen. Auf JLCPCB pro Design zuerst **Gerber-Excellon.zip**, dann **BOM.csv** und **CPL.csv** wählen. BOM und CPL verwenden dieselben bestückten Referenzen. Die Spalte Layer enthält Top/Bottom. Die Unterseitenzeichnung ist gespiegelt. Die Positionen im F.Fab-/B.Fab-PDF und Pin-1-Markierungen gegen die Bestückungsvorschau prüfen. Kein Auftrag ist durch die Bereitstellung dieser Dateien ausgelöst.
+S0.1 umfasst drei Platinendesigns. Für den Prüfstand mit externen Bedienelementen kommt B0.1 als vierter, separater Auftrag hinzu. Die Laborwanne, Firmware und die Belegung liegen im Archiv donor_bench. Alle Platinendesigns einzeln hochladen. Auf JLCPCB pro Design zuerst **Gerber-Excellon.zip**, dann **BOM.csv** und **CPL.csv** wählen. BOM und CPL verwenden dieselben bestückten Referenzen. Die Spalte Layer enthält Top/Bottom. Die Unterseitenzeichnung ist gespiegelt. Die Positionen im F.Fab-/B.Fab-PDF und Pin-1-Markierungen gegen die Bestückungsvorschau prüfen. Kein Auftrag ist durch die Bereitstellung dieser Dateien ausgelöst.
 
 | Parameter | Core S0.1 | Audio S0.1 | Höreradapter S0.1 |
 |---|---|---|---|

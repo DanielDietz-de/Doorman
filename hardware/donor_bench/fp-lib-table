@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "DoormanAdapter")(type "KiCad")(uri "${KIPRJMOD}/../handset_adapter/DoormanAdapter.pretty")(options "")(descr "Bourns handset transformer"))
+)

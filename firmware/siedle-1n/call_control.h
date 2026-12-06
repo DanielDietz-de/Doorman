@@ -4,8 +4,6 @@
 
 namespace siedle {
 
-// Starts unarmed after boot or an I2C error. A stable idle level arms the
-// next active edge, including when a contact was held during power-up.
 enum class Level { fault, idle, active };
 inline Level decode_voltage(float v) {
   if (v >= 0.44f && v <= 0.67f) return Level::idle;
@@ -13,6 +11,24 @@ inline Level decode_voltage(float v) {
   return Level::fault;
 }
 
+class RingPulse {
+ public:
+  void start(uint32_t now) { since_ = now; active_ = true; }
+  void clear() { active_ = false; }
+  bool sample(uint32_t now) {
+    if (now - since_ >= 300) clear();
+    return active_;
+  }
+ private:
+  uint32_t since_{0};
+  bool active_{false};
+};
+
+inline RingPulse &donor_entrance() { static RingPulse pulse; return pulse; }
+inline RingPulse &donor_floor() { static RingPulse pulse; return pulse; }
+
+// Starts unarmed after boot or an I2C error. A stable idle level arms the
+// next active edge, including when a contact was held during power-up.
 class Contact {
  public:
   bool sample(bool active, uint32_t now) {

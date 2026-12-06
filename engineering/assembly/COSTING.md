@@ -22,3 +22,10 @@ Der reproduzierbare Rechenweg liest die tatsächlich bestückten Referenzen, den
 - [Siedle NSC 602-0](https://www.siedle.de/de-de/produkte/nsc-602-0-nebensignal-controller/)
 - [Deutsche NSC-602-Angebote](https://www.idealo.de/preisvergleich/OffersOfProduct/729511_-nebensignalcontroller-nsc-602-0-siedle.html)
 - [Stückpreise, MPN und Quellen](../sourcing/jlcpcb-2026-12-06.csv)
+
+
+## Zusätzliche Laborplatine B0.1
+
+Die 27 bestückten Positionen kosten nach der Stückliste 7,11 USD je Platine. Ein einseitiger Standardauftrag trägt zusätzlich geschätzt 33,77 USD für Einrichtung und Schablone je Los. Bei fünf Stück sind dies 69,32 USD vor Leiterplatten, Zuführung, Handbestückung und Versand. Zusammen mit den drei S0.1-Platinen ergeben sich für fünf vollständige Laborsätze 264,75 USD Bauteile und 168,85 USD Einrichtungen/Schablonen. Die dokumentierten Engpässe an Core und Höreradapter gelten auch für diesen Aufbau.
+
+Für **ein einzelnes B0.1-Labormuster** bei bereits vorhandenem S0.1-Satz sind 7,11 USD Bauteile, 33,77 USD Einrichtung sowie modellhaft 25–70 USD für Mindestmenge der Rohplatinen, Zusatzpositionen und Mischbestückung anzusetzen. Das ergibt rund 66–111 USD vor Versand und Einfuhr. Bei angenommener separater Lieferung für 25–55 USD und den oben genannten Kurs-/Steuerannahmen sind das rund 97–178 EUR zuzüglich etwa 12–30 EUR für neue Gegenstecker, externe Taster, Kabel, Kleinmaterial und Wanne. Damit liegt die Zusatzbaugruppe in der Größenordnung 109–208 EUR. Für fünf B0.1 im gemeinsamen Versand den Mehraufwand je Los mit 35–90 USD zusätzlich zu den 69,32 USD veranschlagen. Insgesamt ergeben sich mit den drei S0.1-Platinen, früheren Installationsmaterialien und den zusätzlichen 12–30 EUR je Wanne/Kabelsatz rund 182–286 EUR pro komplettem Laborsatz bei fünf Sätzen. Für diese Variante ist kein NSC eingeplant. Eine funktionsfähige Spender-HTS einschließlich Hörer ist erst für den Originalvergleich nötig und separat nach dem tatsächlichen Angebot zu kalkulieren. Die Laborprüfung mit Ersatzlasten erfordert kein Spenderbudget. Preise sind eine Modellrechnung ohne verbindliches Lieferangebot.

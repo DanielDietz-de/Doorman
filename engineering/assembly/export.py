@@ -12,7 +12,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[2]
 BOARDS = {"core_board": ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu"),
           "extension_audio": ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu"),
-          "handset_adapter": ("F.Cu", "B.Cu")}
+          "handset_adapter": ("F.Cu", "B.Cu"), "donor_bench": ("F.Cu", "B.Cu")}
 SURFACE = ("F.Paste", "B.Paste", "F.SilkS", "B.SilkS", "F.Mask", "B.Mask", "Edge.Cuts")
 
 

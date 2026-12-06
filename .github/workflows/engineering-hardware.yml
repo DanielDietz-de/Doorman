@@ -33,6 +33,8 @@ jobs:
           python3 engineering/simulation/check.py "$GITHUB_WORKSPACE/engineering-reports/simulation"
           PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 mechanical/handset-adapter/enclosure.py \
             engineering-reports/case --assembly engineering-reports/assembly | tee engineering-reports/fit.txt
+          PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 mechanical/donor-bench/tray.py \
+            engineering-reports/tray engineering-reports/assembly/donor_bench/assembly.step | tee engineering-reports/bench-fit.txt
           python3 engineering/assembly/cost.py engineering-reports/assembly --count 5 | tee engineering-reports/cost.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -42,6 +44,14 @@ jobs:
           if-no-files-found: error
 
   voice:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: doorman.yaml
+            artifact: voice-build-evidence
+          - profile: donor-bench.yaml
+            artifact: bench-voice-build-evidence
     runs-on: ubuntu-24.04
     container: esphome/esphome:2026.11.2@sha256:2e8e5bb3a266ec0878bcfb84ee7fbb14f277017549b1908369675ee8965966c0
     timeout-minutes: 60
@@ -51,10 +61,10 @@ jobs:
           ref: ${{ env.SOURCE_REF }}
           persist-credentials: false
       - name: Compile the S3, exercise call control and check private commissioning offline
-        run: bash engineering/check-voice.sh "$GITHUB_WORKSPACE/voice-evidence"
+        run: bash engineering/check-voice.sh "$GITHUB_WORKSPACE/voice-evidence" "${{ matrix.profile }}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: voice-build-evidence
+          name: ${{ matrix.artifact }}
           path: |
             voice-evidence/size.txt
             voice-evidence/firmware.sha256
@@ -118,13 +128,13 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           path: inputs
-      - name: Build seven separate prototype candidate archives with SHA-256 manifests
+      - name: Build prototype candidate archives with SHA-256 manifests
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           hw=inputs/engineering-hardware-reports
           ha=inputs/home-assistant-evidence
           python3 engineering/assembly/bundle.py --assembly "$hw/assembly" --case "$hw/case" \
-            --simulation "$hw/simulation" --model "$ha/model" --ha "$ha/kit" --supplement "$hw" --voice inputs/voice-build-evidence --output candidate
+            --simulation "$hw/simulation" --model "$ha/model" --ha "$ha/kit" --supplement "$hw" --voice inputs/voice-build-evidence --bench-voice inputs/bench-voice-build-evidence --output candidate
           python3 engineering/tests/release_inputs.py candidate
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

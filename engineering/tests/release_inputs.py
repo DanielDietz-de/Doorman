@@ -10,6 +10,13 @@ from verify_release import check_archives
 
 candidate = Path(sys.argv[1])
 commit = json.loads((candidate / "SOURCE.json").read_text())["source_commit"]
+assert json.loads((candidate / "SOURCE.json").read_text())["bench_option"] == "B0.1"
+from zipfile import ZipFile
+with ZipFile(next(candidate.glob("*-donor_bench.zip"))) as bench:
+    required = {"BENCH.md", "BENCH-HARNESS.csv", "bench-tray.stl", "bench-tray.step",
+                "firmware/firmware.factory.bin", "firmware/firmware.ota.bin", "firmware/firmware.sha256",
+                "BOM.csv", "CPL.csv", "Gerber-Excellon.zip", "assembly.step"}
+    assert required <= set(bench.namelist())
 original = (candidate / "SHA256SUMS").read_bytes()
 sha = lambda data: hashlib.sha256(data).hexdigest()
 check_archives(candidate, commit, sha(original))
