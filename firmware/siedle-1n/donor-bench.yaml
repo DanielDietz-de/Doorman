@@ -1,0 +1,68 @@
+packages:
+  station: !include doorman.yaml
+
+esphome:
+  on_shutdown:
+    - priority: 750
+      then:
+        - switch.turn_off: light_relay
+
+text:
+  - platform: template
+    name: Donor ring frequency profiles
+    id: ring_profile
+    mode: text
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    initial_value: ""
+    max_length: 45
+    on_value:
+      - lambda: |-
+          id(profile_valid).publish_state(siedle::tone_decoder().configure(x.c_str()));
+
+binary_sensor:
+  - platform: template
+    id: profile_valid
+    name: Donor ring profiles valid
+    entity_category: diagnostic
+
+sensor:
+  - platform: pulse_counter
+    id: ring_frequency
+    internal: true
+    pin: GPIO43
+    use_pcnt: true
+    internal_filter: 8us
+    update_interval: 25ms
+    on_value:
+      - lambda: |-
+          const uint32_t now = millis();
+          const auto phase = siedle::controller().phase();
+          const bool idle = phase == siedle::CallControl::Phase::idle && id(phone).is_idle();
+          const auto event = siedle::tone_decoder().sample(x / 60.0f, now,
+              idle && id(handset_seated).state && id(contact_online).state &&
+              !id(remote_enable).state && !id(hook).state);
+          if (event == siedle::ToneEvent::entrance) siedle::donor_entrance().start(now);
+          if (event == siedle::ToneEvent::floor) siedle::donor_floor().start(now);
+
+switch:
+  - platform: gpio
+    id: light_relay
+    internal: true
+    pin: GPIO44
+    restore_mode: ALWAYS_OFF
+
+script:
+  - id: pulse_light
+    mode: single
+    then:
+      - switch.turn_on: light_relay
+      - delay: 300ms
+      - switch.turn_off: light_relay
+
+button:
+  - platform: template
+    name: Pulse stairwell light
+    on_press:
+      - script.execute: pulse_light

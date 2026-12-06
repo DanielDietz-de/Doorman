@@ -11,7 +11,12 @@ LABELS = ("core_board", "extension_audio", "handset_adapter", "mechanics", "firm
 
 
 def check_archives(candidate, tested, approved_digest):
-    wanted = {f"Doorman-S3-S0.1-{tested[:12]}-{name}.zip" for name in LABELS} | {"SOURCE.json"}
+    source = json.loads((candidate / "SOURCE.json").read_text())
+    option = source.get("bench_option")
+    if option not in (None, "B0.1"):
+        raise ValueError("unrecognized bench variant")
+    labels = (*LABELS, "donor_bench") if option else LABELS
+    wanted = {f"Doorman-S3-S0.1-{tested[:12]}-{name}.zip" for name in labels} | {"SOURCE.json"}
     checks = candidate / "SHA256SUMS"
     if hashlib.sha256(checks.read_bytes()).hexdigest() != approved_digest:
         raise ValueError("the delivered manifest differs from the physically accepted manifest")
@@ -28,9 +33,18 @@ def check_archives(candidate, tested, approved_digest):
         covered.add(name)
     if covered != wanted:
         raise ValueError("checksums must cover every archive and the source identity")
-    source = json.loads((candidate / "SOURCE.json").read_text())
     if source["source_commit"] != tested or source["design"] != "S0.1":
         raise ValueError("archive source differs from physically tested source")
+    return option
+
+
+def verify_bench_acceptance(option, record):
+    if option is None:
+        return
+    bench = record.get("bench_qualification")
+    if (not isinstance(bench, dict) or bench.get("revision") != option or bench.get("result") != "passed"
+            or not isinstance(bench.get("evidence_reference"), str) or not bench["evidence_reference"].strip()):
+        raise ValueError("donor bench option requires its own reviewed physical evidence")
 
 
 def verify(candidate):
@@ -49,7 +63,8 @@ def verify(candidate):
     subprocess.run(["git", "merge-base", "--is-ancestor", tested, "HEAD"], cwd=ROOT, check=True)
     subprocess.run(["git", "diff", "--exit-code", tested, "HEAD", "--", ".",
                     ":(exclude)engineering/qualification/physical.json"], cwd=ROOT, check=True)
-    check_archives(candidate.resolve(), tested, record["tested_manifest_sha256"])
+    option = check_archives(candidate.resolve(), tested, record["tested_manifest_sha256"])
+    verify_bench_acceptance(option, record)
 
 
 if __name__ == "__main__":

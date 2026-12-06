@@ -1,0 +1,40 @@
+Connector,Pin,Signal,Destination,Assembly
+B0.1 J1,1,F_TA1_A,Isolated donor door-button pad A,Map dry pair on disconnected donor
+B0.1 J1,2,F_TA1_B,Isolated donor door-button pad B,Twist with J1.1
+B0.1 J1,3,F_TA2_A,Donor light-button pad A,Map dry pair on disconnected donor
+B0.1 J1,4,F_TA2_B,Donor light-button pad B,Twist with J1.3
+B0.1 J1,5,F_S1_A,Donor hook input pad A,Original reed moved to J2.5/6
+B0.1 J1,6,F_S1_B,Donor hook input pad B,Twist with J1.5
+B0.1 J1,7,F_EAR_P,S0.1 adapter J6.3,Branch on station side of audio changeover
+B0.1 J1,8,F_EAR_N,S0.1 adapter J6.4,Twist with J1.7
+B0.1 J2,1,F_TA1_A,Manual momentary opener pole A,Dry contact
+B0.1 J2,2,F_TA1_B,Manual momentary opener pole B,Dry contact
+B0.1 J2,3,F_TA2_A,Manual momentary light pole A,Dry contact
+B0.1 J2,4,F_TA2_B,Manual momentary light pole B,Dry contact
+B0.1 J2,5,F_REED_A,Original reed A,Bench switch before a donor is available
+B0.1 J2,6,F_S1_B,Original reed B,Separate from the physical priority magnet at S0.1 J4
+B0.1 J3,1,F_P1_A,Donor P1 end A,Keep original orientation
+B0.1 J3,2,F_P1_W,Donor P1 wiper,Map on isolated donor
+B0.1 J3,3,F_P1_B,Donor P1 end B,Keep original orientation
+B0.1 J4,1,F_P1_A,External original P1 end A,Bench substitute only on isolated fixture
+B0.1 J4,2,F_P1_W,External original P1 wiper,Bench substitute only on isolated fixture
+B0.1 J4,3,F_P1_B,External original P1 end B,Bench substitute only on isolated fixture
+B0.1 J5,1,F_S1_A,S0.1 J8.1 K3 COM,Manual bypass plug bridges B0.1 J5.1 to J5.2
+B0.1 J5,2,F_REED_A,S0.1 J8.2 K3 NC,Both hook types
+B0.1 J5,3,F_S1_B,S0.1 J8.3 K3 NO,Populate only if lifting closes S1
+B0.1 J6,1,F_TA1_A,S0.1 J9.1 K4 protected opener,Contact only
+B0.1 J6,2,F_TA1_B,S0.1 J9.2 K4 protected opener,Contact only
+B0.1 J7,1,V33,S0.1 regulated supply at core J2.5,Single regulator
+B0.1 J7,2,DG,S0.1 return at core J2.4,Logic return only
+B0.1 J7,3,EDGE,Core J8 TXD0 pad GPIO43,Resistor limited edge count input
+B0.1 J7,4,LIGHT,Core J9 RXD0 pad GPIO44,TA2 command output
+B0.1 J7,5,ENT,Audio J2.1,Supervised entrance return
+B0.1 J7,6,FLR,Core J2.7,Supervised floor return
+B0.1 J7,7,P5,S0.1 adapter J1.1 via harness branch,Same isolated supply
+B0.1 J8,1,V33,Entrance test pushbutton A,Logic-side fixture
+B0.1 J8,2,ENT_SW,Entrance test pushbutton B,Logic-side fixture
+B0.1 J8,3,V33,Floor test pushbutton A,Logic-side fixture
+B0.1 J8,4,FLR_SW,Floor test pushbutton B,Logic-side fixture
+S0.1 J6,1-4,Station-side audio,JP1 microphone + and - then earpiece + and -,Verify four independent conductors before installation
+S0.1 J7,1-4,Handset-side audio,Original headset microphone + and - then earpiece + and -,Returns remain isolated from DG
+S0.1 J4,1-2,Hardware priority,Independent seated magnet contact,Direct interruption of relay coil power

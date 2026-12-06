@@ -34,3 +34,7 @@ Import [home-assistant/dashboard.yaml](home-assistant/dashboard.yaml) as a dedic
 The supervised entrance edge is valid for 25 s. A floor call grants no release permission. Firmware checks dialog identity, destination, duplex media formats, running audio and actual codec ID before connecting the hook. Opening also needs successful TX and RX within two seconds. A session expires after 120 s. Lifting the handset directly interrupts relay power. GPIO11 senses the physical interlock and GPIO9 independently enables remote operation. A missing sense cable pulls low at the core.
 
 The native API and OTA use Noise encryption. The ESP voice leg uses local SIP and RTP. Restrict voice traffic on a dedicated local segment to the authorized Home Assistant bridge. HA terminates the browser's secure media session. WAN-independent operation, latency, microphone permissions and audio quality are physical/integration acceptance items. Vendor licenses and origin records are under `vendor/`.
+
+## B0.1 bench profile
+
+Use the firmware pair from the donor_bench ZIP with the B0.1 harness. The regular firmware ZIP targets the dry-contact S0.1 configuration. The same per-unit USB provisioning procedure applies. The two images expose different GPIO assignments for the optional hardware. [Bench wiring and calibration](../../engineering/BENCH.md)

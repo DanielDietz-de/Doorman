@@ -1,11 +1,13 @@
 """Verify the assembled voice and supervised-contact networks against KiCad netlists."""
 from adapter import verify_adapter
 from opamp import run_cases
+from donor_bench import verify_bench
 
 import argparse
 import csv
 from itertools import product
 import math
+import re
 from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ET
@@ -28,6 +30,10 @@ class Netlist:
         part = self.parts[ref]
         assert part.find("property[@name='dnp']") is None, ref
         value = part.findtext("value")
+        embedded = re.fullmatch(r"(\d+)([KR])(\d+)", value)
+        if embedded:
+            whole, unit, decimal = embedded.groups()
+            return float(whole + "." + decimal) * (1000 if unit == "K" else 1)
         for suffix, scale in (("uF", 1e-6), ("K", 1000), ("R", 1)):
             if value.endswith(suffix):
                 return float(value.removesuffix(suffix)) * scale
@@ -130,8 +136,10 @@ if __name__=="__main__":
     out.mkdir(parents=True,exist_ok=False)
     core = Netlist("core_board",out)
     contacts(out, core)
-    verify_adapter(out, Netlist("handset_adapter",out), core)
+    adapter = Netlist("handset_adapter",out)
+    verify_adapter(out, adapter, core)
+    verify_bench(out, Netlist("donor_bench",out), adapter, core)
     audio_board = Netlist("extension_audio",out)
     audio(out, audio_board)
     run_cases(out, audio_board)
-    print("Supervision, interlocks, 24 filter sweeps, 16 transformer sweeps and 13 TI macromodel cases passed.")
+    print("Supervision, interlocks, 32 donor pickup sweeps, 24 filter sweeps, 16 transformer sweeps and 13 TI macromodel cases passed.")

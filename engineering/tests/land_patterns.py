@@ -56,7 +56,8 @@ for ref in ("T1", "T2"):
         assert (round(pcb.ToMM(pos.x),2), round(pcb.ToMM(pos.y),2)) == xy
         assert winding[pin].GetDrillSize().x == pcb.FromMM(1.05)
 
-for name, board in (("core_board", core), ("extension_audio", audio), ("handset_adapter", adapter)):
+for name, board in (("core_board", core), ("extension_audio", audio), ("handset_adapter", adapter),
+                    ("donor_bench", get_board("donor_bench"))):
     for placed in board.GetFootprints():
         if placed.IsDNP() or placed.IsExcludedFromBOM() or placed.GetAttributes() & pcb.FP_BOARD_ONLY:
             continue
@@ -65,3 +66,17 @@ for name, board in (("core_board", core), ("extension_audio", audio), ("handset_
         assert any(p.is_file() and (p.suffix.lower() in (".step",".stp") or
                    p.with_suffix(".step").exists()) for p in paths), (name, placed.GetReference(), paths)
 print("Adapter lands, transformer top-view orientation and populated STEP models verified.")
+
+
+# Use independent drawing coordinates to catch raw pad-1 output, wrong sign
+# and rotations (the 2-pin connector on the adapter is rotated 90 degrees).
+from decimal import Decimal
+import sys
+sys.path.insert(0, str(ROOT / "engineering/assembly"))
+from export import off_origin_centers
+bench = get_board("donor_bench")
+for board, ref, expected in ((bench, "J1", ("20.750", "-6.525")), (bench, "T1", ("35.810", "-31.350"))):
+    assert off_origin_centers(board)[ref] == list(map(Decimal, expected))
+pos = adapter.FindFootprintByReference("J9").GetPosition()
+assert off_origin_centers(adapter)["J9"] == [Decimal(pos.x+525000)/1000000, -Decimal(pos.y-1250000)/1000000]
+print("THT insertion centers verified against the package drawings.")

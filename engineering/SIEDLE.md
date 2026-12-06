@@ -1,11 +1,13 @@
 # HTS 711 engineering configuration
 
-The reference installation is provisionally an HTS 711-01 W. The PCB revision,
+The supplied PCB photographs identify the reference indoor station as HTS 711-01. The housing suffix is unverified. The PCB revision,
 existing parallel devices, handset connector, hook-switch poles and opener pad
 assignment still need confirmation. The Siedle 1+n bus has proprietary states.
 The door station and original HT continue to handle loop seizure and release.
 The DIY boards use external regulated power and isolated transducer and contact
 interfaces. Never wire terminals 1, 7 or ERT to a Doorman connector.
+
+The optional B0.1 donor bench connects external controls and an isolated tone pickup. [Bench wiring, firmware and acceptance](BENCH.md)
 
 ## Ring identification
 

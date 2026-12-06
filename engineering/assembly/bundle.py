@@ -35,6 +35,29 @@ def tree(directory):
     return {p.relative_to(directory).as_posix(): p for p in directory.rglob("*") if p.is_file()}
 
 
+def verify_firmware(voice, fw, expected_profile):
+    if (voice / "profile.txt").read_text().strip() != expected_profile:
+        raise ValueError(f"wrong firmware profile for {expected_profile}")
+    factory = voice / "firmware/firmware.factory.bin"
+    from importlib.util import module_from_spec, spec_from_file_location
+    spec = spec_from_file_location("doorman_personalizer", fw / "provision.py")
+    personalizer = module_from_spec(spec)
+    spec.loader.exec_module(personalizer)
+    personalizer.inspect_factory(factory.read_bytes())
+    expected_binaries = {"firmware.ota.bin", "firmware.factory.bin"}
+    verified = set()
+    for line in (voice / "firmware.sha256").read_text().splitlines():
+        expected, name = line.split("  ", 1)
+        if name not in expected_binaries or name in verified or digest(voice / "firmware" / name) != expected:
+            raise ValueError("firmware checksum mismatch")
+        verified.add(name)
+    if verified != expected_binaries:
+        raise ValueError("incomplete firmware hash list")
+    ota = (voice / "firmware/firmware.ota.bin").read_bytes()
+    if factory.read_bytes()[0x10000:0x10000+len(ota)] != ota:
+        raise ValueError("factory and OTA applications differ")
+
+
 def build(args):
     assembly, case, simulation, model, voice, ha, out = (
         args.assembly, args.case, args.simulation, args.model, args.voice, args.ha, args.output)
@@ -42,7 +65,7 @@ def build(args):
     if not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError("could not identify source revision")
     out.mkdir(parents=True, exist_ok=False)
-    manifest = {"design": "S0.1", "source_commit": revision, "hardware_status": "prototype candidate",
+    manifest = {"design": "S0.1", "source_commit": revision, "hardware_status": "prototype candidate", "bench_option": "B0.1",
                 "physical_qualification": "separate operator record required"}
     source = out / "SOURCE.json"
     source.write_text(json.dumps(manifest, indent=2) + "\n")
@@ -64,7 +87,7 @@ def build(args):
     engineering = ROOT / "engineering"
     docs = {"HARNESS.csv": production / "HARNESS.csv", "FERTIGUNG.md": production / "FERTIGUNG.md", "SIEDLE.md": engineering / "SIEDLE.md",
             "ABNAHME.md": engineering / "ABNAHME.md"}
-    for board in BOARDS:
+    for board in (*BOARDS, "donor_bench"):
         reports = assembly / "reports" / board
         erc = json.loads((reports / "erc.json").read_text())
         drc = json.loads((reports / "drc.json").read_text())
@@ -72,32 +95,33 @@ def build(args):
                 drc[key] for key in ("violations", "schematic_parity", "unconnected_items")):
             raise ValueError(f"{board}: unresolved electrical or layout findings")
         check_sums(assembly / board / "SHA256SUMS")
-        pack(board, {**content(assembly / board, PCB_FILES), **docs})
+        if board == "donor_bench":
+            bench = args.bench_voice
+            fw = ROOT / "firmware/siedle-1n"
+            verify_firmware(bench, fw, "donor-bench.yaml")
+            additions = {"BENCH.md": engineering / "BENCH.md", "BENCH-HARNESS.csv": production / "BENCH-HARNESS.csv",
+                         **content(args.supplement / "tray", ("bench-tray.step", "bench-tray.stl", "bench-tray.FCStd")),
+                         "bench-fit.txt": args.supplement / "bench-fit.txt",
+                         "firmware/firmware.sha256": bench / "firmware.sha256",
+                         "firmware/profile.txt": bench / "profile.txt", "firmware/tests.txt": bench / "tests.txt", "firmware/size.txt": bench / "size.txt",
+                         "firmware/provision.py": fw / "provision.py", "firmware/README.md": fw / "README.md",
+                         "LICENSE": ROOT / "LICENSE"}
+            for file in ("firmware.factory.bin", "firmware.ota.bin"):
+                additions["firmware/" + file] = bench / "firmware" / file
+            for name, path in tree(fw / "vendor").items():
+                if name in ("ORIGIN.md", "LICENSE", "THIRD_PARTY_NOTICES.md") or name.startswith("licenses/"):
+                    additions["firmware/vendor/" + name] = path
+        else:
+            additions = {}
+        pack(board, {**content(assembly / board, PCB_FILES), **docs, **additions})
     mechanical = ROOT / "mechanical/handset-adapter"
     pack("mechanics", {**content(case, ("base.stl", "lid.stl", "base.step", "lid.step", "handset-adapter.FCStd")),
                        **content(mechanical, ("dimensions.svg", "README.md")), **docs})
     fw = ROOT / "firmware/siedle-1n"
-    factory = voice / "firmware/firmware.factory.bin"
-    from importlib.util import module_from_spec, spec_from_file_location
-    spec = spec_from_file_location("doorman_personalizer", fw / "provision.py")
-    personalizer = module_from_spec(spec)
-    spec.loader.exec_module(personalizer)
-    personalizer.inspect_factory(factory.read_bytes())
-    expected_binaries = {"firmware.ota.bin", "firmware.factory.bin"}
-    verified = set()
-    for line in (voice / "firmware.sha256").read_text().splitlines():
-        expected, name = line.split("  ", 1)
-        if name not in expected_binaries or name in verified or digest(voice / "firmware" / name) != expected:
-            raise ValueError("firmware checksum mismatch")
-        verified.add(name)
-    if verified != expected_binaries:
-        raise ValueError("incomplete firmware hash list")
-    ota = (voice / "firmware/firmware.ota.bin").read_bytes()
-    if factory.read_bytes()[0x10000:0x10000+len(ota)] != ota:
-        raise ValueError("factory and OTA applications differ")
+    verify_firmware(voice, fw, "doorman.yaml")
     pack("firmware", {**content(voice / "firmware", ("firmware.factory.bin", "firmware.ota.bin")),
                       **content(fw, ("README.md", "provision.py", "partitions.csv", "dependencies.lock")),
-                      "firmware.sha256": voice / "firmware.sha256", "LICENSE": ROOT / "LICENSE",
+                      "profile.txt": voice / "profile.txt", "firmware.sha256": voice / "firmware.sha256", "LICENSE": ROOT / "LICENSE",
                       **{"vendor/" + n: p for n,p in tree(fw / "vendor").items()
                          if n in ("ORIGIN.md", "LICENSE", "THIRD_PARTY_NOTICES.md") or n.startswith("licenses/")},
                       "home-assistant/dashboard.yaml": fw / "home-assistant/dashboard.yaml", **docs})
@@ -107,7 +131,7 @@ def build(args):
                          if p.suffix in (".csv", ".dat", ".cir")})
     verification.update({"ha-model/" + n: p for n,p in tree(model).items()})
     if not all((simulation / name).is_file() for name in (
-            "supervision.csv", "adapter-corners.csv", "audio-corners.csv", "transformer-corners.csv", "tlv9002-transient.csv")):
+            "supervision.csv", "adapter-corners.csv", "audio-corners.csv", "transformer-corners.csv", "tlv9002-transient.csv", "donor-pickup.csv")):
         raise ValueError("missing electrical model results")
     if len(re.findall(r"^ok ha-softphone-[\w-]+\.json iteration=", (model / "model.log").read_text(), re.M)) != 9:
         raise ValueError("incomplete softphone model evidence")
@@ -127,6 +151,6 @@ def build(args):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    for name in ("assembly", "case", "simulation", "model", "voice", "ha", "supplement", "output"):
+    for name in ("assembly", "case", "simulation", "model", "voice", "bench-voice", "ha", "supplement", "output"):
         cli.add_argument("--" + name, type=Path, required=True)
     build(cli.parse_args())
