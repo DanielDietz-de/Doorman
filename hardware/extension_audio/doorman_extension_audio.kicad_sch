@@ -1839,7 +1839,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "easyeda2kicad:ES8311"
+		(symbol "DoormanParts:ES8311"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1859,7 +1859,7 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:WQFN-20_L3.0-W3.0-P0.40-BL-EP1.7"
+			(property "Footprint" "Doorman:QFN40P300X300X60-21N"
 				(at 0 -20.32 0)
 				(effects
 					(font
@@ -1918,7 +1918,7 @@
 						(type none)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -27.94 10.16 0)
 					(length 2.54)
 					(name "CCLK"
@@ -1936,7 +1936,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -27.94 7.62 0)
 					(length 2.54)
 					(name "MCLK"
@@ -1954,7 +1954,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -27.94 5.08 0)
 					(length 2.54)
 					(name "PVDD"
@@ -1972,7 +1972,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -27.94 2.54 0)
 					(length 2.54)
 					(name "DVDD"
@@ -1990,7 +1990,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -27.94 0 0)
 					(length 2.54)
 					(name "DGND"
@@ -2008,7 +2008,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -27.94 -2.54 0)
 					(length 2.54)
 					(name "SCLK/DMIC_SCL"
@@ -2026,7 +2026,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin output line
 					(at -27.94 -5.08 0)
 					(length 2.54)
 					(name "ASDOUT"
@@ -2044,7 +2044,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at -27.94 -7.62 0)
 					(length 2.54)
 					(name "LRCK"
@@ -2062,7 +2062,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -27.94 -10.16 0)
 					(length 2.54)
 					(name "DSDIN"
@@ -2080,7 +2080,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at -27.94 -12.7 0)
 					(length 2.54)
 					(name "AGND"
@@ -2098,7 +2098,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at 27.94 12.7 180)
 					(length 2.54)
 					(name "EP"
@@ -2116,7 +2116,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at 27.94 10.16 180)
 					(length 2.54)
 					(name "CE"
@@ -2134,7 +2134,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 27.94 7.62 180)
 					(length 2.54)
 					(name "CDATA"
@@ -2152,7 +2152,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin bidirectional line
 					(at 27.94 5.08 180)
 					(length 2.54)
 					(name "MIC1P/DMIC_SDA"
@@ -2170,7 +2170,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at 27.94 2.54 180)
 					(length 2.54)
 					(name "MIC1N"
@@ -2188,7 +2188,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 27.94 0 180)
 					(length 2.54)
 					(name "VMID"
@@ -2206,7 +2206,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 27.94 -2.54 180)
 					(length 2.54)
 					(name "ADCVREF"
@@ -2224,7 +2224,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 27.94 -5.08 180)
 					(length 2.54)
 					(name "DACVREF"
@@ -2242,7 +2242,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin output line
 					(at 27.94 -7.62 180)
 					(length 2.54)
 					(name "OUTN"
@@ -2260,7 +2260,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin output line
 					(at 27.94 -10.16 180)
 					(length 2.54)
 					(name "OUTP"
@@ -2278,7 +2278,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin power_in line
 					(at 27.94 -12.7 180)
 					(length 2.54)
 					(name "AVDD"
@@ -2299,7 +2299,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "easyeda2kicad:TLV9002IDSGR"
+		(symbol "DoormanParts:TLV9002IDSGR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2319,7 +2319,7 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:WSON-8_L2.0-W2.0-P0.65-BL-EP"
+			(property "Footprint" "Doorman:TI_DSG0008A_WSON-8_2x2mm_P0.5mm"
 				(at 0 -7.62 0)
 				(effects
 					(font
@@ -2458,7 +2458,7 @@
 						(type none)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -10.16 2.54 0)
 					(length 5.08)
 					(name "IN1-"
@@ -2476,7 +2476,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -10.16 -2.54 0)
 					(length 5.08)
 					(name "IN1+"
@@ -2530,7 +2530,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 2.54 -10.16 90)
 					(length 5.08)
 					(name "EP"
@@ -2616,7 +2616,7 @@
 						(type none)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -10.16 2.54 0)
 					(length 5.08)
 					(name "IN2-"
@@ -2634,7 +2634,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin input line
 					(at -10.16 -2.54 0)
 					(length 5.08)
 					(name "IN2+"
@@ -5001,7 +5001,7 @@
 			)
 		)
 	)
-	(global_label "DVDD"
+	(global_label "+3.3V"
 		(shape input)
 		(at 33.02 95.25 180)
 		(fields_autoplaced yes)
@@ -5067,7 +5067,7 @@
 			)
 		)
 	)
-	(global_label "AVDD"
+	(global_label "+3.3V"
 		(shape input)
 		(at 60.96 95.25 180)
 		(fields_autoplaced yes)
@@ -5287,7 +5287,7 @@
 			)
 		)
 	)
-	(global_label "PIN2"
+	(global_label "RECTIFIED_BUS"
 		(shape input)
 		(at 60.96 152.4 0)
 		(fields_autoplaced yes)
@@ -5353,7 +5353,7 @@
 			)
 		)
 	)
-	(global_label "PIN2"
+	(global_label "RECTIFIED_BUS"
 		(shape input)
 		(at 101.6 135.89 0)
 		(fields_autoplaced yes)
@@ -5683,7 +5683,7 @@
 			)
 		)
 	)
-	(global_label "DVDD"
+	(global_label "+3.3V"
 		(shape input)
 		(at 59.69 49.53 180)
 		(fields_autoplaced yes)
@@ -5859,7 +5859,7 @@
 			)
 		)
 	)
-	(global_label "AVDD"
+	(global_label "+3.3V"
 		(shape input)
 		(at 142.24 66.04 0)
 		(fields_autoplaced yes)
@@ -6936,72 +6936,6 @@
 			(project "doorman_extension_audio"
 				(path "/2048a046-8e00-475d-aeec-41a343368725"
 					(reference "#PWR032")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 22.86 181.61 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1c718b89-91c4-4b42-92a5-d12792d4cd87")
-		(property "Reference" "#PWR017"
-			(at 22.86 177.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "VCC"
-			(at 22.86 186.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 22.86 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 22.86 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 22.86 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "bff34bf8-baca-415d-a26c-512f02012309")
-		)
-		(instances
-			(project "doorman_audio_extension"
-				(path "/2048a046-8e00-475d-aeec-41a343368725"
-					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -10649,7 +10583,7 @@
 		)
 	)
 	(symbol
-		(lib_id "easyeda2kicad:TLV9002IDSGR")
+		(lib_id "DoormanParts:TLV9002IDSGR")
 		(at 252.73 63.5 270)
 		(mirror x)
 		(unit 1)
@@ -10674,7 +10608,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Doorman:WSON-8_L2.0-W2.0-P0.65-BL-EP"
+		(property "Footprint" "Doorman:TI_DSG0008A_WSON-8_2x2mm_P0.5mm"
 			(at 245.11 63.5 0)
 			(effects
 				(font
@@ -10838,7 +10772,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6e8e6bc3-1a0c-42d9-a8f0-75148cc8b49b")
 		(property "Reference" "R5"
 			(at 182.88 100.33 0)
@@ -11639,7 +11573,7 @@
 				)
 			)
 		)
-		(property "Value" "GPIO"
+		(property "Value" "Rectified bus (DNP)"
 			(at 92.456 137.668 0)
 			(effects
 				(font
@@ -12401,7 +12335,7 @@
 		)
 	)
 	(symbol
-		(lib_id "easyeda2kicad:ES8311")
+		(lib_id "DoormanParts:ES8311")
 		(at 99.06 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14324,72 +14258,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 22.86 181.61 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9dd2154d-2bd3-43d5-a6df-946a0e1ad3a6")
-		(property "Reference" "#FLG02"
-			(at 22.86 179.705 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 22.86 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 22.86 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 22.86 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 22.86 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a23fa727-8355-466f-a1f2-cd714a7400e0")
-		)
-		(instances
-			(project "doorman"
-				(path "/2048a046-8e00-475d-aeec-41a343368725"
-					(reference "#FLG02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_name "+3.3V_2")
 		(lib_id "power:+3.3V")
 		(at 72.39 93.98 0)
@@ -15974,7 +15842,7 @@
 		)
 	)
 	(symbol
-		(lib_id "easyeda2kicad:TLV9002IDSGR")
+		(lib_id "DoormanParts:TLV9002IDSGR")
 		(at 251.46 132.08 270)
 		(mirror x)
 		(unit 2)
@@ -15999,7 +15867,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Doorman:WSON-8_L2.0-W2.0-P0.65-BL-EP"
+		(property "Footprint" "Doorman:TI_DSG0008A_WSON-8_2x2mm_P0.5mm"
 			(at 243.84 132.08 0)
 			(effects
 				(font

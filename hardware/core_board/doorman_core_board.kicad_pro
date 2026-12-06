@@ -100,7 +100,7 @@
       "drc_exclusions": [
         [
           "courtyards_overlap|90535000|56770000|9dbb2e4f-ad38-4d5c-be0c-846133acd829|c16c4643-e569-4bff-8fa2-00481465951f",
-          ""
+          "J4/U4 courtyard encroachment. F.Fab body separation 1.19 mm, nearest pad bounding boxes 1.24 mm apart. Verify mating and assembly tolerances before release."
         ]
       ],
       "meta": {

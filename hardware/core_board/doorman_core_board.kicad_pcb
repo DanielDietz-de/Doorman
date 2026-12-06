@@ -8560,7 +8560,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2308151358_SUPSiC-GAQY211G2S_C7435104.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C7435106.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16926,7 +16926,7 @@
 			)
 		)
 	)
-	(footprint "PCM_Espressif:ESP32-S3-MINI-1"
+	(footprint "Doorman:ESP32-S3-MINI-1"
 		(layer "F.Cu")
 		(uuid "c16c4643-e569-4bff-8fa2-00481465951f")
 		(at 98.03 48.88)
@@ -18239,7 +18239,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_espressif_kicad-libraries/espressif.3dshapes/ESP32-S3-MINI-1.STEP"
+		(model "${KIPRJMOD}/shapes3D/ESP32-S3-MINI-1.STEP"
 			(offset
 				(xyz -7.7 -7.7 0)
 			)
@@ -29708,7 +29708,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.infineon.com/dgdl/irlml0030pbf.pdf?fileId=5546d462533600a401535664773825df"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5364305.pdf"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -30504,7 +30504,7 @@
 				(justify mirror)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(fp_poly
 			(pts
 				(xy 1.79946 -1.45803) (xy 1.842711 -1.471245) (xy 1.870558 -1.487941) (xy 1.879629 -1.501145) (xy 1.877132 -1.516797)
@@ -35128,7 +35128,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.infineon.com/dgdl/irlml0030pbf.pdf?fileId=5546d462533600a401535664773825df"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5364305.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
