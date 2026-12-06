@@ -7919,7 +7919,7 @@
 		)
 		(uuid "15f5ecc2-aef8-470d-842e-60abce96026c")
 	)
-	(text "TC:BUS Data(Idle ~22-24V)\nLow 8V, High 24V\n\nIn-Home-Bus Carrier (Idle ~27-30V)\nLow 3V, High 30V(max)\n\n1+n (Idle ~15V)\nLow ~15V, High ~24V\n\nTriggers at ~15.5V"
+	(text "Legacy interface intentionally unpopulated on Siedle assembly"
 		(exclude_from_sim no)
 		(at 115.062 233.68 0)
 		(effects
@@ -7930,7 +7930,7 @@
 		)
 		(uuid "1999d336-9d3c-44f3-95c3-852ba213e9b6")
 	)
-	(text "No external ps"
+	(text "Leave jumper unpopulated"
 		(exclude_from_sim no)
 		(at 119.38 26.416 0)
 		(effects
@@ -7984,7 +7984,7 @@
 		)
 		(uuid "68d6a529-81a5-45d8-9715-5b2b84d9141f")
 	)
-	(text "3.3V Output"
+	(text "Regulated 3.3 V input"
 		(exclude_from_sim no)
 		(at 205.74 43.688 0)
 		(effects
@@ -8017,7 +8017,7 @@
 		)
 		(uuid "81c93874-eb4e-419f-908c-62af8a940f91")
 	)
-	(text "External (P)"
+	(text "External rail via J2.5"
 		(exclude_from_sim no)
 		(at 133.604 26.416 0)
 		(effects
@@ -8060,7 +8060,7 @@
 		)
 		(uuid "9b73a196-6ec4-4b0b-9d48-8ee2ccfe5bbf")
 	)
-	(text "Fix Bus Wire polarity"
+	(text "Bridge omitted; TX pair only"
 		(exclude_from_sim no)
 		(at 218.44 25.908 0)
 		(effects
@@ -8126,7 +8126,7 @@
 		)
 		(uuid "cf3883f3-4527-4d22-8278-b95ba656f835")
 	)
-	(text "1+n (Idle 0V)\nLow 0V, High ~24V\n\nCan be used as fallback solution\nfor TC:BUS readings as well"
+	(text "Legacy interface intentionally unpopulated on Siedle assembly"
 		(exclude_from_sim no)
 		(at 123.698 272.034 0)
 		(effects
@@ -10513,7 +10513,7 @@
 		)
 		(uuid "c62f0461-5161-4825-b016-3b1dcec6a36c")
 	)
-	(global_label "BUS_WIRE1"
+	(global_label "TX_NEG"
 		(shape bidirectional)
 		(at 243.84 35.56 180)
 		(fields_autoplaced yes)
@@ -10601,7 +10601,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE1"
+	(global_label "TX_NEG"
 		(shape bidirectional)
 		(at 259.08 139.7 180)
 		(fields_autoplaced yes)
@@ -10821,7 +10821,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE1"
+	(global_label "TX_NEG"
 		(shape bidirectional)
 		(at 261.62 187.96 0)
 		(fields_autoplaced yes)
@@ -11019,7 +11019,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE2"
+	(global_label "TX_POS"
 		(shape bidirectional)
 		(at 259.08 142.24 180)
 		(fields_autoplaced yes)
@@ -11173,7 +11173,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE2"
+	(global_label "TX_POS"
 		(shape bidirectional)
 		(at 243.84 38.1 180)
 		(fields_autoplaced yes)
@@ -11239,7 +11239,7 @@
 			)
 		)
 	)
-	(global_label "BUS_WIRE2"
+	(global_label "TX_POS"
 		(shape bidirectional)
 		(at 248.92 187.96 180)
 		(fields_autoplaced yes)
@@ -11995,7 +11995,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "03dc292e-0c6f-4947-8f17-d9d40a000933")
 		(property "Reference" "Q5"
 			(at 203.454 98.0439 0)
@@ -12098,7 +12098,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0499f58a-6473-4798-bd6f-1b0f83a00a5c")
 		(property "Reference" "R26"
 			(at 187.452 182.88 0)
@@ -12789,7 +12789,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "093bee44-f99a-40ed-9408-752c8ccbf174")
 		(property "Reference" "Q1"
 			(at 134.112 187.1979 0)
@@ -13023,7 +13023,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "09680e89-ca09-42f5-828d-39da317f9c87")
 		(property "Reference" "U2"
 			(at 165.1 41.148 0)
@@ -13322,7 +13322,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0e06fc20-93cc-4a47-b904-7d4c45bbe639")
 		(property "Reference" "Q2"
 			(at 158.496 98.806 0)
@@ -13549,7 +13549,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0e499c6b-7b45-4099-9359-7a07fec47824")
 		(property "Reference" "R24"
 			(at 196.342 145.034 0)
@@ -13771,7 +13771,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0fec4f55-350e-415e-9194-14260a7fbf8a")
 		(property "Reference" "R14"
 			(at 187.96 141.732 90)
@@ -14753,7 +14753,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "202bac98-08a4-486c-b757-faa9b0444cd1")
 		(property "Reference" "R12"
 			(at 136.398 202.184 0)
@@ -15042,7 +15042,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "2417a039-bfc3-4149-845e-faba38a96916")
 		(property "Reference" "R13"
 			(at 205.486 129.032 0)
@@ -16003,7 +16003,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "2b685efb-e4e5-4c6e-a853-e9b5463c5f14")
 		(property "Reference" "R8"
 			(at 149.86 113.03 0)
@@ -17032,7 +17032,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "3ab7f48e-49a6-42c6-b6b5-776d995d4688")
 		(property "Reference" "R15"
 			(at 205.232 88.138 0)
@@ -17788,7 +17788,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "4971c67f-9a89-4399-9b63-2343bad26623")
 		(property "Reference" "Q1"
 			(at 148.336 107.188 0)
@@ -18245,7 +18245,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "4e82eefb-2966-44b0-a36f-8b5d1db9bc5d")
 		(property "Reference" "R6"
 			(at 120.142 201.93 0)
@@ -18466,7 +18466,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "4fae9448-1c51-4519-82ce-53e94a86f043")
 		(property "Reference" "C3"
@@ -19113,7 +19113,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "5b18e13c-5084-4819-bf0a-2338f46e233b")
 		(property "Reference" "C5"
 			(at 180.086 53.086 90)
@@ -19849,7 +19849,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6243677a-61f4-42bd-9218-5496f7fcebdc")
 		(property "Reference" "L1"
 			(at 187.96 45.212 90)
@@ -20153,7 +20153,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100K"
+		(property "Value" "470R"
 			(at 116.84 254 90)
 			(effects
 				(font
@@ -20170,7 +20170,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 116.84 254 0)
 			(effects
 				(font
@@ -20179,7 +20179,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "100mW Thick Film Resistors 75V ±100ppm/℃ ±1% 470Ω 0603  Chip Resistor - Surface Mount ROHS"
 			(at 116.84 254 0)
 			(effects
 				(font
@@ -20188,7 +20188,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C23179"
 			(at 116.84 254 0)
 			(effects
 				(font
@@ -20197,7 +20197,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0603WAF4700T5E"
 			(at 116.84 254 0)
 			(effects
 				(font
@@ -20583,7 +20583,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6e3bdc55-7b0f-400a-9850-6cc8338a1ab1")
 		(property "Reference" "Q3"
 			(at 203.454 138.684 0)
@@ -21750,7 +21750,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "782a5e2e-56a0-4395-a7aa-7fb749a98f7e")
 		(property "Reference" "R23"
 			(at 131.826 104.14 0)
@@ -22443,7 +22443,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "80bc0b87-8fb8-4e4e-9aa4-9387aca433d8")
 		(property "Reference" "R27"
 			(at 200.152 201.93 0)
@@ -22796,7 +22796,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "85fbd99d-af2a-49e8-b5af-5c66c8965858")
 		(property "Reference" "R2"
 			(at 129.54 101.092 90)
@@ -23436,7 +23436,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "92cd30ff-d010-4c7c-a22e-4e16bf2e0444")
 		(property "Reference" "R10"
 			(at 121.92 51.562 90)
@@ -23722,7 +23722,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "97243824-64b8-4025-a546-750241a9b759")
 		(property "Reference" "D1"
 			(at 145.542 41.402 90)
@@ -24279,7 +24279,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "9a754817-228f-476f-b785-d4e7d9654536")
 		(property "Reference" "D5"
 			(at 132.842 41.402 90)
@@ -24695,7 +24695,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "a1c18903-306c-49ae-9a51-5649b2abe0a5")
 		(property "Reference" "Q6"
 			(at 173.99 197.612 0)
@@ -25817,7 +25817,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "b2c18b44-7c81-438f-a299-8fe37b1f439a")
 		(property "Reference" "C4"
@@ -26040,7 +26040,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b6d4f726-b055-4d58-b299-de5187f1fa94")
 		(property "Reference" "D6"
 			(at 117.602 41.402 90)
@@ -26393,7 +26393,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "bbd77e1f-02ce-4301-b3ad-65572e7090a9")
 		(property "Reference" "Q6"
 			(at 197.866 188.4679 0)
@@ -26639,7 +26639,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100K"
+		(property "Value" "470R"
 			(at 165.1 182.88 90)
 			(effects
 				(font
@@ -26656,7 +26656,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 165.1 182.88 0)
 			(effects
 				(font
@@ -26665,7 +26665,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "100mW Thick Film Resistors 75V ±100ppm/℃ ±1% 470Ω 0603  Chip Resistor - Surface Mount ROHS"
 			(at 165.1 182.88 0)
 			(effects
 				(font
@@ -26674,7 +26674,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C23179"
 			(at 165.1 182.88 0)
 			(effects
 				(font
@@ -26683,7 +26683,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0603WAF4700T5E"
 			(at 165.1 182.88 0)
 			(effects
 				(font
@@ -26916,7 +26916,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "cd5ce1be-280e-4be3-b88f-e78667eb85ea")
 		(property "Reference" "D2"
 			(at 251.46 27.94 0)
@@ -27211,7 +27211,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "cf2a5a80-7849-4b23-bdfd-b8949b8160e8")
 		(property "Reference" "R18"
 			(at 171.45 197.612 90)
@@ -27433,7 +27433,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "d07aa84e-d678-4a7c-8b95-7c68e173e271")
 		(property "Reference" "R5"
 			(at 118.11 182.88 0)
@@ -28146,7 +28146,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "d4d82bf4-decd-43c9-a0a8-39834f4abc14")
 		(property "Reference" "R4"
 			(at 187.96 101.092 90)
@@ -28954,7 +28954,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "db04cc5f-eb71-44e5-9aae-3ffb7e4c71b5")
 		(property "Reference" "R21"
 			(at 196.342 104.394 0)
@@ -29646,7 +29646,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "e59ea2c5-c3fc-4bc0-9460-b87010415d18")
 		(property "Reference" "R11"
 			(at 157.988 113.03 0)
@@ -30996,7 +30996,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "f5bb780f-c8c1-4967-b01d-8b9b15aa4959")
 		(property "Reference" "D7"
 			(at 152.4 88.392 90)
@@ -31582,7 +31582,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "ffaed15e-e8f6-4dbc-81ba-67d364155dce")
 		(property "Reference" "JP1"
 			(at 115.062 32.766 90)

@@ -1,0 +1,323 @@
+esphome:
+  name: doorman-siedle
+  friendly_name: Doorman Siedle
+  min_version: 2026.11.2
+  includes: [call_control.h]
+  on_shutdown:
+    priority: 750
+    then:
+      - script.execute: disconnect_line
+  on_boot:
+    priority: 550
+    then:
+      - script.execute: disconnect_line
+
+esp32:
+  variant: esp32s3
+  flash_size: 4MB
+  toolchain: esp-idf
+  framework:
+    type: esp-idf
+    version: 5.5.6
+    components:
+      # esp-sr 2.6.0 uses the compile_register API removed in esp-dl 3.3.16.
+      - name: espressif/esp-dl
+        ref: 3.3.15
+
+psram:
+  mode: quad
+  speed: 80MHz
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  on_disconnect:
+    - script.execute: disconnect_line
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+  custom_services: true
+  on_client_disconnected:
+    - if:
+        condition:
+          not:
+            api.connected:
+              state_subscription_only: true
+        then:
+          - script.execute: disconnect_line
+          - lambda: id(phone).stop();
+
+ota:
+  - platform: esphome
+    encryption:
+      key: !secret api_encryption_key
+    on_begin:
+      - script.execute: disconnect_line
+
+logger:
+  level: INFO
+  baud_rate: 0
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/n-IA-hane/esphome-audio-stack
+      ref: 3787f502d19cfd181df92fee2a920857ef71abcf
+      path: esphome/components
+    components: [esp_audio_stack, esp_aec]
+    refresh: never
+  - source:
+      type: local
+      path: vendor/esphome/components
+    components: [voip_stack]
+
+i2c:
+  id: control_bus
+  sda: GPIO14
+  scl: GPIO13
+  scan: false
+
+esp_aec:
+  id: echo
+  sample_rate: 16000
+  filter_length: 4
+  mode: fd_low_cost
+
+esp_audio_stack:
+  id: audio_hw
+  buffers_in_psram: true
+  i2s_lrclk_pin: GPIO18
+  i2s_bclk_pin: GPIO17
+  i2s_mclk_pin: GPIO7
+  i2s_din_pin: GPIO15
+  i2s_dout_pin: GPIO16
+  sample_rate: 48000
+  output_sample_rate: 16000
+  num_channels: 2
+  processor_id: echo
+  codec:
+    i2c_id: control_bus
+    input:
+      type: es8311
+      address: 0x19
+      gain_db: 12.0
+      use_mclk: true
+      no_dac_ref: false
+    output:
+      type: es8311
+      address: 0x19
+      use_mclk: true
+      no_dac_ref: false
+  use_stereo_aec_reference: true
+  reference_channel: right
+
+microphone:
+  - platform: esp_audio_stack
+    id: line_mic
+
+speaker:
+  - platform: esp_audio_stack
+    id: line_out
+    sample_rate: 48000
+    bits_per_sample: 16
+    timeout: 1s
+
+globals:
+  - id: door_dialog
+    type: std::string
+  - id: authorized_target
+    type: std::string
+
+sensor:
+  - platform: adc
+    id: entrance_adc
+    pin: GPIO10
+    attenuation: 12db
+    samples: 4
+    update_interval: never
+    internal: true
+  - platform: adc
+    id: floor_adc
+    pin: GPIO4
+    attenuation: 12db
+    samples: 4
+    update_interval: never
+    internal: true
+
+binary_sensor:
+  - platform: template
+    name: Entrance ring
+    id: entrance_contact
+  - platform: template
+    name: Floor ring
+    id: floor_contact
+  - platform: template
+    name: Codec identified
+    id: codec_ok
+    entity_category: diagnostic
+  - platform: template
+    name: Contact interface online
+    id: contact_online
+    entity_category: diagnostic
+
+switch:
+  - platform: gpio
+    id: hook
+    internal: true
+    pin: GPIO40
+    restore_mode: ALWAYS_OFF
+  - platform: gpio
+    id: release_contact
+    internal: true
+    pin: GPIO42
+    restore_mode: ALWAYS_OFF
+
+script:
+  - id: enable_authorized_media
+    mode: restart
+    then:
+      - wait_until:
+          condition:
+            lambda: return id(audio_hw).is_running() || id(audio_hw).has_failed_session() || !id(phone).is_in_call();
+          timeout: 2s
+      - if:
+          condition:
+            lambda: |-
+              return id(contact_online).state && id(codec_ok).state &&
+                     id(audio_hw).is_running() && !id(audio_hw).has_failed_session() &&
+                     !id(audio_hw).has_i2s_error() &&
+                     id(phone).matches_door_dialog(id(door_dialog), id(authorized_target)) &&
+                     siedle::controller().media_connected(millis());
+          then:
+            - switch.turn_on: hook
+            - speaker.mute_off: line_out
+            - microphone.unmute: line_mic
+          else:
+            - script.execute: disconnect_line
+            - script.execute: end_transport
+  - id: dial_entrance
+    parameters:
+      target: string
+    then:
+      - lambda: |-
+          id(authorized_target) = target;
+          char dialog[48];
+          snprintf(dialog, sizeof(dialog), "%08lx%08lx%08lx%08lx@door",
+                   (unsigned long) esp_random(), (unsigned long) esp_random(),
+                   (unsigned long) esp_random(), (unsigned long) esp_random());
+          id(door_dialog) = dialog;
+          id(phone).call_via_ha(target, id(door_dialog));
+  - id: end_transport
+    then:
+      - lambda: id(phone).stop();
+  - id: disconnect_line
+    mode: restart
+    then:
+      - switch.turn_off: release_contact
+      - switch.turn_off: hook
+      - speaker.mute_on: line_out
+      - microphone.mute: line_mic
+      - lambda: id(door_dialog).clear();
+      - lambda: siedle::controller().reset();
+      - script.stop: pulse_release
+  - id: pulse_release
+    mode: single
+    then:
+      - switch.turn_on: release_contact
+      - delay: 300ms
+      - switch.turn_off: release_contact
+
+button:
+  - platform: template
+    name: Answer entrance
+    on_press:
+      - if:
+          condition:
+            and:
+              - voip_stack.is_idle: phone
+              - lambda: return id(codec_ok).state && id(contact_online).state && siedle::controller().answer(millis());
+          then:
+            - script.execute:
+                id: dial_entrance
+                target: !secret voip_target
+  - platform: template
+    name: End call
+    on_press:
+      - script.execute: disconnect_line
+      - lambda: id(phone).stop();
+  - platform: template
+    name: Open entrance
+    on_press:
+      - if:
+          condition:
+            lambda: return id(codec_ok).state && id(audio_hw).is_running() && !id(audio_hw).has_failed_session() && !id(audio_hw).has_i2s_error() && id(contact_online).state && id(phone).matches_door_dialog(id(door_dialog), id(authorized_target)) && siedle::controller().request_release(millis());
+          then:
+            - script.execute: pulse_release
+
+voip_stack:
+  id: phone
+  extension: doorman
+  microphone: line_mic
+  speaker: line_out
+  buffers_in_psram: true
+  transport: tcp
+  audio:
+    tx: {codec: opus, sample_rate: 16000, pcm_format: s16le, channels: 1, frame_ms: 20}
+    rx: {codec: opus, sample_rate: 48000, pcm_format: s16le, channels: 1, frame_ms: 20}
+  on_incoming_call:
+    - script.execute: disconnect_line
+    - lambda: id(phone).stop();
+  on_in_call:
+    - script.execute: enable_authorized_media
+  on_idle:
+    - if:
+        condition:
+          lambda: return id(phone).is_idle() && siedle::controller().phase() != siedle::CallControl::Phase::ringing;
+        then:
+          - script.execute: disconnect_line
+  on_hangup:
+    - script.execute: disconnect_line
+  on_call_failed:
+    - script.execute: disconnect_line
+
+interval:
+  - interval: 20ms
+    then:
+      - lambda: |-
+          const auto entry = siedle::decode_voltage(id(entrance_adc).sample());
+          const auto floor = siedle::decode_voltage(id(floor_adc).sample());
+          const bool valid = entry != siedle::Level::fault && floor != siedle::Level::fault;
+          if (!valid) {
+            if (id(contact_online).state) {
+              id(disconnect_line).execute();
+              id(end_transport).execute();
+            }
+            siedle::entrance_input().reset();
+            siedle::floor_input().reset();
+            id(entrance_contact).publish_state(false);
+            id(floor_contact).publish_state(false);
+          } else {
+            const uint32_t now = millis();
+            if (siedle::entrance_input().sample(entry == siedle::Level::active, now))
+              siedle::controller().ring(now);
+            siedle::floor_input().sample(floor == siedle::Level::active, now);
+            id(entrance_contact).publish_state(siedle::entrance_input().active());
+            id(floor_contact).publish_state(siedle::floor_input().active());
+          }
+          id(contact_online).publish_state(valid);
+  - interval: 100ms
+    then:
+      - lambda: |-
+          uint8_t high = 0, low = 0;
+          const uint8_t reg_h = 0xfd, reg_l = 0xfe;
+          bool found = id(control_bus).write_readv(0x19, &reg_h, 1, &high, 1) == i2c::ERROR_OK &&
+                       id(control_bus).write_readv(0x19, &reg_l, 1, &low, 1) == i2c::ERROR_OK &&
+                       high == 0x83 && low == 0x11;
+          id(codec_ok).publish_state(found);
+      - if:
+          condition:
+            lambda: return siedle::controller().expired(millis()) || (siedle::controller().talking() && (!id(codec_ok).state || !id(audio_hw).is_running() || id(audio_hw).has_failed_session() || id(audio_hw).has_i2s_error() || !id(phone).matches_door_dialog(id(door_dialog), id(authorized_target))));
+          then:
+            - script.execute: disconnect_line
+            - lambda: id(phone).stop();

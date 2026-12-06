@@ -149,9 +149,9 @@
 	(net 1 "GND")
 	(net 2 "+3.3V")
 	(net 3 "I2C_CLK")
-	(net 4 "BUS_WIRE2")
+	(net 4 "TX_POS")
 	(net 5 "I2C_DAT")
-	(net 6 "BUS_WIRE1")
+	(net 6 "TX_NEG")
 	(net 7 "DACVREF")
 	(net 8 "ADCVREF")
 	(net 9 "VMID")
@@ -165,7 +165,7 @@
 	(net 17 "I2S_DAT_OUT")
 	(net 18 "I2S_LRCK")
 	(net 19 "Net-(U2-ASDOUT)")
-	(net 20 "RECTIFIED_BUS")
+	(net 20 "ENTRANCE_INPUT")
 	(net 21 "Net-(J1-Pin_1)")
 	(net 22 "Net-(J1-Pin_2)")
 	(net 23 "Net-(J3-Pin_2)")
@@ -998,7 +998,7 @@
 		(path "/bb3e36bd-f3de-4840-945d-1d2c9e9ed92f")
 		(sheetname "/")
 		(sheetfile "doorman_extension_audio.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(fp_line
 			(start -0.140581 -0.51)
 			(end 0.140581 -0.51)
@@ -2498,7 +2498,7 @@
 		(path "/e3b9946e-38ea-4f7f-9750-646183d92990")
 		(sheetname "/")
 		(sheetfile "doorman_extension_audio.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(fp_line
 			(start -0.237258 -0.5225)
 			(end 0.237258 -0.5225)
@@ -2601,7 +2601,7 @@
 				)
 			)
 		)
-		(property "Value" "Input"
+		(property "Value" "Isolated RX harness"
 			(at 0 7.460001 0)
 			(layer "F.Fab")
 			(uuid "6bd681b8-5afe-48c3-a85b-c1bb12c93927")
@@ -3629,7 +3629,7 @@
 				)
 			)
 		)
-		(property "Value" "150R"
+		(property "Value" "62R"
 			(at 0 1.829999 0)
 			(layer "F.Fab")
 			(uuid "bc0789a4-047b-4383-ae64-6fc05500ffa3")
@@ -3640,7 +3640,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3652,7 +3652,7 @@
 				)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 150Ω 200V 250mW Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 200V 500mW 62Ω Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3664,7 +3664,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17917"
+		(property "LCSC" "C7468371"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3677,7 +3677,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F1500T5E"
+		(property "MPN" "FRP1206F62R0TS"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5863,7 +5863,7 @@
 				)
 			)
 		)
-		(property "Value" "Output"
+		(property "Value" "Unused DAC pads"
 			(at 0 7.460001 0)
 			(layer "F.Fab")
 			(uuid "a75fedc3-c412-44a4-a6ab-9a498eee15ce")
@@ -9258,7 +9258,7 @@
 			(at -2.085 -6 90)
 			(size 2.58 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net 4 "BUS_WIRE2")
+			(net 4 "TX_POS")
 			(pinfunction "Pin_1")
 			(pintype "passive")
 			(zone_connect 2)
@@ -9268,7 +9268,7 @@
 			(at -2.085 -4 90)
 			(size 2.58 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net 20 "RECTIFIED_BUS")
+			(net 20 "ENTRANCE_INPUT")
 			(pinfunction "Pin_2")
 			(pintype "passive")
 			(zone_connect 2)
@@ -9326,7 +9326,7 @@
 			(at 2.085 -6 90)
 			(size 2.58 1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net 6 "BUS_WIRE1")
+			(net 6 "TX_NEG")
 			(pinfunction "Pin_8")
 			(pintype "passive")
 			(uuid "b8d723d8-c569-4c8d-90e7-45605c3707ce")
@@ -9417,7 +9417,7 @@
 				)
 			)
 		)
-		(property "Value" "Rectified bus (DNP)"
+		(property "Value" "Entrance sense harness"
 			(at 0 4.919999 0)
 			(layer "F.Fab")
 			(uuid "92583875-0dcf-4515-ab7e-d29c36483746")
@@ -9601,7 +9601,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 20 "RECTIFIED_BUS")
+			(net 20 "ENTRANCE_INPUT")
 			(pinfunction "Pin_1")
 			(pintype "passive")
 			(uuid "ab75a144-ecdf-4406-b8fc-66cd527171f6")
@@ -12800,7 +12800,7 @@
 				)
 			)
 		)
-		(property "Value" "150R"
+		(property "Value" "62R"
 			(at -0.0025 -1.68 0)
 			(layer "F.Fab")
 			(uuid "da6b73d8-53bb-4895-b709-739c64333c94")
@@ -12811,7 +12811,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12823,7 +12823,7 @@
 				)
 			)
 		)
-		(property "Description" "-55℃~+155℃ 150Ω 200V 250mW Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
+		(property "Description" "-55℃~+155℃ 200V 500mW 62Ω Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12835,7 +12835,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17917"
+		(property "LCSC" "C7468371"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12848,7 +12848,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F1500T5E"
+		(property "MPN" "FRP1206F62R0TS"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14270,7 +14270,7 @@
 		(path "/3d26ae3b-1c4c-4441-9971-5129fe24b4a9")
 		(sheetname "/")
 		(sheetfile "doorman_extension_audio.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(fp_line
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)
@@ -14375,7 +14375,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2uF"
+		(property "Value" "10uF"
 			(at 0 1.850001 0)
 			(layer "F.Fab")
 			(uuid "a40dfd15-cfb6-414d-a7f4-1941d88f99e1")
@@ -14398,7 +14398,7 @@
 				)
 			)
 		)
-		(property "Description" "2.2uF 50V X7R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "10uF ±10% 50V Ceramic Capacitor X7R 1206"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14410,7 +14410,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C50254"
+		(property "LCSC" "C89632"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14423,7 +14423,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL31B225KBHNNNE"
+		(property "MPN" "CL31B106KBHNNNE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14631,7 +14631,7 @@
 			(size 1.15 1.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
-			(net 6 "BUS_WIRE1")
+			(net 6 "TX_NEG")
 			(pintype "passive")
 			(uuid "7997d9f3-38d3-4392-8540-ae7efa8c8f17")
 		)
@@ -15903,7 +15903,7 @@
 		(path "/3e996036-a6d7-4581-a788-d61a16e0a75d")
 		(sheetname "/")
 		(sheetfile "doorman_extension_audio.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(fp_line
 			(start -0.140581 -0.51)
 			(end 0.140581 -0.51)
@@ -16008,7 +16008,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2uF"
+		(property "Value" "10uF"
 			(at 0 1.850001 0)
 			(layer "F.Fab")
 			(uuid "09f9ca6d-ecae-49ac-9830-8aa9dcffd293")
@@ -16031,7 +16031,7 @@
 				)
 			)
 		)
-		(property "Description" "2.2uF 50V X7R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+		(property "Description" "10uF ±10% 50V Ceramic Capacitor X7R 1206"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16043,7 +16043,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C50254"
+		(property "LCSC" "C89632"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16056,7 +16056,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL31B225KBHNNNE"
+		(property "MPN" "CL31B106KBHNNNE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16264,7 +16264,7 @@
 			(size 1.15 1.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
-			(net 4 "BUS_WIRE2")
+			(net 4 "TX_POS")
 			(pintype "passive")
 			(uuid "9246eb48-d9ba-4db7-93a4-d06e72f5c3f2")
 		)
@@ -19636,7 +19636,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "VB"
+	(gr_text "EN"
 		(at 86.1 73.07 0)
 		(layer "F.SilkS")
 		(uuid "876d4674-2362-4450-84a9-e172348466e0")
@@ -19727,7 +19727,7 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "BUS 01\nVBUS 02\nGND 03\nI²S BCLK 04\nI²S DOUT 05\nGND 06\nI²C CLK 07"
+	(gr_text "TX+ 01\nENT 02\nGND 03\nI²S BCLK 04\nI²S DOUT 05\nGND 06\nI²C CLK 07"
 		(at 99.5 59.27 0)
 		(layer "B.SilkS")
 		(uuid "3a9a1f11-115f-4850-b024-cedd7ead28e2")
@@ -19779,7 +19779,7 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "08 BUS\n09 GND\n10 I²S MCLK\n11 I²S LRCK\n12 I²S DIN\n13 I²C DAT\n14 3V3"
+	(gr_text "08 TX-\n09 GND\n10 I²S MCLK\n11 I²S LRCK\n12 I²S DIN\n13 I²C DAT\n14 3V3"
 		(at 98.77 59.22 0)
 		(layer "B.SilkS")
 		(uuid "6f26a22e-7ef6-476a-918d-6bbe89eedc6f")

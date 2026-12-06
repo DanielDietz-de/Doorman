@@ -1,4 +1,4 @@
-name: Engineering hardware validation
+name: Engineering validation
 on:
   workflow_dispatch:
   pull_request:
@@ -9,22 +9,43 @@ permissions:
   contents: read
 jobs:
   erc-drc:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     container: debian:13
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Install pinned EDA packages
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates kicad=9.0.2+dfsg-1 kicad-symbols=9.0.2-1 kicad-footprints=9.0.2-1
+          apt-get install -y --no-install-recommends git ca-certificates kicad=9.0.2+dfsg-1 kicad-symbols=9.0.2-1 kicad-footprints=9.0.2-1 kicad-packages3d=9.0.2-1 ngspice=44.2+ds-1
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Strict schematic and board checks
-        run: bash engineering/check-hardware.sh "$GITHUB_WORKSPACE/engineering-reports"
+      - name: Check lands, assembly data and electrical corners
+        run: |
+          /usr/bin/python3 engineering/tests/land_patterns.py
+          python3 engineering/assembly/export.py "$GITHUB_WORKSPACE/engineering-reports/assembly"
+          python3 engineering/simulation/check.py "$GITHUB_WORKSPACE/engineering-reports/simulation"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: engineering-hardware-reports
           path: engineering-reports/
           if-no-files-found: warn
+
+  voice:
+    runs-on: ubuntu-24.04
+    container: esphome/esphome:2026.11.2@sha256:2e8e5bb3a266ec0878bcfb84ee7fbb14f277017549b1908369675ee8965966c0
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compile the S3 profile and run controller regression tests
+        run: bash engineering/check-voice.sh "$GITHUB_WORKSPACE/voice-evidence"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: voice-build-evidence
+          path: |
+            voice-evidence/size.txt
+            voice-evidence/firmware.sha256
+          if-no-files-found: error
