@@ -4,7 +4,33 @@ on:
 permissions:
   contents: read
 jobs:
+  recover-tested:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/engineering/siedle-1n'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Retrieve the operator-selected draft with draft visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/engineering/qualification/physical.json?ref=$GITHUB_SHA" > record.json
+          tested="$(jq -er .tested_commit record.json)"
+          draft="$(jq -er .tested_draft record.json)"
+          [[ "$tested" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$draft" =~ ^siedle-s0\.1-candidate-${tested:0:12}-r[0-9]+a[0-9]+$ ]]
+          test "$(gh release view "$draft" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
+          gh release download "$draft" --repo "$GITHUB_REPOSITORY" --dir candidate
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tested-draft-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate/
+          if-no-files-found: error
+          compression-level: 0
+
   qualify:
+    needs: recover-tested
     if: github.event_name == 'push' && github.ref == 'refs/heads/engineering/siedle-1n'
     runs-on: ubuntu-24.04
     permissions:
@@ -19,6 +45,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: tested-draft-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate
       - name: Require accepted installation, original tested artifacts and green integrated build
         id: record
         env:
@@ -32,13 +62,12 @@ jobs:
           [[ "$tested" =~ ^[0-9a-f]{40}$ ]]
           origin_run="$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/engineering-hardware.yml/runs" -f event=push -f branch=engineering/siedle-1n -f head_sha="$tested" -f status=success --jq '.workflow_runs[0].id // empty')"
           test -n "$origin_run"
-          gh release download "siedle-s0.1-candidate-${tested:0:12}" --dir candidate
           python3 engineering/qualification/verify_release.py candidate
           echo "tag=$(jq -er .release_tag "$record")" >> "$GITHUB_OUTPUT"
           echo "manifest=$(jq -er .tested_manifest_sha256 "$record")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: qualified-release-${{ github.sha }}
+          name: qualified-release-${{ github.run_id }}-${{ github.run_attempt }}
           path: candidate/
           if-no-files-found: error
           compression-level: 0
@@ -51,7 +80,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: qualified-release-${{ github.sha }}
+          name: qualified-release-${{ github.run_id }}-${{ github.run_attempt }}
           path: candidate
       - name: Publish reviewed bytes as a prototype prerelease
         env:
@@ -62,8 +91,11 @@ jobs:
           set -euo pipefail
           (cd candidate && echo "$TESTED_MANIFEST  SHA256SUMS" | sha256sum --strict --check && sha256sum --strict --check SHA256SUMS)
           if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" >/dev/null 2>&1; then
-            echo "Release tag already exists; refusing to attach to an existing target." >&2
-            exit 1
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq .object.sha)" = "$GITHUB_SHA"
+            test "$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isPrerelease,isDraft --jq '(.isPrerelease and (.isDraft | not))')" = true
+            gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" -D existing
+            diff -qr candidate existing
+            exit 0
           fi
           gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "Prototypenrelease Doorman S3 S0.1 · $RELEASE_TAG" \

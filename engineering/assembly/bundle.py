@@ -107,7 +107,7 @@ def build(args):
                          if p.suffix in (".csv", ".dat", ".cir")})
     verification.update({"ha-model/" + n: p for n,p in tree(model).items()})
     if not all((simulation / name).is_file() for name in (
-            "supervision.csv", "adapter-corners.csv", "audio-corners.csv", "transformer-corners.csv")):
+            "supervision.csv", "adapter-corners.csv", "audio-corners.csv", "transformer-corners.csv", "tlv9002-transient.csv")):
         raise ValueError("missing electrical model results")
     if len(re.findall(r"^ok ha-softphone-[\w-]+\.json iteration=", (model / "model.log").read_text(), re.M)) != 9:
         raise ValueError("incomplete softphone model evidence")

@@ -161,14 +161,7 @@ jobs:
         run: |
           set -euo pipefail
           (cd candidate && sha256sum --strict --check SHA256SUMS)
-          key="siedle-s0.1-candidate-${GITHUB_SHA:0:12}"
-          if gh release view "$key" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft > draft-state; then
-            test "$(cat draft-state)" = true
-            gh release download "$key" --repo "$GITHUB_REPOSITORY" -D previous
-            (cd previous && sha256sum --strict --check SHA256SUMS)
-            cmp previous/SOURCE.json candidate/SOURCE.json
-            exit 0
-          fi
+          key="siedle-s0.1-candidate-${GITHUB_SHA:0:12}-r${GITHUB_RUN_ID}a${GITHUB_RUN_ATTEMPT}"
           gh release create "$key" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease \
             --title "Prototypenrelease S0.1 · Entwurf für den Prüfstand · ${GITHUB_SHA:0:12}" \
             --notes "Prüfmuster ohne physische Abnahme oder Anschlussfreigabe. Prüfplan und Freigabe siehe Issue #3. Die Prüfsummen identifizieren die zu testenden Dateien." candidate/*

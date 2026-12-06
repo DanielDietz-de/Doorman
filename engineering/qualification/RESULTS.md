@@ -7,6 +7,7 @@
 | Höreradapter, gleiche Prüfungen | Neuentwicklung | 0 / 0 / 0 / 0 |
 | Bestückung Core / Audio / Adapter | Referenzvarianten für den TCS-Bus | 24 / 41 / 58 bestückte Referenzen |
 | Audio im linearen AC-Ersatzmodell | Ausgang mit 150 Ω und 2,2 µF je Zweig | 24 Läufe für den Ausgang und 16 für die Übertragerpfade |
+| Nichtlineares TI-Makromodell des TLV9002 | Alte RC-Werte als direkter Vergleich | 12 Kombinationen aus Spannung, Temperatur, Last und Frequenz sowie 1 Vergleichslauf. Bei 1 kHz, 300 Ω, 3,10 V und 40 °C gewinnt die neue RC-Bestückung 3,83 dB am modellierten Lastwiderstand. |
 | Rechnerischer Öffnerimpuls | – | 293,99–324,92 ms am Timer, Relaismechanik gesondert messen |
 | Passung | Einzelplatinen | FreeCAD prüft 59 Adapter-, 140 Core- und 97 Audiokörper bei nominaler Stecktiefe |
 | Softphone-Protokollmodell | – | 3 Szenarien je 3 Wiederholungen mit festem Seed |

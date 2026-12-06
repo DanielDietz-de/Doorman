@@ -59,6 +59,10 @@ physical characterization. Use a floating transformer per direction and switch
 the handset adapter to high impedance when idle. Prototype component stock,
 quantities, cable construction and enclosure fit require final inspection.
 
+The TI TLV9002 Rev C buffer macromodel from archive SBOMAL2D also runs differential large-signal and noise analysis in ngspice. At 0.6 V peak per ideal DAC leg, 300/1200 Ω resistive loads, 300/1000/3400 Hz, two passive corners, 3.10/3.48 V and 40/0 °C, the 12 S0.1 cases retain at least 0.94 V modeled output-to-rail headroom. The second-through-fifth harmonic ratio is 0.014–0.031%, and the 300–3400 Hz buffer/output-network noise is 1.95–2.62 µVrms. At 1 kHz, 300 Ω and the low-rail/hot corner, the old RC population delivers 0.449 V/V and S0.1 delivers 0.699 V/V (3.83 dB more). This model excludes codec noise/distortion, transformer saturation, protection diode parasitics and the actual handset. Bench THD+N and acoustic gain are measured separately.
+
+The simulation fetches TI's published archive by digest. An offline build can set DOORMAN_TI_MODEL to a cached copy of the exact archive. [TI TLV9002 design resources](https://www.ti.com/product/TLV9002)
+
 ## Handset adapter and harness
 
 Connect a single external, isolated 5.0 V DC supply rated at least 1.5 A and current limited to J1.1 (+) and J1.2 (return). Qualified operating range at this connector is a prototype target of 4.75–5.25 V. Adapter U1 supplies both digital boards. USB power paths on the Siedle core remain unpopulated. Core J2.5 must never receive a second supply while the adapter is attached.

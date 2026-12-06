@@ -1,5 +1,6 @@
 """Verify the assembled voice and supervised-contact networks against KiCad netlists."""
 from adapter import verify_adapter
+from opamp import run_cases
 
 import argparse
 import csv
@@ -131,4 +132,5 @@ if __name__=="__main__":
     contacts(out, core)
     verify_adapter(out, Netlist("handset_adapter",out), core)
     audio(out, Netlist("extension_audio",out))
-    print("Supervision, interlocks, 24 buffer sweeps and 16 transformer sweeps passed.")
+    run_cases(out)
+    print("Supervision, interlocks, 24 filter sweeps, 16 transformer sweeps and 13 TI macromodel cases passed.")

@@ -39,6 +39,8 @@ def verify(candidate):
     if (not re.fullmatch(r"[a-f0-9]{40}", tested) or record["issue"] != 3 or
             not re.fullmatch(r"siedle-s0\.1-prototype\.[1-9][0-9]*", record["release_tag"])):
         raise ValueError("invalid physical qualification identity or release tag")
+    if not re.fullmatch(r"siedle-s0\.1-candidate-" + tested[:12] + r"-r[0-9]+a[0-9]+", record["tested_draft"]):
+        raise ValueError("draft identifier does not match the tested commit")
     for field in ("verified_handset", "pcb_revision", "evidence_reference", "operator_approval_reference"):
         if not isinstance(record.get(field), str) or not record[field].strip():
             raise ValueError(f"missing reviewed qualification field {field}")
