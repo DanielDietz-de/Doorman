@@ -42,3 +42,26 @@ expected = {1:("TX_POS","TX_POS"),2:("ENTRANCE_INPUT","VBUS"),3:("GND","GND"),
 for pin,(audio_net,core_net) in expected.items():
     assert (top[pin].GetNetname(),base[mating[pin-1]].GetNetname()) == (audio_net,core_net), pin
 print("Placed lands and all 14 mating contacts verified.")
+
+adapter = get_board("handset_adapter")
+for ref in ("T1", "T2", "L1"):
+    placed = adapter.FindFootprintByReference(ref)
+    name = str(placed.GetFPID().GetLibItemName())
+    lib = pcb.FootprintLoad(str(ROOT / "hardware/handset_adapter/DoormanAdapter.pretty"), name)
+    assert lib and pads(placed) == pads(lib), ref
+for ref in ("T1", "T2"):
+    winding = by_pin(adapter, ref)
+    for pin, xy in {1:(0,0), 4:(7.62,0), 8:(0,12.70), 5:(7.62,12.70)}.items():
+        pos = winding[pin].GetFPRelativePosition()
+        assert (round(pcb.ToMM(pos.x),2), round(pcb.ToMM(pos.y),2)) == xy
+        assert winding[pin].GetDrillSize().x == pcb.FromMM(1.05)
+
+for name, board in (("core_board", core), ("extension_audio", audio), ("handset_adapter", adapter)):
+    for placed in board.GetFootprints():
+        if placed.IsDNP() or placed.IsExcludedFromBOM() or placed.GetAttributes() & pcb.FP_BOARD_ONLY:
+            continue
+        paths = [Path(m.m_Filename.replace("${KIPRJMOD}", str(ROOT / "hardware" / name))
+                      .replace("${KICAD9_3DMODEL_DIR}", "/usr/share/kicad/3dmodels")) for m in placed.Models()]
+        assert any(p.is_file() and (p.suffix.lower() in (".step",".stp") or
+                   p.with_suffix(".step").exists()) for p in paths), (name, placed.GetReference(), paths)
+print("Adapter lands, transformer top-view orientation and populated STEP models verified.")

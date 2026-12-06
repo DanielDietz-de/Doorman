@@ -1,6 +1,6 @@
 # Local Siedle voice endpoint
 
-Target: ESP32-S3-MINI-1-N4R2, ES8311 at 0x19, external 3.3 V ±2% supply.
+Target: ESP32-S3-MINI-1-N4R2, ES8311 at 0x19, 3.3 V rail from the handset adapter.
 Core and audio reference branches require different wiring. Use the Siedle
 assembly and the contact harness documented in engineering/SIEDLE.md.
 
@@ -18,7 +18,7 @@ doorman.yaml from this directory. The private factory and OTA binaries are in
 The 4 MiB target has two 1.75 MiB application slots. The IDF component file
 records package revisions and content hashes. CI compiles with temporary keys,
 tests the C++ controller and publishes sizes and run-specific digests. The audio
-and AEC sources are commit-pinned. The VoIP component in vendor derives from
+and AEC sources are vendored at the revision recorded in vendor/ORIGIN.md. The VoIP component in vendor derives from
 7722bcf45765ab55e35307846c1b26e2c4ec413e and enforces the station's dialog policy.
 
 ## Home Assistant and phone
@@ -51,3 +51,15 @@ session. No external signaling server or audio recording is configured.
 The external libraries retain their own licenses. Review Espressif model and
 binary terms before distributing a compiled image. CI artifacts contain build
 evidence. The source and project-local changes retain their respective licenses.
+
+The ready-to-import dashboard is [home-assistant/dashboard.yaml](home-assistant/dashboard.yaml).
+In the HA dashboard raw configuration editor paste the YAML into a separate
+dashboard, select the registered local HA softphone in the card editor and
+adjust entity IDs if HA kept earlier names. On an entrance ring press
+**Annehmen**, then answer the ringing softphone and grant microphone access.
+**Haustür öffnen** requests confirmation and is subject to the firmware checks.
+**Auflegen** ends the call. A lifted handset interrupts the relay supply. GPIO11
+reads that physical interlock and GPIO9 independently enables remote operation.
+Keep the physical interlock and the external pulldown in the cable/driver test.
+
+Use a dedicated local HA softphone route with forwarding, groups, trunks and voicemail disabled. The local PBX can bridge internally while retaining a SIP dialog identity. Test an unanswered call with WAN disconnected.

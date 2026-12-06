@@ -750,6 +750,7 @@ class SipTransport : public SipPhoneTransport {
   std::atomic<bool> cancel_requested_{false};
   std::atomic<bool> remote_sip_tcp_{false};
   std::atomic<uint32_t> rtp_tx_packets_{0};
+  std::atomic<uint32_t> last_audio_tx_ms_{0};
   std::atomic<uint32_t> rtp_rx_packets_{0};
   std::atomic<uint32_t> rtp_tx_bytes_{0};
   std::atomic<uint32_t> rtp_rx_bytes_{0};

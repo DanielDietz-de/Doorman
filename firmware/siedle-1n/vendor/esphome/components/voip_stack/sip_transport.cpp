@@ -153,6 +153,7 @@ SipTransportSnapshot SipTransport::snapshot() const {
   out.remote_rtp_port = this->remote_rtp_port_.load(std::memory_order_acquire);
   this->get_media_config_(&out.selected_tx_format, &out.selected_rx_format, nullptr, nullptr);
   out.rtp_tx_packets = this->rtp_tx_packets_.load(std::memory_order_acquire);
+  out.last_audio_tx_ms = this->last_audio_tx_ms_.load(std::memory_order_acquire);
   out.rtp_rx_packets = this->rtp_rx_packets_.load(std::memory_order_acquire);
   out.rtp_tx_bytes = this->rtp_tx_bytes_.load(std::memory_order_acquire);
   out.rtp_rx_bytes = this->rtp_rx_bytes_.load(std::memory_order_acquire);
@@ -2142,6 +2143,7 @@ void SipTransport::send_audio_frame(const uint8_t *pcm, size_t bytes) {
   }
 #endif
   if (sent > 0) {
+    this->last_audio_tx_ms_.store(millis(), std::memory_order_release);
     this->rtp_tx_packets_.fetch_add(1, std::memory_order_acq_rel);
     this->rtp_tx_bytes_.fetch_add(static_cast<uint32_t>(sent), std::memory_order_acq_rel);
 #ifdef USE_ESPHOME_VOIP_STACK_VIDEO_HOSTED_AUDIO_PACING

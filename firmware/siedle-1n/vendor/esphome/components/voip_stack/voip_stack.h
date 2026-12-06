@@ -2,6 +2,7 @@
 
 #ifdef USE_ESP32
 
+#include "door_dialog_policy.h"
 #include "audio_core_audio_utils.h"
 #include "audio_core_ring_buffer_caps.h"
 #include "esphome/core/automation.h"
@@ -365,16 +366,18 @@ class VoipStack : public Component {
   // The door controller supplies a fresh ID before dialing the local HA bridge.
   bool matches_door_dialog(const std::string &id, const std::string &target) const {
     const auto dialog = this->snapshot_call_identity_();
-    return this->is_in_call() && !id.empty() && id == dialog.call_id &&
-           dialog.caller_route == this->device_route_id_ &&
-           dialog.dialed_dest_name == target && dialog.dest_route == target &&
-           this->get_current_tx_audio_format_().is_valid() &&
-           this->get_current_rx_audio_format_().is_valid();
+    return authorized_door_dialog(this->is_in_call(), id, dialog.call_id, this->device_route_id_,
+                                  dialog.caller_route, target, dialog.dialed_dest_name, dialog.dest_route,
+                                  this->get_current_tx_audio_format_().is_valid(),
+                                  this->get_current_rx_audio_format_().is_valid());
   }
   bool door_media_exchanged() const {
-    return this->transport_ != nullptr && this->first_audio_received_.load(std::memory_order_acquire) &&
-           millis() - this->last_peer_audio_ms_.load(std::memory_order_acquire) < 2000U &&
-           this->transport_->snapshot().rtp_tx_packets != this->door_tx_baseline_.load(std::memory_order_acquire);
+    if (this->transport_ == nullptr) return false;
+    const auto stats = this->transport_->snapshot();
+    return recent_bidirectional_audio(millis(), this->first_audio_received_.load(std::memory_order_acquire),
+                                      this->last_peer_audio_ms_.load(std::memory_order_acquire),
+                                      stats.rtp_tx_packets, this->door_tx_baseline_.load(std::memory_order_acquire),
+                                      stats.last_audio_tx_ms);
   }
   void hangup_call_if_id(const std::string &call_id);
   void next_contact();

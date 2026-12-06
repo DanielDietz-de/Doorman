@@ -10,8 +10,10 @@ import tempfile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[2]
-COPPER = "F.Cu,In1.Cu,In2.Cu,B.Cu"
-FAB = COPPER + ",F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
+BOARDS = {"core_board": ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu"),
+          "extension_audio": ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu"),
+          "handset_adapter": ("F.Cu", "B.Cu")}
+SURFACE = ("F.Paste", "B.Paste", "F.SilkS", "B.SilkS", "F.Mask", "B.Mask", "Edge.Cuts")
 
 
 def read_csv(path):
@@ -87,12 +89,16 @@ def export(board_name, output, catalog):
         assembly_tables(sch, pcb, destination, catalog, tmp)
         gerber = tmp/"gerber"
         gerber.mkdir()
-        run("pcb","export","gerbers","--layers",FAB,"--no-protel-ext","-o",gerber,pcb)
+        layers = BOARDS[board_name] + SURFACE
+        run("pcb","export","gerbers","--layers",",".join(layers),"--no-protel-ext","-o",gerber,pcb)
         run("pcb","export","drill","--format","excellon","--excellon-separate-th",
             "--drill-origin","absolute","-o",gerber,pcb)
-        files = list(gerber.iterdir())
-        if len(list(gerber.glob("*.gbr"))) != len(FAB.split(",")) or not any(p.suffix == ".drl" for p in files):
-            raise ValueError(f"incomplete Gerber/drill set for {board_name}")
+        names = {path.name for path in gerber.iterdir()}
+        expected = {f"{project.name}-{name.replace('.', '_').replace('SilkS', 'Silkscreen')}.gbr"
+                    for name in layers}
+        expected.update(f"{project.name}-{suffix}" for suffix in ("PTH.drl", "NPTH.drl", "job.gbrjob"))
+        if names != expected:
+            raise ValueError(f"{board_name}: Gerber/drill set differs: {sorted(names ^ expected)}")
         make_zip(gerber, destination/"Gerber-Excellon.zip")
     for side, layer in (("top","F.Fab"), ("bottom","B.Fab")):
         mirror = ["--mirror"] if side == "bottom" else []
@@ -107,11 +113,11 @@ def export(board_name, output, catalog):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path, help="new directory for the two engineering board exports")
+    parser.add_argument("output", type=Path, help="new directory for the engineering board exports")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     subprocess.run(["bash", ROOT/"engineering/check-hardware.sh", (args.output/"reports").resolve()], check=True)
     catalog = unique(read_csv(ROOT/"engineering/sourcing/jlcpcb-2026-12-06.csv"), "LCSC")
-    for board_name in ("core_board", "extension_audio"):
+    for board_name in BOARDS:
         export(board_name, args.output, catalog)
 

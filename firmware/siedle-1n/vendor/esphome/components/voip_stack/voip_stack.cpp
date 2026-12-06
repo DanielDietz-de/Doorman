@@ -253,13 +253,13 @@ bool VoipStack::allocate_setup_buffers_() {
 bool VoipStack::setup_audio_helpers_() {
 #ifdef USE_ESPHOME_VOIP_STACK_MIC
   if (this->microphone_ != nullptr) {
-    this->microphone_->add_data_callback([this](const std::vector<uint8_t> &data) {
-      this->on_microphone_data_(data.data(), data.size());
+    this->microphone_->add_data_callback([this](const microphone::AudioCapture &capture) {
+      this->on_microphone_data_(capture.data.data(), capture.data.size());
     });
   }
   if (this->microphone_source_ != nullptr) {
-    this->microphone_source_->add_data_callback([this](const std::vector<uint8_t> &data) {
-      this->on_microphone_data_(data.data(), data.size());
+    this->microphone_source_->add_data_callback([this](const microphone::AudioCapture &capture) {
+      this->on_microphone_data_(capture.data.data(), capture.data.size());
     });
   }
 #endif

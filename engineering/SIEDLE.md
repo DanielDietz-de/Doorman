@@ -26,12 +26,12 @@ crossed channels or every possible multiple fault.
 
 | Signal | Wire/pin | Purpose |
 |---|---|---|
-| Regulated 3.3 V ±2% | Core J2.5 / J2.4 | Supply / return. Use an isolated, current-limited source capable of ≥0.8 A. |
+| Regulated 3.3 V ±2% | Core J2.5 / J2.4 | Supply / return from adapter J2.1 / J2.2. The adapter is the sole supply when connected. |
 | TX+ / TX− | Core J2.2 / J2.3 | Differential AC output for a transformer primary and characterized load only. |
 | RX− / RX+ | Audio J3.1 / J3.2 | AC-coupled transformer secondary to the codec. Leave J3.3 isolated on the field side. |
 | Entrance / floor | Audio J2.1 / core J2.7 | Supervised NSC dry-contact returns. |
-| Hook request | Core J2.6 | GPIO41 heartbeat to the default-off driver. |
-| Opener request | Core J2.8 / J2.9 | Isolated request from GPIO42, for the pulse limiter only. |
+| Hook request | Core J2.6 | GPIO41 heartbeat to adapter J3.1. |
+| Opener request | Core J2.8 / J2.9 | PhotoMOS contact across adapter J3.3 and J3.4 (3.3 V and trigger). |
 | Unused power pad | Core J2.1 | Leave open. USB power, buck and raw bus bridge are unpopulated. |
 
 Use twisted pairs for the audio primaries and secondaries. No digital ground
@@ -59,6 +59,33 @@ physical characterization. Use a floating transformer per direction and switch
 the handset adapter to high impedance when idle. Prototype component stock,
 quantities, cable construction and enclosure fit require final inspection.
 
+## Handset adapter and harness
+
+Connect a single external, isolated 5.0 V DC supply rated at least 1.5 A and current limited to J1.1 (+) and J1.2 (return). Qualified operating range at this connector is a prototype target of 4.75–5.25 V. Adapter U1 supplies both digital boards. USB power paths on the Siedle core remain unpopulated. Core J2.5 must never receive a second supply while the adapter is attached.
+
+| Adapter | Connection | Function |
+|---|---|---|
+| J2.1 / .2 | Core J2.5 / .4 | Regulated 3.3 V and ground. |
+| J2.3 / .4 | Core J7 / J5 test pads | GPIO9 remote enable and GPIO11 seated sense. Solder separate strain-relieved leads. Core R27 pulls a disconnected sense lead low. |
+| J3.1 / .2 | Core J2.6 / .4 | Heartbeat and its adjacent return. |
+| J3.3 / .4 | Core J2.8 / .9 | Low-voltage trigger through the isolated GPIO42 contact. |
+| J4.1 / .2 | Independent normally open magnetic contact closing with the handset seated | Carries the 5 V relay-coil current. Fit a dedicated insulated magnet/reed assembly. Preserve the OEM hook contact for J8. |
+| J5.1 / .2 | Core J2.2 / .3 | Differential TX to the primary of T1. |
+| J5.3 / .4 | Audio J3.1 / .2 | Differential RX from T2. |
+| J6.1 / .2 / .3 / .4 | Station-side microphone +/− and earpiece +/− | K1/K2 common poles. |
+| J7.1 / .2 / .3 / .4 | Original handset microphone +/− and earpiece +/− | K1/K2 normally closed, maintaining the OEM path when unpowered. |
+| J8.1 / .2 / .3 and .4 / .5 / .6 | Hook COM/NC/NO for two independent poles | Select the reversible harness topology from the actual measured hook truth table. A removable jumper restores the OEM path for any series contact. |
+| J9.1 / .2 | Two verified opener-button pads | Two series normally-open contacts of K4. This is the original local button circuit. |
+| NSC harness | S1/S2/S3 as specified above | Separate harness with 10 kΩ + 22 kΩ per channel at the NSC and insulated terminations. |
+
+Do not assume hook or transducer pin numbering from the exterior handset model. Verify the common electrode of microphones that share a wire with the receiver. An installation with inseparable transducer returns requires a separately reviewed harness. Never join a handset return to digital ground. Terminate unused changeover leads individually. The red/white stripes and wire colours of an existing installation do not establish polarity.
+
+U4 checks heartbeat timeout, firmware enable and physical cradle. U6/U7 condition the slow request and seat signals. U5 is held in asynchronous clear while permission is absent. Only a new request edge sets Q. U3 and Q4 limit the opener pulse and discard a prior pulse on permission loss. U2 needs rising heartbeat edges within its timing window. The firmware toggles every 100 ms. K1/K2/K3 use the common guarded coil return. The cradle contact interrupts coil power directly. Test reed switching at the maximum combined coil load including the actual cable, and verify that the original handset releases before re-arming.
+
+The shielded 2.2 µH inductor has a catalog saturation rating of 6 A and maximum DCR of 61 mΩ. The fixed 3.3 V TPS62162 targets up to 0.8 A on this design, including radio peaks. At 5.25 V, 3.3 V output, 0.8 A and 1.76 µH, the nominal-frequency 2.25 MHz ripple calculation gives 0.31 A peak-to-peak and 0.96 A peak. With 80% assumed system efficiency, total converter loss is 0.66 W. Applying the reference WSON junction-to-ambient figure 61.8 K/W to all of that loss gives about 81 °C at 40 °C ambient. This reference-board estimate requires thermal and ripple measurements on this layout. Compare 3.3 V startup with adapter only and the complete stack (roughly 20 and 85 µF nominal bulk capacitance). Check the shielded switch node, radio TX bursts, regulator PFM tones and receiver noise in the closed case.
+
+T1/T2 are Bourns LM-NP-1001-B1L. The manufacturer's REV 05/11 bottom view gives 1–4 and 8–5 winding pairs. The board top view has 7.62 mm winding span and 12.70 mm between rows. The STEP is the lead/body envelope built from that drawing. C6/C7 isolate the field-side DC operating point, and R18/R19 are omitted until the OEM bias/load is measured. The linear model includes winding resistance, inductance, leakage and nominal shunt loss. Site impedance and the field-side attenuation are bench qualification items.
+
 ## Manufacturer references
 
 - [Siedle 1+n handbook and NSC connection to HTS 711](https://www.siedle.de/xs_db/DOKUMENT_DB/www/Planungs_und_Installationsrichtlinien/Archiv_Planung_und_Installation/Planung_1%2Bn/Planung_Installation_1%2Bn_2004-2005_089969_DE.pdf)
@@ -66,3 +93,11 @@ quantities, cable construction and enclosure fit require final inspection.
 - [TI TLV9002](https://www.ti.com/lit/ds/symlink/tlv9002.pdf)
 - [ST TS972](https://www.st.com/resource/en/datasheet/ts972.pdf)
 - [ES8311 data sheet](https://download.kamami.pl/p1199750-ES8311.DS.pdf)
+
+- [Bourns LM-NP-1001-B1L](https://www.bourns.com/docs/product-datasheets/lmnplp.pdf)
+- [Bourns SRP4020TA](https://www.bourns.com/docs/product-datasheets/srp4020ta.pdf)
+- [TI TPS62162](https://www.ti.com/lit/ds/symlink/tps62162.pdf)
+- [TI clocked interlock](https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf)
+- [TI Schmitt input buffer](https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf)
+- [ADI LTC6993](https://www.analog.com/en/products/ltc6993-1.html)
+- [Omron G6K](https://components.omron.com/us-en/products/relays/G6K)

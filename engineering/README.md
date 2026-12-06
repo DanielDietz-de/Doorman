@@ -1,6 +1,24 @@
-# Engineering bootstrap
-The preserved upstream branches are reference-only. Work from engineering/siedle-1n. Inherited upstream deployment/nightly/stale workflows were removed from this branch to prevent unintended releases and third-party deployments.
+# Siedle 1+n engineering branch
 
-Toolchain baseline: Debian 13, KiCad 9.0.2 (including standard libraries), ngspice 44.2, FreeCAD 1.0, OpenSCAD 2021.01, gerbv 2.10, KiKit 1.8.1, ESPHome 2026.11.2, PlatformIO 6.2.0, esptool 5.6.0. Use Python virtual environments and lock dependencies for subsequent builds. Native ESP-IDF toolchain is installed by ESPHome for the ESP32-S3 target.
+The engineering variant uses the original Siedle station for its bus protocol. The dedicated Siedle firmware and population differ from the upstream TCS configuration. The candidate handset is an unconfirmed HTS 711-01 W.
 
-Run `engineering/check-hardware.sh /absolute/path/to/evidence` to execute both boards' strict ERC/DRC with schematic parity. The original designs contain unresolved findings; CI must remain red until fixed or justified under explicit review. These reports do not certify manufacturing readiness. Keep evidence outside the checkout. The local ESPHome baseline configuration is firmware/configurations/doorman-s3-rev2-audio.ha.standard.local.yaml; use only dummy credentials for non-deployable build tests.
+| File | Use |
+|---|---|
+| [Electrical interface](SIEDLE.md) | Harness pins, call supervision, audio assumptions and data sheets |
+| [Firmware](../firmware/siedle-1n/README.md) | Local installation, security, build and HA commissioning |
+| [Physical acceptance](ABNAHME.md) | OEM reference, electrical, acoustic, mechanical and mobile acceptance limits |
+| [Assembly export](assembly/export.py) | Strict schematic/board checks followed by BOM, CPL, Gerber, Excellon, drawings and STEP |
+| [Sourcing snapshot](sourcing/jlcpcb-2026-12-06.csv) | Manufacturer, MPN, order codes, observed stock and unit price |
+| [Enclosure source](../mechanical/handset-adapter/enclosure.py) | FreeCAD base and lid for the 88 × 70 mm adapter envelope |
+
+Run from the checkout with a new output directory for each command. The EDA validation uses KiCad 9.0.2 with matching official libraries, ngspice 44.2 and Python 3. Use FreeCAD 1.0 and ESPHome 2026.11.2 for their respective exports.
+
+```sh
+python3 engineering/assembly/export.py /absolute/path/to/assembly
+python3 engineering/simulation/check.py /absolute/path/to/simulation
+/usr/bin/python3 engineering/tests/land_patterns.py
+PYTHONPATH=/usr/lib/freecad/lib /usr/bin/python3 mechanical/handset-adapter/enclosure.py /absolute/path/to/case
+bash engineering/check-voice.sh /absolute/path/to/voice
+```
+
+The engineering exports are for bench review. The original Core 2.2.1 / Audio 2.3.0 and upstream deployment profiles remain available on the preserved reference branches.

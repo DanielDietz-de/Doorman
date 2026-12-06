@@ -454,10 +454,11 @@ void VoipStack::rx_task_() {
       const uint32_t current_format_packed = pack_audio_format(frame_format);
       if (source_changed || previous_format_packed != current_format_packed) {
         this->transport_->reset_audio_decoder();
-        if (frame_format.codec == AudioCodec::PCM)
+        if (frame_format.codec == AudioCodec::PCM) {
           ESP_LOGD(TAG, "RX wire PCM=%uHz playout=%uHz frame=%ums",
                    (unsigned) frame_format.sample_rate, (unsigned) rx_format.sample_rate,
                    (unsigned) frame_format.frame_ms);
+        }
       }
       previous_format_packed = current_format_packed;
 #ifdef USE_ESPHOME_VOIP_STACK_OPUS

@@ -77,16 +77,9 @@ logger:
 
 external_components:
   - source:
-      type: git
-      url: https://github.com/n-IA-hane/esphome-audio-stack
-      ref: 3787f502d19cfd181df92fee2a920857ef71abcf
-      path: esphome/components
-    components: [esp_audio_stack, esp_aec]
-    refresh: never
-  - source:
       type: local
       path: vendor/esphome/components
-    components: [voip_stack]
+    components: [esp_audio_stack, esp_aec, voip_stack]
 
 i2c:
   id: control_bus
@@ -162,6 +155,15 @@ sensor:
     internal: true
 
 binary_sensor:
+  - platform: gpio
+    id: handset_seated
+    name: Handset seated
+    pin: GPIO11
+    filters:
+      - delayed_on: 100ms
+    on_release:
+      - script.execute: disconnect_line
+      - script.execute: end_transport
   - platform: template
     name: Entrance ring
     id: entrance_contact
@@ -178,6 +180,11 @@ binary_sensor:
     entity_category: diagnostic
 
 switch:
+  - platform: gpio
+    id: remote_enable
+    internal: true
+    pin: GPIO9
+    restore_mode: ALWAYS_OFF
   - platform: gpio
     id: hook
     internal: true
@@ -200,12 +207,13 @@ script:
       - if:
           condition:
             lambda: |-
-              return id(contact_online).state && id(codec_ok).state &&
+              return id(handset_seated).state && id(contact_online).state && id(codec_ok).state &&
                      id(audio_hw).is_running() && !id(audio_hw).has_failed_session() &&
                      !id(audio_hw).has_i2s_error() &&
                      id(phone).matches_door_dialog(id(door_dialog), id(authorized_target)) &&
                      siedle::controller().media_connected(millis());
           then:
+            - switch.turn_on: remote_enable
             - switch.turn_on: hook
             - speaker.mute_off: line_out
             - microphone.unmute: line_mic
@@ -234,6 +242,7 @@ script:
   - id: disconnect_line
     mode: restart
     then:
+      - switch.turn_off: remote_enable
       - switch.turn_off: release_contact
       - switch.turn_off: hook
       - speaker.mute_on: line_out
@@ -257,7 +266,7 @@ button:
           condition:
             and:
               - voip_stack.is_idle: phone
-              - lambda: return id(codec_ok).state && id(contact_online).state && siedle::controller().answer(millis());
+              - lambda: return id(handset_seated).state && id(codec_ok).state && id(contact_online).state && siedle::controller().answer(millis());
           then:
             - script.execute:
                 id: dial_entrance
@@ -272,7 +281,7 @@ button:
     on_press:
       - if:
           condition:
-            lambda: return id(codec_ok).state && id(audio_hw).is_running() && !id(audio_hw).has_failed_session() && !id(audio_hw).has_i2s_error() && id(contact_online).state && id(phone).matches_door_dialog(id(door_dialog), id(authorized_target)) && id(phone).door_media_exchanged() && siedle::controller().request_release(millis());
+            lambda: return id(handset_seated).state && id(codec_ok).state && id(audio_hw).is_running() && !id(audio_hw).has_failed_session() && !id(audio_hw).has_i2s_error() && id(contact_online).state && id(phone).matches_door_dialog(id(door_dialog), id(authorized_target)) && id(phone).door_media_exchanged() && siedle::controller().request_release(millis());
           then:
             - script.execute: pulse_release
 
@@ -320,7 +329,7 @@ interval:
             id(floor_contact).publish_state(false);
           } else {
             const uint32_t now = millis();
-            if (siedle::entrance_input().sample(entry == siedle::Level::active, now))
+            if (siedle::entrance_input().sample(entry == siedle::Level::active, now) && id(handset_seated).state)
               siedle::controller().ring(now);
             siedle::floor_input().sample(floor == siedle::Level::active, now);
             id(entrance_contact).publish_state(siedle::entrance_input().active());
@@ -331,7 +340,7 @@ interval:
     then:
       - if:
           condition:
-            lambda: return siedle::controller().talking() && id(phone).matches_door_dialog(id(door_dialog), id(authorized_target));
+            lambda: return id(handset_seated).state && siedle::controller().talking() && id(phone).matches_door_dialog(id(door_dialog), id(authorized_target));
           then:
             - switch.toggle: hook
       - lambda: |-
@@ -343,7 +352,7 @@ interval:
           id(codec_ok).publish_state(found);
       - if:
           condition:
-            lambda: return siedle::controller().expired(millis()) || (siedle::controller().talking() && (!id(codec_ok).state || !id(audio_hw).is_running() || id(audio_hw).has_failed_session() || id(audio_hw).has_i2s_error() || !id(phone).matches_door_dialog(id(door_dialog), id(authorized_target))));
+            lambda: return siedle::controller().expired(millis()) || (siedle::controller().talking() && (!id(handset_seated).state || !id(codec_ok).state || !id(audio_hw).is_running() || id(audio_hw).has_failed_session() || id(audio_hw).has_i2s_error() || !id(phone).matches_door_dialog(id(door_dialog), id(authorized_target))));
           then:
             - script.execute: disconnect_line
             - lambda: id(phone).stop();

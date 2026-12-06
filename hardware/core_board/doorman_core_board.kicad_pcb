@@ -21954,7 +21954,7 @@
 		(path "/80bc0b87-8fb8-4e4e-9aa4-9387aca433d8")
 		(sheetname "/")
 		(sheetfile "doorman_core_board.kicad_sch")
-		(attr smd dnp)
+		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
 			(end 0.237258 0.5225)

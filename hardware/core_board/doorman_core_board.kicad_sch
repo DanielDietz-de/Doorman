@@ -22443,7 +22443,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "80bc0b87-8fb8-4e4e-9aa4-9387aca433d8")
 		(property "Reference" "R27"
 			(at 200.152 201.93 0)

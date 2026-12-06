@@ -62,6 +62,7 @@ struct SipTransportSnapshot {
   AudioFormat selected_tx_format{DEFAULT_AUDIO_FORMAT};
   AudioFormat selected_rx_format{DEFAULT_AUDIO_FORMAT};
   uint32_t rtp_tx_packets{0};
+  uint32_t last_audio_tx_ms{0};
   uint32_t rtp_rx_packets{0};
   uint32_t rtp_tx_bytes{0};
   uint32_t rtp_rx_bytes{0};

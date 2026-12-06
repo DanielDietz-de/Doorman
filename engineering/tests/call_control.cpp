@@ -1,11 +1,33 @@
 #include "../../firmware/siedle-1n/call_control.h"
 
+#include "../../firmware/siedle-1n/vendor/esphome/components/voip_stack/door_dialog_policy.h"
+
 #include <cassert>
 #include <limits>
 
 using siedle::CallControl;
 
 int main() {
+  using esphome::voip_stack::authorized_door_dialog;
+  using esphome::voip_stack::recent_bidirectional_audio;
+  const auto dialog = [](const char *actual_id, const char *caller, const char *dialed,
+                         const char *connected, bool tx, bool rx) {
+    return authorized_door_dialog(true, "call1", actual_id, "station", caller, "operator",
+                                  dialed, connected, tx, rx);
+  };
+  assert(dialog("call1", "station", "operator", "operator", true, true));
+  assert(!dialog("call2", "station", "operator", "operator", true, true));
+  assert(!dialog("call1", "foreign", "operator", "operator", true, true));
+  assert(!dialog("call1", "station", "foreign", "operator", true, true));
+  assert(!dialog("call1", "station", "operator", "redirect", true, true));
+  assert(!dialog("call1", "station", "operator", "operator", false, true));
+  assert(!dialog("call1", "station", "operator", "operator", true, false));
+  assert(!recent_bidirectional_audio(2800, true, 2799, 4, 2, 800));
+  assert(!recent_bidirectional_audio(2800, true, 800, 4, 2, 2799));
+  assert(!recent_bidirectional_audio(2800, false, 2799, 4, 2, 2799));
+  assert(!recent_bidirectional_audio(2800, true, 2799, 2, 2, 2799));
+  assert(recent_bidirectional_audio(2800, true, 2799, 4, 2, 801));
+  assert(recent_bidirectional_audio(15, true, UINT32_MAX-10U, 0, UINT32_MAX, UINT32_MAX-1U));
   using siedle::Level;
   assert(siedle::decode_voltage(0) == Level::fault);
   assert(siedle::decode_voltage(0.55f) == Level::idle);

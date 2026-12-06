@@ -1,3 +1,5 @@
+> **Siedle-1+n-Entwicklungszweig.** Anschluss, Bestückung, Firmware und Abnahme der Hörer-Nachrüstung stehen in der [Engineering-Dokumentation](engineering/README.md). Die nachfolgende Beschreibung dokumentiert die ursprüngliche TCS/Koch-Plattform.
+
 ![header](./.github/images/header.png)
 
 <div align="justify">

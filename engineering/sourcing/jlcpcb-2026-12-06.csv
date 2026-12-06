@@ -1,22 +1,35 @@
 LCSC,Manufacturer,MPN,Catalog stock,Single-unit USD,Source
 C11702,UNI-ROYAL(Uniroyal Elec),0402WGF1001TCE,25289647,0.001,https://jlcpcb.com/partdetail/C11702
+C144394,JST,B3B-XH-A(LF)(SN),48351,0.048,https://jlcpcb.com/partdetail/C144394
+C144395,JST,B4B-XH-A(LF)(SN),457520,0.05,https://jlcpcb.com/partdetail/C144395
+C144397,JST,B6B-XH-A(LF)(SN),40359,0.0918,https://jlcpcb.com/partdetail/C144397
 C14663,YAGEO,CC0603KRX7R9BB104,33664246,0.0051,https://jlcpcb.com/partdetail/C14663
 C15525,Samsung Electro-Mechanics,CL05A106MQ5NUNC,8405269,0.019,https://jlcpcb.com/partdetail/C15525
+C1560486,Omron Electronics,G6K-2F-Y DC5,0,1.3284,https://jlcpcb.com/partdetail/C1560486
+C157972,JST,B8B-XH-A(LF)(SN),41626,0.1294,https://jlcpcb.com/partdetail/C157972
+C158012,JST,B2B-XH-A(LF)(SN),359038,0.0372,https://jlcpcb.com/partdetail/C158012
 C165948,Korean Hroparts Elec,TYPE-C-31-M-12,359379,0.1871,https://jlcpcb.com/partdetail/C165948
 C17168,UNI-ROYAL(Uniroyal Elec),0402WGF0000TCE,10259331,0.0012,https://jlcpcb.com/partdetail/C17168
 C17381,UNI-ROYAL(Uniroyal Elec),0805W8F120KT5E,23945,0.0049,https://jlcpcb.com/partdetail/C17381
 C17917,UNI-ROYAL(Uniroyal Elec),1206W4F1500T5E,155878,0.005,https://jlcpcb.com/partdetail/C17917
 C1848,Samsung Electro-Mechanics,CL31B105KBHNNNE,885006,0.0497,https://jlcpcb.com/partdetail/C1848
+C20917,Alpha & Omega Semicon,AO3400A,1056742,0.0754,https://jlcpcb.com/partdetail/C20917
+C22046,Texas Instruments,SN74LVC1G11DBVR,29004,0.1368,https://jlcpcb.com/partdetail/C22046
 C22373875,Hong Cheng,HC-PM200-4.3H-2x7PS,10907,0.1764,https://jlcpcb.com/partdetail/C22373875
+C22775,UNI-ROYAL(Uniroyal Elec),0603WAF1000T5E,13779093,0.0016,https://jlcpcb.com/partdetail/C22775
+C22787,UNI-ROYAL(Uniroyal Elec),0603WAF1200T5E,2948382,0.0018,https://jlcpcb.com/partdetail/C22787
+C22809,UNI-ROYAL(Uniroyal Elec),0603WAF1502T5E,2268744,0.0033,https://jlcpcb.com/partdetail/C22809
 C2286,Hubei KENTO Elec,KT-0603R,9462707,0.0077,https://jlcpcb.com/partdetail/C2286
 C23085,UNI-ROYAL(Uniroyal Elec),0603WAF5902T5E,169843,0.0018,https://jlcpcb.com/partdetail/C23085
 C23140,UNI-ROYAL(Uniroyal Elec),0603WAF330JT5E,4300987,0.0019,https://jlcpcb.com/partdetail/C23140
+C23162,UNI-ROYAL(Uniroyal Elec),0603WAF4701T5E,21138486,0.0016,https://jlcpcb.com/partdetail/C23162
 C23179,UNI-ROYAL(Uniroyal Elec),0603WAF4700T5E,4559329,0.0021,https://jlcpcb.com/partdetail/C23179
 C2488,MDD(Microdiode Semiconductor),MB10S-50MIL,322488,0.0271,https://jlcpcb.com/partdetail/C2488
 C25079,UNI-ROYAL(Uniroyal Elec),0402WGF1200TCE,2960322,0.0011,https://jlcpcb.com/partdetail/C25079
 C25803,UNI-ROYAL(Uniroyal Elec),0603WAF1003T5E,15417346,0.002,https://jlcpcb.com/partdetail/C25803
 C25804,UNI-ROYAL(Uniroyal Elec),0603WAF1002T5E,49912188,0.0017,https://jlcpcb.com/partdetail/C25804
 C25810,UNI-ROYAL(Uniroyal Elec),0603WAF1802T5E,716841,0.0018,https://jlcpcb.com/partdetail/C25810
+C25879,UNI-ROYAL(Uniroyal Elec),0402WGF2201TCE,3456022,0.0011,https://jlcpcb.com/partdetail/C25879
 C25905,UNI-ROYAL(Uniroyal Elec),0402WGF5101TCE,5940632,0.0008,https://jlcpcb.com/partdetail/C25905
 C27636122,DOWO,PMEG6010CEJ,118366,0.019,https://jlcpcb.com/partdetail/C27636122
 C2765758,UNI-ROYAL(Uniroyal Elec),HP06W2F2000T5E,26773,0.0083,https://jlcpcb.com/partdetail/C2765758
@@ -25,18 +38,31 @@ C2935942,DEALON,DZ127R-11-02-25,169,0.016,https://jlcpcb.com/partdetail/C2935942
 C2959727,Murata Electronics,GRM188Z71A106KA73D,90694,0.1041,https://jlcpcb.com/partdetail/C2959727
 C29936,Samsung Electro-Mechanics,CL10B105KA8NNNC,2682701,0.0097,https://jlcpcb.com/partdetail/C29936
 C3013941,Espressif Systems,ESP32-S3-MINI-1-N4R2,3201,5.0121,https://jlcpcb.com/partdetail/C3013941
+C326376,Omron Electronics,G6K-2F-Y DC5,1916,2.3619,https://jlcpcb.com/partdetail/C326376
 C3294446,HCTL,PZ200-2-07-S,4,0.1959,https://jlcpcb.com/partdetail/C3294446
+C40256,Texas Instruments,TPS62162DSGR,8835,1.14,https://jlcpcb.com/partdetail/C40256
+C47190,Omron Electronics,G6K-2F-Y-TR DC5,78034,0.9762,https://jlcpcb.com/partdetail/C47190
 C49234121,hanxia,HX-B3U-1000P-1.6N,154189,0.0813,https://jlcpcb.com/partdetail/C49234121
+C500795,Diodes Incorporated,AP7361C-33E-13,217,1.0844,https://jlcpcb.com/partdetail/C500795
 C50254,Samsung Electro-Mechanics,CL31B225KBHNNNE,398179,0.0595,https://jlcpcb.com/partdetail/C50254
 C52801,Nexperia,"BC817-40,215",384081,0.0151,https://jlcpcb.com/partdetail/C52801
 C5349956,XINGLIGHT,XL-2020RGBC-SK6812B,12732,0.1728,https://jlcpcb.com/partdetail/C5349956
+C5361839,BOURNS,LM-NP-1001-B1L,89,4.6697,https://jlcpcb.com/partdetail/C5361839
 C5364305,Guangdong Hottech,IRLML0040,33590,0.0521,https://jlcpcb.com/partdetail/C5364305
+C581040,Analog Devices,LTC6993CS6-2#TRMPBF,0,7.6245,https://jlcpcb.com/partdetail/C581040
+C581045,Analog Devices,LTC6993IS6-1#TRMPBF,44,10.296,https://jlcpcb.com/partdetail/C581045
+C581046,Analog Devices,LTC6993IS6-2#TRMPBF,1,7.6131,https://jlcpcb.com/partdetail/C581046
 C59461,Samsung Electro-Mechanics,CL10A226MQ8NRNC,4460122,0.022,https://jlcpcb.com/partdetail/C59461
 C6808101,APV,ANR4030T3R9M,6491,0.0459,https://jlcpcb.com/partdetail/C6808101
+C689984,Analog Devices,LTC6993CS6-1#TRPBF,0,7.6917,https://jlcpcb.com/partdetail/C689984
+C70285,Texas Instruments,SN74LVC1G74DCUR,9578,0.5307,https://jlcpcb.com/partdetail/C70285
+C719179,BOURNS,SRP4020TA-2R2M,2098,0.6012,https://jlcpcb.com/partdetail/C719179
 C7435106,SUPSiC,GAQY252G3S,34926,0.9844,https://jlcpcb.com/partdetail/C7435106
 C7468371,FOJAN,FRP1206F62R0TS,2762,0.007,https://jlcpcb.com/partdetail/C7468371
 C7471889,KNSCHA,189RV0027,1693,0.1861,https://jlcpcb.com/partdetail/C7471889
 C780769,Diodes Incorporated,AP63203WU-7,0,1.3464,https://jlcpcb.com/partdetail/C780769
+C7836,Texas Instruments,SN74LVC1G17DBVR,4,0.1358,https://jlcpcb.com/partdetail/C7836
+C840104,Texas Instruments,SN74LVC1G74DCTR,2353,0.6896,https://jlcpcb.com/partdetail/C840104
 C841111,LGE,DL4735A,2300,0.0585,https://jlcpcb.com/partdetail/C841111
 C8655,Nexperia,"BC847BPN,115",8,0.0484,https://jlcpcb.com/partdetail/C8655
 C873921,YAGEO,SR1206FR-7T10RL,8912,0.0559,https://jlcpcb.com/partdetail/C873921
