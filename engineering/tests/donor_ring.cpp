@@ -54,6 +54,35 @@ int main() {
   Trace wrap(UINT32_MAX-400);
   wrap.feed(0,15);
   assert(wrap.sequence({600,900,1200}) == ToneEvent::entrance);
+  // Count integer edges exactly as PCNT does on a generated bench signal.
+  // Exercise the subsequent debounce and call-state path with 20 ms ADC polling.
+  Trace counted;
+  siedle::RingPulse synthetic;
+  siedle::Contact entrance;
+  siedle::CallControl control;
+  double phase = 0;
+  auto segment = [&](double hz, unsigned duration) {
+    for (unsigned ms = 0; ms < duration; ++ms) {
+      phase += hz / 1000;
+      ++counted.now;
+      if (counted.now % 25 == 0) {
+        const auto edges = static_cast<unsigned>(phase);
+        phase -= edges;
+        const auto event = counted.decoder.sample(edges * 40, counted.now, true);
+        if (event == ToneEvent::entrance) synthetic.start(counted.now);
+      }
+      if (counted.now % 20 == 0 && entrance.sample(synthetic.sample(counted.now), counted.now))
+        control.ring(counted.now);
+    }
+  };
+  segment(0, 500);
+  segment(1510, 150); segment(1890, 150); segment(0, 500);
+  assert(!control.answer(counted.now));
+  segment(611, 150); segment(913, 150); segment(1191, 150); segment(0, 500);
+  assert(control.phase() == siedle::CallControl::Phase::ringing);
+  assert(!control.request_release(counted.now));
+  assert(control.answer(counted.now));
+  assert(!control.request_release(counted.now));
   siedle::RingPulse pulse;
   assert(!pulse.sample(1));
   pulse.start(UINT32_MAX-100);

@@ -35,6 +35,16 @@ def check_archives(candidate, tested, approved_digest):
         raise ValueError("checksums must cover every archive and the source identity")
     if source["source_commit"] != tested or source["design"] != "S0.1":
         raise ValueError("archive source differs from physically tested source")
+    return option
+
+
+def verify_bench_acceptance(option, record):
+    if option is None:
+        return
+    bench = record.get("bench_qualification")
+    if (not isinstance(bench, dict) or bench.get("revision") != option or bench.get("result") != "passed"
+            or not isinstance(bench.get("evidence_reference"), str) or not bench["evidence_reference"].strip()):
+        raise ValueError("donor bench option requires its own reviewed physical evidence")
 
 
 def verify(candidate):
@@ -53,7 +63,8 @@ def verify(candidate):
     subprocess.run(["git", "merge-base", "--is-ancestor", tested, "HEAD"], cwd=ROOT, check=True)
     subprocess.run(["git", "diff", "--exit-code", tested, "HEAD", "--", ".",
                     ":(exclude)engineering/qualification/physical.json"], cwd=ROOT, check=True)
-    check_archives(candidate.resolve(), tested, record["tested_manifest_sha256"])
+    option = check_archives(candidate.resolve(), tested, record["tested_manifest_sha256"])
+    verify_bench_acceptance(option, record)
 
 
 if __name__ == "__main__":

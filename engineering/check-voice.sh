@@ -45,4 +45,5 @@ test "$(stat -c '%a' "$fixture/private.bin")" = 600
 (cd "$out/firmware" && sha256sum firmware.factory.bin firmware.ota.bin) > "$out/firmware.sha256"
 stat --format='%n %s bytes' "$out/firmware/firmware.ota.bin" | sed 's@.*/@@' > "$out/size.txt"
 cat "$out/size.txt"
+printf '%s\n' "$target" > "$out/profile.txt"
 printf '%s\n' 'Controller and bench ring regressions passed.' 'Malformed factory images and route names rejected.' 'Per-unit settings accepted by compiled decoder; corruption rejected.' > "$out/tests.txt"

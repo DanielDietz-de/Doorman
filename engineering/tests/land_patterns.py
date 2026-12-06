@@ -56,7 +56,8 @@ for ref in ("T1", "T2"):
         assert (round(pcb.ToMM(pos.x),2), round(pcb.ToMM(pos.y),2)) == xy
         assert winding[pin].GetDrillSize().x == pcb.FromMM(1.05)
 
-for name, board in (("core_board", core), ("extension_audio", audio), ("handset_adapter", adapter)):
+for name, board in (("core_board", core), ("extension_audio", audio), ("handset_adapter", adapter),
+                    ("donor_bench", get_board("donor_bench"))):
     for placed in board.GetFootprints():
         if placed.IsDNP() or placed.IsExcludedFromBOM() or placed.GetAttributes() & pcb.FP_BOARD_ONLY:
             continue

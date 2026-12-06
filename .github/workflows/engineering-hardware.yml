@@ -44,13 +44,16 @@ jobs:
           if-no-files-found: error
 
   voice:
+    name: ${{ matrix.job }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - profile: doorman.yaml
+          - job: voice
+            profile: doorman.yaml
             artifact: voice-build-evidence
-          - profile: donor-bench.yaml
+          - job: bench-voice
+            profile: donor-bench.yaml
             artifact: bench-voice-build-evidence
     runs-on: ubuntu-24.04
     container: esphome/esphome:2026.11.2@sha256:2e8e5bb3a266ec0878bcfb84ee7fbb14f277017549b1908369675ee8965966c0
@@ -68,6 +71,7 @@ jobs:
           path: |
             voice-evidence/size.txt
             voice-evidence/firmware.sha256
+            voice-evidence/profile.txt
             voice-evidence/tests.txt
             voice-evidence/firmware/firmware.factory.bin
             voice-evidence/firmware/firmware.ota.bin

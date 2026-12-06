@@ -35,7 +35,9 @@ def tree(directory):
     return {p.relative_to(directory).as_posix(): p for p in directory.rglob("*") if p.is_file()}
 
 
-def verify_firmware(voice, fw):
+def verify_firmware(voice, fw, expected_profile):
+    if (voice / "profile.txt").read_text().strip() != expected_profile:
+        raise ValueError(f"wrong firmware profile for {expected_profile}")
     factory = voice / "firmware/firmware.factory.bin"
     from importlib.util import module_from_spec, spec_from_file_location
     spec = spec_from_file_location("doorman_personalizer", fw / "provision.py")
@@ -96,12 +98,12 @@ def build(args):
         if board == "donor_bench":
             bench = args.bench_voice
             fw = ROOT / "firmware/siedle-1n"
-            verify_firmware(bench, fw)
+            verify_firmware(bench, fw, "donor-bench.yaml")
             additions = {"BENCH.md": engineering / "BENCH.md", "BENCH-HARNESS.csv": production / "BENCH-HARNESS.csv",
                          **content(args.supplement / "tray", ("bench-tray.step", "bench-tray.stl", "bench-tray.FCStd")),
                          "bench-fit.txt": args.supplement / "bench-fit.txt",
                          "firmware/firmware.sha256": bench / "firmware.sha256",
-                         "firmware/tests.txt": bench / "tests.txt", "firmware/size.txt": bench / "size.txt",
+                         "firmware/profile.txt": bench / "profile.txt", "firmware/tests.txt": bench / "tests.txt", "firmware/size.txt": bench / "size.txt",
                          "firmware/provision.py": fw / "provision.py", "firmware/README.md": fw / "README.md",
                          "LICENSE": ROOT / "LICENSE"}
             for file in ("firmware.factory.bin", "firmware.ota.bin"):
@@ -116,10 +118,10 @@ def build(args):
     pack("mechanics", {**content(case, ("base.stl", "lid.stl", "base.step", "lid.step", "handset-adapter.FCStd")),
                        **content(mechanical, ("dimensions.svg", "README.md")), **docs})
     fw = ROOT / "firmware/siedle-1n"
-    verify_firmware(voice, fw)
+    verify_firmware(voice, fw, "doorman.yaml")
     pack("firmware", {**content(voice / "firmware", ("firmware.factory.bin", "firmware.ota.bin")),
                       **content(fw, ("README.md", "provision.py", "partitions.csv", "dependencies.lock")),
-                      "firmware.sha256": voice / "firmware.sha256", "LICENSE": ROOT / "LICENSE",
+                      "profile.txt": voice / "profile.txt", "firmware.sha256": voice / "firmware.sha256", "LICENSE": ROOT / "LICENSE",
                       **{"vendor/" + n: p for n,p in tree(fw / "vendor").items()
                          if n in ("ORIGIN.md", "LICENSE", "THIRD_PARTY_NOTICES.md") or n.startswith("licenses/")},
                       "home-assistant/dashboard.yaml": fw / "home-assistant/dashboard.yaml", **docs})
