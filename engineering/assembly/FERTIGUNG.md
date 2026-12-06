@@ -19,3 +19,5 @@ Erst die Digitalplatinen mit begrenztem Strom und einem passiven Hörerersatz be
 
 - [JST XH, Gehäuse und Crimpkontakte](https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf)
 - [Littelfuse 59140, zugehöriger Aktor 57140](https://www.littelfuse.com/products/sensors/speed-sensors/reed-sensors/59140)
+
+Der DFM-Lauf kontrolliert Kupferlagen, Mindestleiterbreite, DRC-Kupferabstände, Via-Bohrung, Via- und PTH-Restringe. Der kleinste PTH-Restring auf dem vierlagigen Core beträgt 0,175 mm an dem unbestückten JP1. Tabelle und Einzelwerte stehen im Prüfpaket. [JLCPCB-Fähigkeiten für starre Leiterplatten](https://jlcpcb.com/capabilities/Capabilities)

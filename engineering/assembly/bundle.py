@@ -115,7 +115,7 @@ def build(args):
     if (sum(int(s.attrib["tests"]) for s in suites) < 32 or
             any(int(s.attrib[key]) for s in suites for key in ("errors", "failures", "skipped"))):
         raise ValueError("incomplete Home Assistant runtime evidence")
-    pack("verification", {**verification, **docs, "RESULTS.md": engineering / "qualification/RESULTS.md", "COSTING.md": production / "COSTING.md",
+    pack("verification", {**verification, **docs, **content(args.supplement, ("lands.txt", "fit.txt", "cost.txt")), "RESULTS.md": engineering / "qualification/RESULTS.md", "COSTING.md": production / "COSTING.md",
                          "jlcpcb-2026-12-06.csv": engineering / "sourcing/jlcpcb-2026-12-06.csv",
                          "firmware.sha256": voice / "firmware.sha256", "size.txt": voice / "size.txt",
                          "firmware-tests.txt": voice / "tests.txt"})
@@ -127,6 +127,6 @@ def build(args):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    for name in ("assembly", "case", "simulation", "model", "voice", "ha", "output"):
+    for name in ("assembly", "case", "simulation", "model", "voice", "ha", "supplement", "output"):
         cli.add_argument("--" + name, type=Path, required=True)
     build(cli.parse_args())

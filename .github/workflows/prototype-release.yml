@@ -1,39 +1,47 @@
 name: Publish qualified Siedle prototype
 on:
-  push:
-    tags: ['siedle-s0.1-prototype.*']
+  workflow_call:
 permissions:
   contents: read
 jobs:
   qualify:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/engineering/siedle-1n'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       actions: read
       issues: read
     outputs:
-      validation: ${{ steps.run.outputs.validation }}
-      commit: ${{ steps.run.outputs.commit }}
+      tag: ${{ steps.record.outputs.tag }}
+      manifest: ${{ steps.record.outputs.manifest }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Require integrated source, completed hardware acceptance and matching push CI
-        id: run
+      - name: Require accepted installation, original tested artifacts and green integrated build
+        id: record
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          commit="$(git rev-parse HEAD)"
-          git merge-base --is-ancestor "$commit" origin/engineering/siedle-1n
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/issues/3" --jq '.state + "/" + .state_reason')" = closed/completed
-          run="$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/engineering-hardware.yml/runs" -f event=push -f branch=engineering/siedle-1n -f head_sha="$commit" -f status=success --jq '.workflow_runs[0].id // empty')"
-          test -n "$run"
-          gh run download "$run" -n "prototype-candidate-$commit" -D candidate
-          python3 engineering/qualification/verify_release.py candidate "$GITHUB_REF_NAME"
-          echo "validation=$run" >> "$GITHUB_OUTPUT"
-          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          record=engineering/qualification/physical.json
+          tested="$(jq -er .tested_commit "$record")"
+          [[ "$tested" =~ ^[0-9a-f]{40}$ ]]
+          origin_run="$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/engineering-hardware.yml/runs" -f event=push -f branch=engineering/siedle-1n -f head_sha="$tested" -f status=success --jq '.workflow_runs[0].id // empty')"
+          test -n "$origin_run"
+          gh release download "siedle-s0.1-candidate-${tested:0:12}" --dir candidate
+          python3 engineering/qualification/verify_release.py candidate
+          echo "tag=$(jq -er .release_tag "$record")" >> "$GITHUB_OUTPUT"
+          echo "manifest=$(jq -er .tested_manifest_sha256 "$record")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualified-release-${{ github.sha }}
+          path: candidate/
+          if-no-files-found: error
+          compression-level: 0
   publish:
     needs: qualify
     runs-on: ubuntu-24.04
@@ -41,15 +49,22 @@ jobs:
       contents: write
       actions: read
     steps:
-      - name: Publish reviewed assets as prerelease
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qualified-release-${{ github.sha }}
+          path: candidate
+      - name: Publish reviewed bytes as a prototype prerelease
         env:
           GH_TOKEN: ${{ github.token }}
-          VALIDATION_RUN: ${{ needs.qualify.outputs.validation }}
-          SOURCE_COMMIT: ${{ needs.qualify.outputs.commit }}
+          RELEASE_TAG: ${{ needs.qualify.outputs.tag }}
+          TESTED_MANIFEST: ${{ needs.qualify.outputs.manifest }}
         run: |
           set -euo pipefail
-          gh run download "$VALIDATION_RUN" --repo "$GITHUB_REPOSITORY" -n "prototype-candidate-$SOURCE_COMMIT" -D candidate
-          (cd candidate && sha256sum --strict --check SHA256SUMS)
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
-            --title "Prototypenrelease Doorman S3 S0.1 · $GITHUB_REF_NAME" \
+          (cd candidate && echo "$TESTED_MANIFEST  SHA256SUMS" | sha256sum --strict --check && sha256sum --strict --check SHA256SUMS)
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release tag already exists; refusing to attach to an existing target." >&2
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Prototypenrelease Doorman S3 S0.1 · $RELEASE_TAG" \
             --notes "Prototypenstand mit dokumentierter physischer Abnahme. Prüfergebnisse und Betreiberfreigabe siehe Issue #3. Keine Serienfreigabe." candidate/*

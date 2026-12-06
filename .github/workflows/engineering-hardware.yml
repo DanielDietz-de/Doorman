@@ -104,6 +104,8 @@ jobs:
     runs-on: ubuntu-24.04
     container: debian:13@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
     timeout-minutes: 15
+    outputs:
+      physical: ${{ steps.record.outputs.physical }}
     steps:
       - run: |
           apt-get update
@@ -111,19 +113,71 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ env.SOURCE_REF }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           path: inputs
       - name: Build seven separate prototype candidate archives with SHA-256 manifests
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           hw=inputs/engineering-hardware-reports
           ha=inputs/home-assistant-evidence
           python3 engineering/assembly/bundle.py --assembly "$hw/assembly" --case "$hw/case" \
-            --simulation "$hw/simulation" --model "$ha/model" --ha "$ha/kit" --voice inputs/voice-build-evidence --output candidate
+            --simulation "$hw/simulation" --model "$ha/model" --ha "$ha/kit" --supplement "$hw" --voice inputs/voice-build-evidence --output candidate
+          python3 engineering/tests/release_inputs.py candidate
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: prototype-candidate-${{ env.SOURCE_REF }}
           path: candidate/
           if-no-files-found: error
           compression-level: 0
+      - name: Detect reviewed physical qualification record
+        id: record
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          physical=false
+          path=engineering/qualification/physical.json
+          if test "$GITHUB_EVENT_NAME" = push && test -f "$path" && ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- "$path"; then
+            physical=true
+          fi
+          echo "physical=$physical" >> "$GITHUB_OUTPUT"
+
+  stage-draft:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/engineering/siedle-1n' && needs.candidate.outputs.physical == 'false'
+    needs: candidate
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: prototype-candidate-${{ github.sha }}
+          path: candidate
+      - name: Preserve the candidate for bench build in an unpublished draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (cd candidate && sha256sum --strict --check SHA256SUMS)
+          key="siedle-s0.1-candidate-${GITHUB_SHA:0:12}"
+          if gh release view "$key" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft > draft-state; then
+            test "$(cat draft-state)" = true
+            gh release download "$key" --repo "$GITHUB_REPOSITORY" -D previous
+            (cd previous && sha256sum --strict --check SHA256SUMS)
+            cmp previous/SOURCE.json candidate/SOURCE.json
+            exit 0
+          fi
+          gh release create "$key" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease \
+            --title "Prototypenrelease S0.1 · Entwurf für den Prüfstand · ${GITHUB_SHA:0:12}" \
+            --notes "Prüfmuster ohne physische Abnahme oder Anschlussfreigabe. Prüfplan und Freigabe siehe Issue #3. Die Prüfsummen identifizieren die zu testenden Dateien." candidate/*
+
+  publish-qualified:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/engineering/siedle-1n' && needs.candidate.outputs.physical == 'true'
+    needs: candidate
+    uses: ./.github/workflows/prototype-release.yml
+    permissions:
+      actions: read
+      contents: write
+      issues: read

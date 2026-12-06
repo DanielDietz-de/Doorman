@@ -117,6 +117,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     subprocess.run(["bash", ROOT/"engineering/check-hardware.sh", (args.output/"reports").resolve()], check=True)
+    subprocess.run(["/usr/bin/python3", ROOT/"engineering/assembly/dfm.py", args.output/"reports/dfm.json"], check=True)
     catalog = unique(read_csv(ROOT/"engineering/sourcing/jlcpcb-2026-12-06.csv"), "LCSC")
     for board_name in BOARDS:
         export(board_name, args.output, catalog)
