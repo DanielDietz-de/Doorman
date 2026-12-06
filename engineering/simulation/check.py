@@ -93,7 +93,11 @@ quit
         writer.writerows(rows)
 
 def contacts(out, core):
-    core.omitted("D1 D2 D5 D6 D7 U2 L1 JP1 R5 R13 R15 R18")
+    core.omitted("D1 D2 D5 D6 D7 U2 L1 JP1 D8 R5 R13 R15 R18")
+    for cap,res in (("C9","R16"),("C10","R20")):
+        core.linked((cap,1),(res,1))
+        core.linked((cap,2),(res,2))
+    core.linked(("J2",6),("U4",37))
     core.linked(("J2",7),("R19",1))
     core.linked(("R19",2),("U4",8),("R20",1))
     core.linked(("J4",11),("R17",1))
@@ -102,12 +106,12 @@ def contacts(out, core):
     core.linked(("J2",3),("J4",14))
     rows=[]
     for channel,series,shunt in (("entrance","R17","R16"),("floor","R19","R20")):
-        for mode,window in (("idle",(1.18,1.75)),("active",(2.32,2.86)),("short_rail",(2.86,3.8))):
+        for mode,window in (("idle",(.44,.67)),("active",(.74,1.00)),("short_rail",(1.00,1.40))):
             readings=[]
             for supply,x,y,z,w,adc_error in product((3.234,3.366),(.99,1.01),(.99,1.01),
-                                                    (.99,1.01),(.99,1.01),(-.08,.08)):
+                                                    (.99,1.01),(.99,1.01),(-.04,.04)):
                 pull=core.value(shunt)*x
-                remote=0 if mode=="short_rail" else 2200*z+(10000*w if mode=="idle" else 0)
+                remote=0 if mode=="short_rail" else 10000*z+(22000*w if mode=="idle" else 0)
                 readings.append(supply*pull/(pull+core.value(series)*y+remote)+adc_error)
             assert min(readings)>window[0] and max(readings)<window[1],(channel,mode,min(readings),max(readings))
             rows.append((channel,mode,min(readings),max(readings)))

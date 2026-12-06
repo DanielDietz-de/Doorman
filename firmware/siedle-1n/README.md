@@ -8,7 +8,7 @@ assembly and the contact harness documented in engineering/SIEDLE.md.
 
 Use ESPHome 2026.11.2. Create secrets.yaml next to doorman.yaml with the four
 keys wifi_ssid, wifi_password, api_encryption_key (32 random bytes, base64),
-and voip_target (the exact local HA browser-phone routing name). Supply a
+and voip_target (the exact local HA browser-phone route ID). Supply a
 unique key and credentials for each device. Use engineering/check-voice.sh
 for a clean test build. For a personal build, copy dependencies.lock into
 .esphome/build/doorman-siedle/dependencies.lock before running esphome compile
@@ -24,7 +24,7 @@ and AEC sources are commit-pinned. The VoIP component in vendor derives from
 ## Home Assistant and phone
 
 Install the local VoIP Stack Home Assistant integration from
-n-IA-hane/ha-voip-stack at revision 270cbb92f223831bb785c3173248b9fb8d32a5b7.
+n-IA-hane/esphome-intercom at revision 270cbb92f223831bb785c3173248b9fb8d32a5b7.
 Pair the ESPHome device using its Noise key. Configure a local browser phone,
 select its routing name as voip_target, and verify that the integration provides
 the HA peer and roster to the ESP. Use the local HTTPS dashboard with microphone

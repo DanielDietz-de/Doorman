@@ -8,9 +8,9 @@ using siedle::CallControl;
 int main() {
   using siedle::Level;
   assert(siedle::decode_voltage(0) == Level::fault);
-  assert(siedle::decode_voltage(1.46f) == Level::idle);
-  assert(siedle::decode_voltage(2.60f) == Level::active);
-  assert(siedle::decode_voltage(3.13f) == Level::fault);
+  assert(siedle::decode_voltage(0.55f) == Level::idle);
+  assert(siedle::decode_voltage(0.87f) == Level::active);
+  assert(siedle::decode_voltage(1.18f) == Level::fault);
   assert(siedle::decode_voltage(std::numeric_limits<float>::quiet_NaN()) == Level::fault);
   siedle::Contact contact;
   assert(!contact.sample(true, 0) && !contact.sample(true, 100));

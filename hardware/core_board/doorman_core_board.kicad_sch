@@ -8456,7 +8456,7 @@
 		(uuid "de87d953-78ff-46f2-8029-8e33de4d441d")
 	)
 	(no_connect
-		(at 82.55 101.6)
+		(at 82.55 99.06)
 		(uuid "eeed7129-bed9-4d95-a690-3477a3adca2a")
 	)
 	(no_connect
@@ -11217,9 +11217,9 @@
 			)
 		)
 	)
-	(global_label "IO40"
+	(global_label "HOOK_WATCHDOG"
 		(shape bidirectional)
-		(at 82.55 99.06 0)
+		(at 82.55 101.6 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11229,7 +11229,7 @@
 		)
 		(uuid "a4f2be51-6cd1-43cd-a3a5-a3854208a82e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 91.0008 99.06 0)
+			(at 91.0008 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11591,7 +11591,7 @@
 			)
 		)
 	)
-	(global_label "IO40"
+	(global_label "HOOK_WATCHDOG"
 		(shape bidirectional)
 		(at 259.08 132.08 180)
 		(fields_autoplaced yes)
@@ -20153,7 +20153,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470R"
+		(property "Value" "18K"
 			(at 116.84 254 90)
 			(effects
 				(font
@@ -20179,7 +20179,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "100mW Thick Film Resistors 75V ±100ppm/℃ ±1% 470Ω 0603  Chip Resistor - Surface Mount ROHS"
+		(property "Description" "18 kOhm 1% 0603, 100 mW"
 			(at 116.84 254 0)
 			(effects
 				(font
@@ -20188,7 +20188,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23179"
+		(property "LCSC" "C25810"
 			(at 116.84 254 0)
 			(effects
 				(font
@@ -20197,7 +20197,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF4700T5E"
+		(property "MPN" "0603WAF1802T5E"
 			(at 116.84 254 0)
 			(effects
 				(font
@@ -26639,7 +26639,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470R"
+		(property "Value" "18K"
 			(at 165.1 182.88 90)
 			(effects
 				(font
@@ -26665,7 +26665,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "100mW Thick Film Resistors 75V ±100ppm/℃ ±1% 470Ω 0603  Chip Resistor - Surface Mount ROHS"
+		(property "Description" "18 kOhm 1% 0603, 100 mW"
 			(at 165.1 182.88 0)
 			(effects
 				(font
@@ -26674,7 +26674,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C23179"
+		(property "LCSC" "C25810"
 			(at 165.1 182.88 0)
 			(effects
 				(font
@@ -26683,7 +26683,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603WAF4700T5E"
+		(property "MPN" "0603WAF1802T5E"
 			(at 165.1 182.88 0)
 			(effects
 				(font
@@ -31350,7 +31350,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "fd548766-2575-4e5d-9233-8e6537d391b8")
 		(property "Reference" "D8"
 			(at 82.804 183.388 0)
@@ -31803,4 +31803,448 @@
 		)
 	)
 	(embedded_fonts no)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 210.8200 210.8200 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "010fff58-35e9-47ea-8961-e237cd106688")
+		(property "Reference" "C9"
+			(at 210.5660 206.2480 90)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 210.8200 207.7720 90)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 210.8200 210.8200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.8200 210.8200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "50V 100nF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 210.8200 210.8200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 210.8200 210.8200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 210.8200 210.8200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "0603"
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Capacitance" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage Rated" ""
+			(at 210.8200 210.8200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "81d36edf-381f-4341-a4f8-c727b977d331")
+		)
+		(pin "2"
+			(uuid "3fc73af9-c60c-4e61-af7b-8751affb41ce")
+		)
+		(instances
+			(project "doorman"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "GND" (shape passive) (at 208.28 210.82 180) (effects (font (size 1 1)) (justify right)) (uuid "859333b4-4694-4d4a-abb8-3514d4566d68"))
+	(global_label "BUS_VOLTAGE" (shape passive) (at 213.36 210.82 0) (effects (font (size 1 1)) (justify left)) (uuid "6b06c064-e11a-48b3-97d8-210e42f99d8c"))
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 210.8200 223.5200 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b33b6ef1-c0e0-4b1f-b80e-97db96a3104a")
+		(property "Reference" "C10"
+			(at 210.5660 218.9480 90)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 210.8200 220.4720 90)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 210.8200 223.5200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.8200 223.5200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "50V 100nF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 210.8200 223.5200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 210.8200 223.5200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 210.8200 223.5200 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "0603"
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Attrition Qty" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Capacitance" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Category" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Class" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Minimum Qty" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Part" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Process" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Stock" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Temperature Coefficient" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Voltage Rated" ""
+			(at 210.8200 223.5200 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bf938d3d-8e64-4baa-a069-7307b554e46a")
+		)
+		(pin "2"
+			(uuid "26c92ecb-5561-427c-a862-7907185b571f")
+		)
+		(instances
+			(project "doorman"
+				(path "/2048a046-8e00-475d-aeec-41a343368725"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "GND" (shape passive) (at 208.28 223.52 180) (effects (font (size 1 1)) (justify right)) (uuid "0a64b5da-446f-4248-92e4-78ff2ddf07c1"))
+	(global_label "ERT_DETECT" (shape passive) (at 213.36 223.52 0) (effects (font (size 1 1)) (justify left)) (uuid "50832ab2-733b-45c3-ad48-36039cd617c1"))
 )

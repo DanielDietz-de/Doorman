@@ -367,7 +367,14 @@ class VoipStack : public Component {
     const auto dialog = this->snapshot_call_identity_();
     return this->is_in_call() && !id.empty() && id == dialog.call_id &&
            dialog.caller_route == this->device_route_id_ &&
-           dialog.dialed_dest_name == target;
+           dialog.dialed_dest_name == target && dialog.dest_route == target &&
+           this->get_current_tx_audio_format_().is_valid() &&
+           this->get_current_rx_audio_format_().is_valid();
+  }
+  bool door_media_exchanged() const {
+    return this->transport_ != nullptr && this->first_audio_received_.load(std::memory_order_acquire) &&
+           millis() - this->last_peer_audio_ms_.load(std::memory_order_acquire) < 2000U &&
+           this->transport_->snapshot().rtp_tx_packets != this->door_tx_baseline_.load(std::memory_order_acquire);
   }
   void hangup_call_if_id(const std::string &call_id);
   void next_contact();
@@ -839,6 +846,7 @@ class VoipStack : public Component {
   std::atomic<uint32_t> rx_underrun_start_ms_{0};
 
   // First peer audio frame closes the 200 OK echo loop.
+  std::atomic<uint32_t> door_tx_baseline_{0};
   std::atomic<bool> first_audio_received_{false};
   std::atomic<uint32_t> last_peer_audio_ms_{0};
   std::atomic<uint32_t> media_timeout_rtp_rx_packets_{0};

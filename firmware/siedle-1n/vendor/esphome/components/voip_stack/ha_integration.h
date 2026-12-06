@@ -24,10 +24,7 @@ class VoipHAIntegration : public Component, public api::CustomAPIDevice, public 
     this->defer([this]() { this->parent_->publish_entity_states(); });
   }
   float get_setup_priority() const override { return setup_priority::AFTER_CONNECTION; }
-  void start_call(std::string dest) { this->parent_->call(dest); }
-  void start_call_via_ha(std::string dest, std::string call_id) { this->parent_->call_via_ha(dest, call_id); }
   void hangup_call_if_id(std::string call_id) { this->parent_->hangup_call_if_id(call_id); }
-  void answer_call() { this->parent_->answer_call(); }
   void decline_call(std::string reason) { this->parent_->decline_call(reason); }
   void hangup_call() { this->parent_->stop(); }
   void set_media_route(std::string call_id, std::string route) { this->parent_->set_media_route(call_id, route); }

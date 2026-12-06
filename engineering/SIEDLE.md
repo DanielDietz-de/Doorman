@@ -14,11 +14,11 @@ information assigns S1/S2 to the entrance ring and S1/S3 to the floor ring.
 Reserve both dry contacts for this low-voltage harness. Check the real topology
 against the manufacturer's limits on parallel devices and side controllers.
 
-Use one 2.2 kΩ ±1% resistor in series with each NSC output and one 10 kΩ ±1%
+Use one 10 kΩ ±1% resistor in series with each NSC output and one 22 kΩ ±1%
 resistor across each individual contact at the NSC end. Drive S1 from regulated
 3.3 V. S2 returns via its series resistor to audio J2.1 (entrance), S3 via its
 series resistor to core J2.7 (floor). Ground stays on the electronics side.
-Each board channel has 470 Ω in series and 10 kΩ to ground at the ADC.
+Each board channel has 18 kΩ in series and 10 kΩ to ground at the ADC.
 A cable short to the excitation rail, broken return or short to ground is a fault.
 A weld inside a contact is indistinguishable from a held button. An idle period
 is required before another press. Basic supervised DC wiring does not identify
@@ -30,7 +30,7 @@ crossed channels or every possible multiple fault.
 | TX+ / TX− | Core J2.2 / J2.3 | Differential AC output for a transformer primary and characterized load only. |
 | RX− / RX+ | Audio J3.1 / J3.2 | AC-coupled transformer secondary to the codec. Leave J3.3 isolated on the field side. |
 | Entrance / floor | Audio J2.1 / core J2.7 | Supervised NSC dry-contact returns. |
-| Hook request | Core J2.6 | GPIO40 to a default-off driver. |
+| Hook request | Core J2.6 | GPIO41 heartbeat to the default-off driver. |
 | Opener request | Core J2.8 / J2.9 | Isolated request from GPIO42, for the pulse limiter only. |
 | Unused power pad | Core J2.1 | Leave open. USB power, buck and raw bus bridge are unpopulated. |
 

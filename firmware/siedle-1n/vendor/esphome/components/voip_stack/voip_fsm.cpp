@@ -540,7 +540,9 @@ void VoipStack::start_speaker_for_current_rx_() {
 void VoipStack::reset_peer_audio_watchdog_(bool seed_from_transport) {
   uint32_t baseline_rx_packets = 0;
   if (seed_from_transport && this->transport_ != nullptr) {
-    baseline_rx_packets = this->transport_->received_audio_packets();
+    const auto counters = this->transport_->snapshot();
+    baseline_rx_packets = counters.rtp_rx_packets;
+    this->door_tx_baseline_.store(counters.rtp_tx_packets, std::memory_order_release);
   }
   this->first_audio_received_.store(false, std::memory_order_release);
   // Seed on media start so a peer that never sends its first RTP packet is
@@ -970,7 +972,7 @@ void VoipStack::on_sip_signal_received_(const SipSignal &msg) {
            !audio_format_list_contains(this->tx_audio_formats_, msg.selected_tx_format)) ||
           (msg.selected_rx_format.is_valid() &&
            !audio_format_list_contains(this->rx_audio_formats_, msg.selected_rx_format)) ||
-          (!msg.selected_tx_format.is_valid() && !msg.selected_rx_format.is_valid())) {
+          (!msg.selected_tx_format.is_valid() || !msg.selected_rx_format.is_valid())) {
         this->request_call_termination_({CallEndReason::MEDIA_INCOMPATIBLE, nullptr,
                                         SipTerminationAction::BYE, false});
         break;
@@ -1000,38 +1002,12 @@ void VoipStack::on_sip_signal_received_(const SipSignal &msg) {
       if (this->ignore_if_idle_or_stale_("CONNECTED_IDENTITY", in_call_id)) {
         break;
       }
-      if (msg.media_source_changed) {
-#ifdef USE_ESPHOME_VOIP_STACK_SPEAKER
-        this->reset_rx_audio_();
-#endif
-        this->reset_peer_audio_watchdog_(true);
+      const auto call = this->snapshot_call_identity_();
+      if (msg.media_source_changed ||
+          (!msg.connected_route.empty() && msg.connected_route != call.dest_route)) {
+        this->request_call_termination_({CallEndReason::LOCAL_HANGUP, nullptr,
+                                         SipTerminationAction::BYE, true});
       }
-      const CallSnapshot call = this->snapshot_call_identity_();
-      const std::string connected_name = msg.connected_name.empty()
-                                             ? msg.connected_route
-                                             : msg.connected_name;
-      if (connected_name.empty()) break;
-      if (call.caller_name == this->device_name_) {
-        this->set_call_identity_(
-            call.call_id,
-            call.caller_route,
-            call.caller_name,
-            msg.connected_route.empty() ? call.dest_route
-                                        : msg.connected_route,
-            connected_name);
-        this->publish_destination_();
-      } else {
-        this->set_call_identity_(
-            call.call_id,
-            msg.connected_route.empty() ? call.caller_route
-                                        : msg.connected_route,
-            connected_name,
-            call.dest_route,
-            call.dest_name);
-        this->publish_caller_(connected_name);
-      }
-      ESP_LOGI(TAG, "%s: connected identity is %s",
-               this->device_name_.c_str(), connected_name.c_str());
       break;
     }
 
@@ -1057,7 +1033,7 @@ void VoipStack::on_sip_signal_received_(const SipSignal &msg) {
              !audio_format_list_contains(this->tx_audio_formats_, msg.selected_tx_format)) ||
             (msg.selected_rx_format.is_valid() &&
              !audio_format_list_contains(this->rx_audio_formats_, msg.selected_rx_format)) ||
-            (!msg.selected_tx_format.is_valid() && !msg.selected_rx_format.is_valid())) {
+            (!msg.selected_tx_format.is_valid() || !msg.selected_rx_format.is_valid())) {
           ESP_LOGE(TAG,
                    "%s: 200 OK confirmed an incompatible audio format; ending call",
                    this->device_name_.c_str());

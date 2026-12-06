@@ -8,8 +8,8 @@ namespace siedle {
 // next active edge, including when a contact was held during power-up.
 enum class Level { fault, idle, active };
 inline Level decode_voltage(float v) {
-  if (v >= 1.18f && v <= 1.75f) return Level::idle;
-  if (v >= 2.32f && v <= 2.86f) return Level::active;
+  if (v >= 0.44f && v <= 0.67f) return Level::idle;
+  if (v >= 0.74f && v <= 1.00f) return Level::active;
   return Level::fault;
 }
 

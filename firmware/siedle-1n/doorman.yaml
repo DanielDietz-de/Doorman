@@ -11,6 +11,9 @@ esphome:
     priority: 550
     then:
       - script.execute: disconnect_line
+      - script.execute:
+          id: set_target
+          target: !secret voip_target
 
 esp32:
   variant: esp32s3
@@ -38,6 +41,19 @@ api:
   encryption:
     key: !secret api_encryption_key
   custom_services: true
+  actions:
+    - action: start_call
+      variables:
+        dest: string
+      then:
+        - if:
+            condition:
+              lambda: return dest == id(authorized_target);
+            then:
+              - button.press: answer_entrance
+    - action: answer_call
+      then:
+        - button.press: answer_entrance
   on_client_disconnected:
     - if:
         condition:
@@ -133,14 +149,14 @@ sensor:
   - platform: adc
     id: entrance_adc
     pin: GPIO10
-    attenuation: 12db
+    attenuation: 6db
     samples: 4
     update_interval: never
     internal: true
   - platform: adc
     id: floor_adc
     pin: GPIO4
-    attenuation: 12db
+    attenuation: 6db
     samples: 4
     update_interval: never
     internal: true
@@ -165,7 +181,7 @@ switch:
   - platform: gpio
     id: hook
     internal: true
-    pin: GPIO40
+    pin: GPIO41
     restore_mode: ALWAYS_OFF
   - platform: gpio
     id: release_contact
@@ -196,12 +212,16 @@ script:
           else:
             - script.execute: disconnect_line
             - script.execute: end_transport
+  - id: set_target
+    parameters:
+      target: string
+    then:
+      - lambda: id(authorized_target) = target;
   - id: dial_entrance
     parameters:
       target: string
     then:
       - lambda: |-
-          id(authorized_target) = target;
           char dialog[48];
           snprintf(dialog, sizeof(dialog), "%08lx%08lx%08lx%08lx@door",
                    (unsigned long) esp_random(), (unsigned long) esp_random(),
@@ -231,6 +251,7 @@ script:
 button:
   - platform: template
     name: Answer entrance
+    id: answer_entrance
     on_press:
       - if:
           condition:
@@ -251,7 +272,7 @@ button:
     on_press:
       - if:
           condition:
-            lambda: return id(codec_ok).state && id(audio_hw).is_running() && !id(audio_hw).has_failed_session() && !id(audio_hw).has_i2s_error() && id(contact_online).state && id(phone).matches_door_dialog(id(door_dialog), id(authorized_target)) && siedle::controller().request_release(millis());
+            lambda: return id(codec_ok).state && id(audio_hw).is_running() && !id(audio_hw).has_failed_session() && !id(audio_hw).has_i2s_error() && id(contact_online).state && id(phone).matches_door_dialog(id(door_dialog), id(authorized_target)) && id(phone).door_media_exchanged() && siedle::controller().request_release(millis());
           then:
             - script.execute: pulse_release
 
@@ -308,6 +329,11 @@ interval:
           id(contact_online).publish_state(valid);
   - interval: 100ms
     then:
+      - if:
+          condition:
+            lambda: return siedle::controller().talking() && id(phone).matches_door_dialog(id(door_dialog), id(authorized_target));
+          then:
+            - switch.toggle: hook
       - lambda: |-
           uint8_t high = 0, low = 0;
           const uint8_t reg_h = 0xfd, reg_l = 0xfe;
