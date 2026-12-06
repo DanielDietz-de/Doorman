@@ -6520,7 +6520,7 @@
 		(layer "F.Cu")
 		(uuid "895fdab9-2634-4dce-ba27-fdc0a248e2d9")
 		(at 96.75 55.625001)
-		(descr "<b>25 qfen</b><br>")
+		(descr "ES8311 QFN-20 with exposed ground pad")
 		(property "Reference" "U2"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -6654,7 +6654,7 @@
 				(width 0.05)
 				(type solid)
 			)
-			(layer "F.Fab")
+			(layer "F.CrtYd")
 			(uuid "8a71c2d8-fb4b-4212-acce-25f9969c2b60")
 		)
 		(fp_line
@@ -6664,8 +6664,28 @@
 				(width 0.05)
 				(type solid)
 			)
-			(layer "F.Fab")
+			(layer "F.CrtYd")
 			(uuid "12f08dd6-1ca7-4905-a9e3-b26c8e521a0f")
+		)
+		(fp_line
+			(start 2.125 -2.125)
+			(end 2.125 2.125)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "7372aa1b-e5d6-4da1-8503-32f80a30d49f")
+		)
+		(fp_line
+			(start 2.125 2.125)
+			(end -2.125 2.125)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "7905440b-9f4d-4d23-88ad-d31b749b8413")
 		)
 		(fp_line
 			(start -1.5 -1.5)
@@ -6717,25 +6737,29 @@
 			(layer "F.Fab")
 			(uuid "72e9dcd2-a4f7-4574-b602-f6f8f0bc9c83")
 		)
-		(fp_line
-			(start 2.125 -2.125)
-			(end 2.125 2.125)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "7372aa1b-e5d6-4da1-8503-32f80a30d49f")
+		(pad "" smd rect
+			(at -0.45 -0.45)
+			(size 0.7 0.7)
+			(layers "F.Paste")
+			(uuid "2cc76bdb-2ee8-443c-b25f-647bd786e502")
 		)
-		(fp_line
-			(start 2.125 2.125)
-			(end -2.125 2.125)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "7905440b-9f4d-4d23-88ad-d31b749b8413")
+		(pad "" smd rect
+			(at -0.45 0.45)
+			(size 0.7 0.7)
+			(layers "F.Paste")
+			(uuid "b57d0f63-1367-4c34-b1c1-a1a2e1593a04")
+		)
+		(pad "" smd rect
+			(at 0.45 -0.45)
+			(size 0.7 0.7)
+			(layers "F.Paste")
+			(uuid "83b344d7-de4d-43aa-a5d6-3141eec1e001")
+		)
+		(pad "" smd rect
+			(at 0.45 0.45)
+			(size 0.7 0.7)
+			(layers "F.Paste")
+			(uuid "d4657c1c-cb3b-4661-a3f4-e4ccd5a83aca")
 		)
 		(pad "1" smd rect
 			(at -1.5 -0.8)
@@ -6744,7 +6768,7 @@
 			(net 3 "I2C_CLK")
 			(pinfunction "CCLK")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "0e132e9f-6354-45d5-b032-d2373c2beb9a")
 		)
 		(pad "2" smd rect
@@ -6754,7 +6778,7 @@
 			(net 11 "Net-(U2-MCLK)")
 			(pinfunction "MCLK")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "1948b84d-0a15-4baa-bdae-e353d32b4288")
 		)
 		(pad "3" smd rect
@@ -6764,7 +6788,7 @@
 			(net 2 "+3.3V")
 			(pinfunction "PVDD")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "342633fe-5748-4bac-8b7c-69449aed831e")
 		)
 		(pad "4" smd rect
@@ -6774,7 +6798,7 @@
 			(net 2 "+3.3V")
 			(pinfunction "DVDD")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "a412ef18-6b10-4f31-a9ae-bd55e37c9856")
 		)
 		(pad "5" smd rect
@@ -6784,7 +6808,7 @@
 			(net 1 "GND")
 			(pinfunction "DGND")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(zone_connect 2)
 			(uuid "0a2c0908-1364-4ba5-84ff-99f3766aa998")
 		)
@@ -6795,7 +6819,7 @@
 			(net 13 "Net-(U2-SCLK{slash}DMIC_SCL)")
 			(pinfunction "SCLK/DMIC_SCL")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "d4e9467b-aef5-4aeb-b2dc-206eee2ae186")
 		)
 		(pad "7" smd rect
@@ -6805,7 +6829,7 @@
 			(net 19 "Net-(U2-ASDOUT)")
 			(pinfunction "ASDOUT")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "b11ccd48-95ac-4c01-b426-01c920a69c58")
 		)
 		(pad "8" smd rect
@@ -6815,7 +6839,7 @@
 			(net 14 "Net-(U2-LRCK)")
 			(pinfunction "LRCK")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "20fbc8af-ade7-4a07-b02f-1882048f0991")
 		)
 		(pad "9" smd rect
@@ -6825,7 +6849,7 @@
 			(net 15 "Net-(U2-DSDIN)")
 			(pinfunction "DSDIN")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "d98286e0-bab7-4b2d-8062-d213be713dc8")
 		)
 		(pad "10" smd rect
@@ -6835,7 +6859,7 @@
 			(net 1 "GND")
 			(pinfunction "AGND")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(zone_connect 2)
 			(uuid "fc39f045-e57e-4b24-879b-17aec8e16d80")
 		)
@@ -6846,7 +6870,7 @@
 			(net 2 "+3.3V")
 			(pinfunction "+3.3V")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "e74bd7ec-d930-4e0c-aad4-323d581c3db1")
 		)
 		(pad "12" smd rect
@@ -6856,7 +6880,7 @@
 			(net 25 "AUDIO_OUT_P")
 			(pinfunction "OUTP")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "81d61fad-fb91-449d-9cc9-188ff288d7d6")
 		)
 		(pad "13" smd rect
@@ -6866,7 +6890,7 @@
 			(net 27 "AUDIO_OUT_N")
 			(pinfunction "OUTN")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "2c03b9df-2d19-4c16-8104-d9039e392dab")
 		)
 		(pad "14" smd rect
@@ -6876,7 +6900,7 @@
 			(net 7 "DACVREF")
 			(pinfunction "DACVREF")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "267b13c1-2399-47d8-982a-7d4ced4e1e57")
 		)
 		(pad "15" smd rect
@@ -6886,7 +6910,7 @@
 			(net 8 "ADCVREF")
 			(pinfunction "ADCVREF")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "607ccc86-7b83-4d7b-9765-880fbc38c906")
 		)
 		(pad "16" smd rect
@@ -6896,7 +6920,7 @@
 			(net 9 "VMID")
 			(pinfunction "VMID")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "32c82362-e6ea-490a-88d4-94d4c641eeb1")
 		)
 		(pad "17" smd rect
@@ -6906,7 +6930,7 @@
 			(net 26 "AUDIO_IN_N")
 			(pinfunction "MIC1N")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "bfb61e23-4679-4256-8d7d-d4f49b02b9cf")
 		)
 		(pad "18" smd rect
@@ -6916,7 +6940,7 @@
 			(net 29 "AUDIO_IN_P")
 			(pinfunction "MIC1P/DMIC_SDA")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "86e3d568-b763-46c9-9aee-a5c844c71dbf")
 		)
 		(pad "19" smd rect
@@ -6926,7 +6950,7 @@
 			(net 5 "I2C_DAT")
 			(pinfunction "CDATA")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "224c7d0d-cf5e-470e-8a21-9c34a42ab595")
 		)
 		(pad "20" smd rect
@@ -6936,17 +6960,17 @@
 			(net 10 "CE")
 			(pinfunction "CE")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "69cc1429-268c-41ba-854d-5edaac4fbc20")
 		)
 		(pad "21" smd rect
 			(at 0 0)
 			(size 1.8 1.8)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net 1 "GND")
 			(pinfunction "EP")
 			(pintype "unspecified")
-			(solder_mask_margin 0.102)
+			(solder_mask_margin 0.04)
 			(uuid "5fd924d8-ecca-415f-8f5a-63663dcd15ea")
 		)
 		(embedded_fonts no)
@@ -8374,7 +8398,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Connector_PinHeader_2.00mm:PinHeader_2x07_P2.00mm_Vertical_SMD"
+	(footprint "Doorman:ExtensionHeader_2x07_P2.00mm_RowNumbered"
 		(layer "F.Cu")
 		(uuid "9dbb2e4f-ad38-4d5c-be0c-846133acd829")
 		(at 97.68 66.43 90)
@@ -11936,8 +11960,8 @@
 			(uuid "446179aa-4011-4088-bbf9-9930ef5c517d")
 		)
 		(fp_line
-			(start 1 -1)
-			(end 1 1)
+			(start 1.26 -1.45)
+			(end 1.26 1.45)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -11946,8 +11970,8 @@
 			(uuid "5bf5a99e-7ec1-432b-8129-6664ebbc16db")
 		)
 		(fp_line
-			(start -1 -1)
-			(end 1 -1)
+			(start -1.26 -1.45)
+			(end 1.26 -1.45)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -11956,8 +11980,8 @@
 			(uuid "579c792d-5b1f-44e8-9d40-0648dba6709b")
 		)
 		(fp_line
-			(start 1 1)
-			(end -1 1)
+			(start 1.26 1.45)
+			(end -1.26 1.45)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -11966,8 +11990,8 @@
 			(uuid "e8af761e-9587-4ac6-aeb5-ff750346d99c")
 		)
 		(fp_line
-			(start -1 1)
-			(end -1 -1)
+			(start -1.26 1.45)
+			(end -1.26 -1.45)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -11985,6 +12009,18 @@
 					(thickness 0.15)
 				)
 			)
+		)
+		(pad "" smd rect
+			(at -0.45 0 90)
+			(size 0.7 0.9)
+			(layers "F.Paste")
+			(uuid "3f847864-bd00-4dd6-a7ac-aa611728aa2f")
+		)
+		(pad "" smd rect
+			(at 0.45 0 90)
+			(size 0.7 0.9)
+			(layers "F.Paste")
+			(uuid "f5d5ebdc-ae0b-4715-9fb7-b40717a337ff")
 		)
 		(pad "1" smd rect
 			(at -0.75 0.93 90)
@@ -12061,14 +12097,14 @@
 		(pad "9" smd rect
 			(at 0 0 90)
 			(size 1.6 0.9)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net 1 "GND")
 			(pinfunction "EP")
 			(pintype "unspecified")
 			(uuid "12327aee-6768-435b-97d5-dc5d72da722a")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/shapes3D/WSON-8_L2.0-W2.0-H0.8-P0.50.wrl"
+		(model "${KICAD9_3DMODEL_DIR}/Package_SON.3dshapes/WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm.step"
 			(offset
 				(xyz 0 0 0)
 			)

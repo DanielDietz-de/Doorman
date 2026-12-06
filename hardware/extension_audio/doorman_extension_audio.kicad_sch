@@ -11097,7 +11097,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.00mm:PinHeader_2x07_P2.00mm_Vertical_SMD"
+		(property "Footprint" "Doorman:ExtensionHeader_2x07_P2.00mm_RowNumbered"
 			(at 55.88 147.32 0)
 			(effects
 				(font
